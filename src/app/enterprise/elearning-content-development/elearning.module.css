@@ -1,0 +1,220 @@
+/* Enterprise E-Learning Solutions. Same visual system as the other enterprise landing pages,
+   with Ivy brand colours: Sky Blue #1a98cb, Deep Blue #0b5394, Amber #f7a61b (accent only). */
+.page{--navy:#071c33;--deep:#0b5394;--blue:#1a98cb;--amber:#f7a61b;--ink:#102a43;--muted:#5d7083;--paper:#f5f8fb;--line:#dbe5ee;color:var(--ink);background:white;font-family:var(--font-poppins),Arial,Helvetica,sans-serif}
+.page h1,.page h2,.page h3,.page h4{font-family:var(--font-montserrat),Arial,Helvetica,sans-serif}
+.shell{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.section{padding:72px 0}
+.paper{background:var(--paper)}
+.eyebrow{margin:0 0 16px;color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.16em}
+.page h2{margin:0;color:var(--navy);font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.02em}
+.leadCopy{margin:20px 0 0;color:var(--muted);font-size:16px;line-height:1.75}
+
+/* Buttons: Sky Blue fill, Amber used only as a focus accent */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--blue);color:white;font:inherit;font-size:14px;font-weight:700;text-align:center;cursor:pointer;transition:background .2s ease}
+.button:hover{background:var(--deep)}
+.button:focus-visible,.ghostButton:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.button:disabled{opacity:.7;cursor:wait}
+.ghostButton{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid #ffffff73;border-radius:6px;color:white;font-size:14px;font-weight:700}
+.ghostButton:hover{background:#ffffff14}
+
+/* Hero */
+.hero{overflow:hidden;color:white;background:radial-gradient(circle at 85% 0,#135486 0,transparent 38%),linear-gradient(125deg,#06182b,#0a2c4d)}
+.heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0 64px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;color:#9fb8cb;font-size:12px}
+.breadcrumb a:hover{color:white}
+.breadcrumb [aria-current]{color:white;font-weight:600}
+.hero h1{margin:0;font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-.03em}
+.hero h1 span{color:#8fd8f5}
+.tagline{margin:18px 0 0;color:var(--amber);font-size:15px;font-weight:700;letter-spacing:.06em}
+.heroLead{max-width:620px;margin:18px 0 0;color:#d5e2ec;font-size:17px;line-height:1.7}
+.heroPoints{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:24px 0 0;padding:0;list-style:none;color:#c5d6e3;font-size:13px}
+.heroPoints li{display:flex;align-items:flex-start;gap:8px}
+.heroPoints svg{flex:none;margin-top:2px;color:#8fd8f5}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+/* Video slots */
+.video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0a2440}
+.videoLarge{border:1px solid #ffffff29;border-radius:14px;box-shadow:0 28px 70px #00000052}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.videoPlaceholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9fc6dd;background:radial-gradient(circle at 50% 40%,#123a60,#081d33 75%)}
+.videoPlaceholder span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.videoPlaceholder svg{color:white;opacity:.85}
+
+/* Client logos */
+.logoSection{padding:52px 0;border-bottom:1px solid var(--line)}
+.logoHead{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:28px}
+.logoHead h2{font-size:clamp(26px,3vw,34px)}
+.logoHead>p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.logoCarousel{width:100%;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.logoTrack{display:flex;width:max-content;animation:logoScroll 26s linear infinite}
+.logoCarousel:hover .logoTrack{animation-play-state:paused}
+.logoItem{display:flex;align-items:center;justify-content:center;width:220px;height:110px;margin-right:18px;padding:24px 30px;border:1px solid #e3ebf1;border-radius:10px;background:white}
+.logoItem img{display:block;width:100%;height:62px;object-fit:contain}
+@keyframes logoScroll{to{transform:translateX(-50%)}}
+
+/* Challenges */
+.twoCol{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
+.challengeList{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.challengeList li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:17px 0;border-bottom:1px solid var(--line);color:var(--navy);font-size:15px;font-weight:500}
+.challengeList b{color:var(--amber);font-size:12px;padding-top:2px}
+.challengeAnswer{margin:22px 0 0;padding:18px 20px;border-left:3px solid var(--blue);background:#e8f5fb;color:#1f4f66;font-size:14px;line-height:1.7}
+
+/* Dark bands */
+.dark,.economics,.roadmap{background:var(--navy);color:white}
+.dark h2,.economics h2,.roadmap h2{color:white}
+.heading{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:end;margin-bottom:36px}
+.heading>p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.dark .heading>p{color:#a9bdce}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pillars article{padding:28px;border:1px solid #ffffff21;border-top:4px solid var(--blue);border-radius:8px;background:#ffffff0d}
+.pillars span{color:var(--amber);font-size:12px;font-weight:800}
+.pillars h3{margin:26px 0 10px;font-size:26px}
+.pillars p{margin:0;color:#b5c7d5;font-size:14px;line-height:1.7}
+.pillarNote{margin:26px 0 0;color:#8fd8f5;font-size:15px;font-weight:600}
+
+/* Portfolio */
+.portfolioGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.portfolioCard{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:white}
+.portfolioCard .video{border-radius:0}
+.portfolioBody{padding:22px}
+.portfolioBody h3{margin:0 0 10px;color:var(--navy);font-size:18px;line-height:1.3}
+.portfolioBody p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.portfolioBody .idealFor{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+.idealFor b{color:var(--deep)}
+.inlineCta{margin-top:34px;text-align:center}
+
+/* Framework */
+.framework{display:grid;grid-template-columns:repeat(7,1fr);margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}
+.framework li{padding:22px 18px;border-right:1px solid var(--line)}
+.framework li:last-child{border-right:0}
+.framework b{display:block;margin-bottom:22px;color:var(--amber);font-size:12px}
+.framework h3{margin:0 0 8px;color:var(--navy);font-size:16px;line-height:1.3}
+.framework p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6}
+
+/* Applications */
+.transform{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+.transform article{padding:24px 26px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.transform article:last-child{background:var(--navy);border-color:var(--navy)}
+.transform span{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.14em}
+.transform article:last-child span{color:#8fd8f5}
+.transform p{margin:10px 0 0;color:var(--ink);font-size:15px;line-height:1.65}
+.transform article:last-child p{color:white}
+.transformArrow{color:var(--amber)}
+.subHeading{margin:44px 0 18px;color:var(--navy);font-size:22px}
+.applicationGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.applicationGrid article{padding:20px;border:1px solid var(--line);border-radius:8px}
+.applicationGrid h4{margin:0 0 8px;color:var(--navy);font-size:15px}
+.applicationGrid p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.industryChips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.industryChips li{padding:10px 16px;border:1px solid #b9dcec;border-radius:999px;background:#e8f5fb;color:var(--deep);font-size:13px;font-weight:600}
+
+/* AI and delivery */
+.economics{padding:72px 0;background:#0a2845}
+.economics .leadCopy{color:#b5c7d5}
+.twoColWide{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.darkList{margin:22px 0 0;padding:0;list-style:none}
+.darkList li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid #ffffff1f;color:#d5e2ec;font-size:14px;line-height:1.6}
+.darkList li:before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.darkHeading{margin:0;color:white;font-size:22px;line-height:1.3}
+.lmsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
+.lmsGrid article{padding:18px;border:1px solid #ffffff24;border-radius:8px}
+.lmsGrid strong{display:block;color:white;font-size:14px}
+.lmsGrid span{display:block;margin-top:6px;color:#aebfcd;font-size:13px;line-height:1.6}
+
+/* Outcomes */
+.outcomeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.outcomeGrid li{display:flex;align-items:flex-start;gap:10px;padding:18px;border:1px solid var(--line);border-radius:8px;color:var(--navy);font-size:14px;font-weight:600;line-height:1.45}
+.outcomeGrid svg{flex:none;margin-top:1px;color:var(--blue)}
+
+/* Case study */
+.caseStudy{padding:72px 0;background:var(--paper);border-block:1px solid var(--line)}
+.checkList{margin:20px 0 28px;padding:0;list-style:none}
+.checkList li{display:flex;gap:10px;padding:9px 0;color:var(--ink);font-size:15px;line-height:1.6}
+.checkList svg{flex:none;margin-top:4px;color:var(--blue)}
+
+/* Why Ivy and steps */
+.roadmap{padding:72px 0;background:linear-gradient(120deg,#0b3156,var(--navy))}
+.stepsHeading{margin:52px 0 20px;color:white;font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.steps li{padding:20px;border:1px solid #ffffff24;border-radius:8px;color:white;font-size:15px;font-weight:600;line-height:1.4}
+.steps span{display:block;margin-bottom:14px;color:var(--amber);font-size:12px}
+.stepsNote{margin:22px 0 0;color:#a9bdce;font-size:15px;line-height:1.7}
+
+/* FAQ */
+.faqSection{padding:72px 0;background:var(--paper)}
+.faqHead{max-width:760px;margin-bottom:30px}
+.faqList{border-top:1px solid #cfdae3}
+.faqList details{border-bottom:1px solid #cfdae3}
+.faqList summary{position:relative;padding:22px 50px 22px 0;color:var(--navy);font-size:17px;font-weight:700;cursor:pointer;list-style:none}
+.faqList summary::-webkit-details-marker{display:none}
+.faqList summary:after{content:"+";position:absolute;right:8px;top:18px;color:var(--blue);font-size:26px;font-weight:400}
+.faqList details[open] summary:after{content:"\2212"}
+.faqList p{max-width:900px;margin:0;padding:0 50px 22px 0;color:var(--muted);font-size:15px;line-height:1.75}
+
+/* Consultation form */
+.formLayout{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.expect{margin-top:28px;padding:22px 24px;border-left:3px solid var(--amber);background:var(--paper)}
+.expect h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+.expect p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+.expect b{color:var(--navy)}
+.form{padding:30px;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:0 18px 50px #0b53941a}
+.formGroup{margin:0 0 22px;padding:0;border:0}
+.formGroup legend{margin-bottom:12px;color:var(--deep);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:13px;font-weight:600}
+.req{color:#c2410c}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form select,.form textarea{width:100%;padding:11px 12px;border:1px solid #c9d6e1;border-radius:6px;background:white;color:var(--ink);font:inherit;font-size:14px;font-weight:400}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.form textarea{resize:vertical}
+.fullWidth{width:100%}
+.serviceChips{display:flex;flex-wrap:wrap;gap:8px}
+.serviceChips label{flex-direction:row;align-items:center;gap:7px;padding:8px 12px;border:1px solid #c9d6e1;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer}
+.serviceChips input{width:14px;height:14px;accent-color:var(--blue)}
+.serviceChips .chipActive{border-color:var(--blue);background:#e8f5fb;color:var(--deep)}
+.consent{flex-direction:row!important;align-items:flex-start;gap:10px!important;margin-bottom:20px;font-weight:400!important;line-height:1.55}
+.consent input{flex:none;width:16px;height:16px;margin-top:2px;accent-color:var(--blue)}
+.consent a{color:var(--deep);text-decoration:underline}
+.honeypot{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.formError{margin:0 0 16px;padding:12px 14px;border-radius:6px;background:#fdecec;color:#9b1c1c;font-size:14px}
+.formSuccess{padding:40px 30px;border:1px solid var(--line);border-radius:12px;background:white;text-align:center;color:var(--blue)}
+.formSuccess h3{margin:14px 0 8px;color:var(--navy);font-size:22px}
+.formSuccess p{margin:0;color:var(--muted);font-size:15px}
+
+/* Final banner */
+.cta{padding:72px 0;text-align:center;background:linear-gradient(120deg,#0b5394,#1a98cb);color:white}
+.cta .eyebrow{color:#d7f0fb}
+.cta h2{color:white;font-size:clamp(32px,4.4vw,52px)}
+.cta>div>p:not(.eyebrow){max-width:650px;margin:22px auto 28px;color:#e6f4fb;font-size:17px;line-height:1.7}
+.cta .button{background:white;color:var(--deep)}
+.cta .button:hover{background:#e8f5fb}
+
+@media(max-width:1100px){
+  .framework{grid-template-columns:repeat(4,1fr)}
+  .framework li{border-bottom:1px solid var(--line)}
+  .applicationGrid,.outcomeGrid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .heroGrid,.twoCol,.twoColWide,.heading,.logoHead,.formLayout{grid-template-columns:1fr;gap:30px}
+  .pillars,.portfolioGrid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .applicationGrid,.outcomeGrid{grid-template-columns:1fr 1fr}
+  .transform{grid-template-columns:1fr}
+  .transformArrow{justify-self:center;transform:rotate(90deg)}
+}
+@media(max-width:600px){
+  .shell{width:calc(100% - 32px)}
+  .section,.economics,.caseStudy,.roadmap,.faqSection,.cta{padding:44px 0}
+  .heroGrid{padding:36px 0 44px}
+  .heroPoints,.pillars,.portfolioGrid,.applicationGrid,.outcomeGrid,.steps,.lmsGrid,.formGrid{grid-template-columns:1fr}
+  .framework{grid-template-columns:1fr}
+  .framework li{border-right:0}
+  .framework b{margin-bottom:8px}
+  .actions{flex-direction:column}
+  .actions a{width:100%}
+  .button{width:100%;min-height:auto;padding:14px 18px}
+  .form{padding:20px 16px}
+  .logoItem{width:170px;height:92px;padding:19px 24px}
+  .logoItem img{height:52px}
+  .faqList summary{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.logoTrack{animation:none}.logoCarousel{overflow-x:auto;mask-image:none}}

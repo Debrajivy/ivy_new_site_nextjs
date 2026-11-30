@@ -66,6 +66,7 @@ Key facts (approved figures; please quote these exactly):
 - [AI for HR Teams](https://ivyproschool.com/enterprise/ai-for-hr-team): An enterprise AI programme for HR teams. Turn HR work into measurable action.
 - [AI for Leaders & CXOs: Executive AI Training & Workshops](https://ivyproschool.com/enterprise/ai-for-leaders-and-cxos): Empower decision-makers with hands-on AI tools, ROI modeling, and prompt engineering. Custom executive AI leadership program for enterprise teams.
 - [AI for Sales & MIS Automation](https://ivyproschool.com/enterprise/ai-for-sales): A customized enterprise AI program that helps Sales and MIS teams automate recurring reporting, reconciliation, analysis and follow-up workflows with responsible AI and Microsoft 365 Copilot.
+- [Enterprise E-Learning Solutions](https://ivyproschool.com/enterprise/elearning-content-development): Custom e-learning content development for organizations: expert-led videos, 3D character-based learning, animated safety videos, AI-assisted 3D explainers, interactive SCORM packages and digital learning delivery.
 
 ## About Ivy
 

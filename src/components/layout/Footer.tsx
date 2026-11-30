@@ -23,6 +23,7 @@ const business = [
   ['AI for Leaders & CXOs', '/enterprise/ai-for-leaders-and-cxos'],
   ['AI for Sales', '/enterprise/ai-for-sales'],
   ['AI for HR Teams', '/enterprise/ai-for-hr-team'],
+  ['E-Learning Solutions', '/enterprise/elearning-content-development'],
 ];
 
 const company = [
