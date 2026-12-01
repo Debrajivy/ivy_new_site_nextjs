@@ -236,6 +236,7 @@ const enterprisePrograms = [
   { title: "AI for Finance Team", href: "/enterprise/ai-for-finance-team", description: "Apply AI to analysis, reporting, controls, and finance workflows.", icon: Building },
   { title: "AI for HR Team", href: "/enterprise/ai-for-hr-team", description: "Build safer, faster, people-first HR workflows with AI.", icon: Users },
   { title: "AI for Sales", href: "/enterprise/ai-for-sales", description: "Use AI across prospecting, account planning, and sales execution.", icon: Briefcase },
+  { title: "E-Learning Solutions", href: "/enterprise/elearning-content-development", description: "Custom e-learning content, 3D and expert videos, SCORM and learning delivery.", icon: BookOpen },
   // { title: "AI for Marketing", href: "/enterprise/ai-for-marketing", description: "Scale research, content, campaigns, and marketing intelligence." },
 ]
 
