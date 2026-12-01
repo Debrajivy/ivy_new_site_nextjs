@@ -52,7 +52,7 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  title,
+  title: "Advanced Prompting: Few-Shot and Chain-of-Thought",
   description,
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },

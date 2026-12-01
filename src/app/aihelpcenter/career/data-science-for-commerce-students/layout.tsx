@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Is Data Science a Good Career for Commerce Students? | Career Guide 2025 | Ivy Pro School",
+  title: "Data Science for Commerce Students | Ivy Pro School",
   description:
     "A complete, practical roadmap for BCom graduates entering Data Science and Analytics careers — covering skills, roles, salary, and the step-by-step path from commerce to Business Analyst, Data Analyst, and beyond.",
   openGraph: {

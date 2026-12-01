@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How to Use Claude AI Like a Pro: Complete Beginner to Advanced Guide | AI Strategy (PM) | Ivy Pro School",
+  title: "How to Use Claude AI: Beginner to Advanced | Ivy Pro School",
   description:
     "Master Claude AI from beginner to advanced — learn Claude Chat, Projects, Artifacts, Skills, Claude Code, Co-Work, MCP connectors, and real automation workflows with this complete guide.",
   openGraph: {

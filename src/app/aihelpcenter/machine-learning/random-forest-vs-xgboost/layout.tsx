@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title:
-    "Random Forest vs XGBoost: Differences, Use Cases & When to Use Each | Ivy Professional School",
+    "Random Forest vs XGBoost | Ivy Pro School",
   description:
     "Random Forest builds trees in parallel and averages them. XGBoost builds trees in sequence, each fixing the last. Learn the differences, tested results, and when to use each.",
   openGraph: {

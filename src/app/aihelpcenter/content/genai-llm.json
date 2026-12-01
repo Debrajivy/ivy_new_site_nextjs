@@ -687,7 +687,7 @@
         },
         {
           "id": "what-is-generative-ai",
-          "metaTitle": "What Is Generative AI? Beginner's Guide + Hands-On Exercise | Ivy Pro School",
+          "metaTitle": "What Is Generative AI? Beginner's Guide | Ivy Pro School",
           "title": "Generative AI Beginner's Guide: Your First Hands-On Exercise",
           "description": "Learn what generative AI is, how it differs from traditional AI, where LLMs fit in, and complete your first practical experiment.",
           "duration": "10â€“12 min read",
@@ -1498,7 +1498,7 @@
       "topics": [
         {
           "id": "how-llms-generate-insights",
-          "metaTitle": "How LLMs Generate Insights | Understanding Large Language Models",
+          "metaTitle": "How LLMs Generate Insights | Ivy Pro School",
           "title": "Using LLMs to Generate High-Impact Business Insights",
           "description": "Use LLMs to transform data into high-impact actionable business insights.",
           "duration": "15 min read",
@@ -2503,7 +2503,7 @@
       ,
         {
           "id": "what-an-embedding-actually-is",
-          "metaTitle": "What an Embedding Actually Is: How AI Turns Meaning Into Numbers",
+          "metaTitle": "What an Embedding Is: How AI Turns Meaning Into Numbers",
           "title": "What an Embedding Actually Is: How AI Turns Meaning Into Numbers",
           "description": "Learn how embeddings turn text, images, and other information into vectors that power semantic search, RAG, recommendations, and vector databases.",
           "duration": "14 min read",

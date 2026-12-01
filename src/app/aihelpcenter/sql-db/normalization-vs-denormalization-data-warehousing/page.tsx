@@ -8,7 +8,7 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
 
 const canonicalUrl = "https://ivyproschool.com/aihelpcenter/sql-db/normalization-vs-denormalization-data-warehousing";
-const title = "Normalization vs Denormalization in Data Warehousing | Ivy Pro School";
+const title = "Normalization vs Denormalization | Ivy Pro School";
 const headline = "Normalization vs Denormalization in Data Warehousing: A Practical Tutorial";
 const description =
   "A SQL tutorial on normalization and denormalization in data warehousing: normalize to 3NF step by step, build the star schema from it, and know which layer needs which.";

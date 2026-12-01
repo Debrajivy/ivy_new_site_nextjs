@@ -25,14 +25,14 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  title: "Prompt Engineering Basics: The 5-Part Framework for Better AI Answers",
+  title: "Prompt Engineering Basics: The 5-Part Framework",
   description: "Prompt engineering basics for students: a simple 5-part framework (role, task, context, format, constraints), examples and a 25-minute exercise.",
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },
   openGraph: {
     type: "article",
     url: canonicalUrl,
-    title: "Prompt Engineering Basics: The 5-Part Framework for Better AI Answers",
+    title: "Prompt Engineering Basics: The 5-Part Framework",
     description: "Prompt engineering basics for students: a simple 5-part framework (role, task, context, format, constraints), examples and a 25-minute exercise.",
     siteName: "Ivy Professional School",
     publishedTime: "2026-10-23T00:00:00+05:30",

@@ -21,7 +21,7 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700
 
 const PAGE_PATH ="/enterprise/elearning-content-development";
 const PAGE_URL = `${COMPANY.url}${PAGE_PATH}`;
-const TITLE = "Custom E-Learning Development Services | Ivy Professional School";
+const TITLE = "Custom E-Learning Development Services | Ivy Pro School";
 const DESCRIPTION =
   "Transform workforce learning with Ivy's customized e-learning services, expert-led videos, 3D animation, interactive SCORM content and digital learning solutions.";
 

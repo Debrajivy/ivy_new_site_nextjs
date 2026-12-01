@@ -10,6 +10,7 @@
       "topics": [
         {
           "id": "how-to-use-microsoft-copilot-to-automate-excel-data-cleaning",
+          "metaTitle": "Copilot for Excel Data Cleaning: How-To | Ivy Pro School",
           "title": "How to use Microsoft Copilot to automate Excel data cleaning",
           "description": "Learn how to prepare Excel data for Microsoft Copilot, remove duplicates, standardize text, fix data-entry issues, handle missing values, and generate formulas with natural-language prompts.",
           "duration": "12 min read",

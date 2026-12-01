@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Data Science & AI Careers in Kolkata: The Complete 2026 Guide | Ivy Pro School",
+  title: "Data Science & AI Careers in Kolkata 2026 | Ivy Pro School",
   description:
     "Everything you need to know about the booming Data Science, Machine Learning, and AI job market in Kolkata — top roles, salary ranges, must-have skills, and how to launch your career in 2026.",
   openGraph: {

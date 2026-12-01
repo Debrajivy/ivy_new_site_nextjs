@@ -38,8 +38,8 @@ export const DE_BRAND = "Ivy Professional School";
 export function dePageTitle(slug: string) {
   const city = cityOf(slug);
   return city
-    ? `Data Engineering Course in ${city}: PySpark, Databricks and Azure | Ivy Professional School`
-    : "Data Engineering Course: PySpark, Databricks and Azure | Ivy Professional School";
+    ? `Data Engineering Course in ${city} | Ivy Pro School`
+    : "Data Engineering Course on Azure Databricks | Ivy Pro School";
 }
 export function deMetaDescription(slug: string) {
   const city = cityOf(slug);
