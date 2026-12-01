@@ -11,6 +11,7 @@ import FaqJsonLd from "@/components/seo/FaqJsonLd"
 import { getCoursePageFaqs } from "@/lib/course-faqs"
 import { DE_BRAND, deMetaDescription, isDataEngineeringSlug } from "@/lib/data-engineering-course"
 import CourseAccreditation from "@/components/courses/CourseAccreditation"
+import CourseAtAGlance from "@/components/courses/CourseAtAGlance"
 import CourseEnrollCTA from "@/components/courses/CourseEnrollCTA"
 import CourseJobSupport from "@/components/courses/CourseJobSupport"
 import type { Metadata } from "next"
@@ -93,6 +94,7 @@ export default async function CoursePage({ params }: AsyncPageProps) {
           <CourseSubNavigation course={{ title: course.title }} />
           {course.title === "AI for Entrepreneurs" && <CourseEntrepreneurTestimonials />}
           <CourseAIAdvisorShell courseTitle={course.title} courseSlug={course.slug} />
+          <CourseAtAGlance slug={course.slug} title={course.title} />
           {/* Anchor targets */}
           <div id="course-accreditation-section">
             <CourseAccreditation />
