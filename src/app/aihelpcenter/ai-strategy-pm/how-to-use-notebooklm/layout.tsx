@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How to Use NotebookLM: Complete Guide to Features, Pricing, and Best Practices | Ivy Pro School",
+  title: "How to Use NotebookLM: Features and Pricing | Ivy Pro School",
   description:
     "Complete guide to NotebookLM — features, pricing plans, use cases, audio overviews, slide decks, mind maps, best practices, alternatives, and whether it's worth it in 2026.",
   openGraph: {

@@ -2,7 +2,7 @@ import { COMPANY } from "@/lib/company-facts";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Student Reviews & Success Stories | Ivy Professional School | 4.8★ Rated",
+  title: "Ivy Pro School Reviews: Student Success Stories",
   description:
     "Read " + COMPANY.googleReviewsLabel + " Google reviews of Ivy Professional School's Data Science, Generative AI & Analytics courses. Watch video testimonials from alumni placed at Amazon, Google, IBM, Deloitte & 500+ firms.",
   keywords: [
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "best data science institute Kolkata",
   ],
   openGraph: {
-    title: "Student Reviews & Success Stories | Ivy Professional School | 4.8★ Rated",
+    title: "Ivy Pro School Reviews: Student Success Stories",
     description:
       COMPANY.googleReviewsLabel + " Google reviews. Watch video stories from alumni now at Amazon, Google, Deloitte & IBM. See how Ivy Pro's Data Science & AI courses transform careers.",
     url: "https://ivyproschool.com/reviews",

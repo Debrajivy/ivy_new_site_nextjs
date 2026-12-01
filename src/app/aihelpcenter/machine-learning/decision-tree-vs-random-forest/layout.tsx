@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Decision Tree vs Random Forest: Differences, Use Cases & When to Use Each | Ivy Pro School",
+  title: "Decision Tree vs Random Forest | Ivy Pro School",
   description:
     "Understand the difference between Decision Tree and Random Forest with real-world examples, performance metrics, and use cases. A complete beginner-to-advanced guide for 2026.",
   openGraph: {

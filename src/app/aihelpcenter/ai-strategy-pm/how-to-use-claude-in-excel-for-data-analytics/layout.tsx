@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How to Use Claude in Excel for Data Analytics | AI Strategy (PM) | Ivy Pro School",
+  title: "Claude in Excel for Data Analytics | Ivy Pro School",
   description:
     "Learn how to use Claude as an AI co-analyst inside Microsoft Excel — from cleaning data and writing formulas to interpreting trends and generating insights without leaving your spreadsheet.",
   openGraph: {

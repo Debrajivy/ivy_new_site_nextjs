@@ -108,7 +108,7 @@ const faqStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title,
+  title: "Data Cleaning in Pandas: Step-by-Step Tutorial",
   description,
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },

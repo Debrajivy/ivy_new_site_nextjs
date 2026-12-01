@@ -14,7 +14,7 @@ const canonical =
   "https://ivyproschool.com/aihelpcenter/machine-learning/bagging-vs-boosting-machine-learning";
 
 export const metadata: Metadata = {
-  title: `${title} | Ivy Professional School`,
+  title: "Bagging vs Boosting in Machine Learning | Ivy Pro School",
   description,
   alternates: { canonical },
   authors: [

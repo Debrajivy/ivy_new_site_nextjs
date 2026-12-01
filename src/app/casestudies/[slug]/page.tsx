@@ -40,6 +40,36 @@ const caseStudySlugs = [
   "subscription-pricing-a-b-test-analysis",
 ];
 
+// Shorter names for case studies whose full title would be over 60 characters (SEO-027).
+const shortCaseStudyNames: Record<string, string> = {
+  "ai-for-leaders-enabling-cxos-and-senior-executives-to-drive-enterprise-transformation": "AI for Leaders and CXOs",
+  "enterprise-wide-training-in-data-analytics-data-science-and-ai": "Enterprise Data and AI Training",
+  "establishing-gurukul-a-centralized-learning-and-development-department-for-workforce-transformation": "Gurukul L&D Department",
+  "customer-profitability-and-loyalty-analysis": "Customer Profitability Analysis",
+  "student-performance-and-scholarship-analysis": "Student Scholarship Analysis",
+  "student-screening-and-failed-subject-analysis": "Student Screening Analysis",
+  "subscription-pricing-a-b-test-analysis": "Subscription Pricing A/B Test",
+  "batch-wise-order-packaging-allocation": "Order Packaging Allocation",
+  "quarter-wise-salesman-bonus-analysis": "Salesman Bonus Analysis",
+  "inventory-vs-sales-demand-alignment": "Inventory vs Sales Demand",
+  "customer-churn-prediction-strategy": "Customer Churn Prediction",
+  "daily-employee-salary-calculation": "Daily Salary Calculation",
+  "food-delivery-performance-analysis": "Food Delivery Performance",
+  "hotel-booking-cancellation-analysis": "Hotel Booking Cancellations",
+  "insurance-claim-severity-analysis": "Insurance Claim Severity",
+};
+
+const SMALL_WORDS = new Set(["and", "vs", "of", "in", "for", "to", "with", "a"]);
+
+const caseStudyPageTitle = (slug: string, readableTitle: string) => {
+  const full = `${readableTitle} | Case Study | Ivy Professional School`;
+  if (full.length <= 60) return full;
+  const name =
+    shortCaseStudyNames[slug] ??
+    slug.split("-").map((w, i) => (i && SMALL_WORDS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(" ");
+  return `${name} Case Study | Ivy Pro School`;
+};
+
 const titleFromSlug = (slug: string) => {
   try {
     return decodeURIComponent(slug);
@@ -66,15 +96,16 @@ export async function generateMetadata({ params }: AsyncPageProps): Promise<Meta
   const readableTitle = normalizedSlug
     .replace(/-/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase());
+  const pageTitle = caseStudyPageTitle(normalizedSlug, readableTitle);
 
   return {
-    title: `${readableTitle} | Case Study | Ivy Professional School`,
+    title: pageTitle,
     description: `Read the ${readableTitle} case study from Ivy Professional School.`,
     alternates: {
       canonical: `https://ivyproschool.com/casestudies/${normalizedSlug}`,
     },
     openGraph: {
-      title: `${readableTitle} | Case Study | Ivy Professional School`,
+      title: pageTitle,
       description: `Read the ${readableTitle} case study from Ivy Professional School.`,
       url: `https://ivyproschool.com/casestudies/${normalizedSlug}`,
       type: "article",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Top Low-Code AI Workflow Automation Tools in 2026 + How to Implement Them | AI Strategy (PM) | Ivy Pro School",
+  title: "Low-Code AI Workflow Automation Tools 2026 | Ivy Pro School",
   description:
     "Discover the top low-code AI workflow automation tools in 2026 — Zapier, Make, n8n, Power Automate, Vellum AI and more. Learn how to implement AI workflows step by step with real use cases.",
   openGraph: {

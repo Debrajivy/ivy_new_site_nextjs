@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI for Leaders & CXOs: Executive AI Training & Workshops | Ivy Pro School",
+  title: "AI for Leaders & CXOs: Executive AI Training",
   description: "Empower decision-makers with hands-on AI tools, ROI modeling, and prompt engineering. Custom 8-hour executive AI leadership program for enterprise teams.",
   keywords: ["AI for leaders", "AI for CXOs", "executive AI training", "enterprise AI training", "generative AI for business leaders", "AI leadership program"],
   alternates: { canonical: "/enterprise/ai-for-leaders-and-cxos" },

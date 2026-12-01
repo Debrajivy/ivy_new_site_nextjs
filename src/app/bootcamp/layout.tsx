@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free AI & Data Science Bootcamps | Live Online Workshops | Ivy Pro School",
+  title: "Free AI & Data Science Bootcamps | Ivy Pro School",
   description:
     "Join free live bootcamps on Generative AI, AI Agents, SQL, Python, Excel and more. Hands-on workshops mentored by industry experts. Get certified with Ivy Pro School.",
   openGraph: {
-    title: "Free AI & Data Science Bootcamps | Live Online Workshops | Ivy Pro School",
+    title: "Free AI & Data Science Bootcamps | Ivy Pro School",
     description:
       "Free live bootcamps on Gen AI, AI Agents, SQL, Python and Excel. Hands-on sessions mentored by Ivy Pro School experts. Limited seats — register now.",
     url: "https://ivyproschool.com/bootcamp",

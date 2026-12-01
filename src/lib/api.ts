@@ -111,7 +111,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "Generative AI Certification Course with Placement Assistance | Ivy Professional School ",
+      title: "Generative AI Certification Course | Ivy Pro School",
       description: "IIT Guwahati GenAI certification. Master ChatGPT, LLMs, build AI apps. 20+ projects. 1,220 students. Pay After Placement. 4.8★. Apply for 18-week program!",
       bio: "Learn advanced Gen AI skills, build super-functional apps, get certified by IVY, and become the perfect job candidate in 18 weeks."
 
@@ -741,7 +741,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Science Course | NASSCOM & IIT Certified | Pay After Placement | 4.8★ Ivy",
+      title: "Data Science and Machine Learning Course | Ivy Pro School",
       description: "Data Science with IIT faculty. Python, SQL, ML, AI, Tableau. Pay After Placement. 37,500 students enrolled. 4.8★ rating. Placements at Amazon, IBM. Apply now!",
       bio: "Data Science with IIT faculty. Python, SQL, ML, AI, Tableau. Pay After Placement. 37,500 students enrolled. 4.8★ rating. Placements at Amazon, IBM. Apply now!"
 
@@ -1042,7 +1042,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics and Generative AI Course Course in Tableau & Power BI",
+      title: "Data Visualization Course: Tableau & Power BI",
       description: "Join IBM Certified Data Science course with Visualization. Work on 25+ real-world projects. Mentors from IIT, IIM, & US universities. Get placement support.",
       bio: "Learn data science and visualization skills to analyze data, uncover hidden patterns, and tell powerful stories using MySQL, Python, PowerBI, and more."
 
@@ -1249,7 +1249,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Best Data Analytics With Visualization Course with Placement Support",
+      title: "Data Analytics Course with Visualization | Ivy Pro School",
       description: "Learn Data Analytics with hands-on projects, real-world datasets, and industry tools. Build in-demand skills, earn a recognized certification, and become job-ready with placement support in 12–14 months.",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 
@@ -1491,7 +1491,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics and Generative AI Course with Placement Support  | Ivy Professional School",
+      title: "Data Analytics and Generative AI Course | Ivy Pro School",
       description: "Join Business Analytics course in collaboration with IBM. Learn in Classroom / Online Live & work on 20+ industry projects with IIT, IIM faculty",
       bio: "Learn business analytics with advanced tools like Excel, SQL, Python, R, Tableau, etc., and become a data expert employers want to hire."
 
@@ -3209,7 +3209,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Science Course in Kolkata with Placement Support | Ivy Professional School",
+      title: "Data Science Course in Kolkata | Ivy Pro School",
       description: "Enroll in the Data Science Course in Kolkata by Ivy Professional School. Learn Machine Learning & AI with real projects, expert mentors, and strong placement support.",
       bio: "Looking to build a high-growth career in analytics, Machine Learning, and Artificial Intelligence? The Data Science Course in Kolkata by Ivy Professional School is designed to help students and working professionals master industry-relevant data science skills with hands-on projects, expert faculty, and career-focused training.\n\n Kolkata is fast emerging as a technology and analytics hub, and our Data Science program equips you with practical knowledge, real-world exposure, and placement assistance to compete in top data-driven roles across India."
 
@@ -3513,7 +3513,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Science Course in Delhi with Placement Support | Ivy Professional School",
+      title: "Data Science Course in Delhi | Ivy Pro School",
       description: "Enroll in Ivy Professional School’s Data Science Course in Delhi with hands-on projects, expert mentorship, and career-focused analytics training.",
       bio: "Looking to build a high-growth career in analytics, Machine Learning, and Artificial Intelligence? The Data Science Course in Kolkata by Ivy Professional School is designed to help students and working professionals master industry-relevant data science skills with hands-on projects, expert faculty, and career-focused training.\n\n Kolkata is fast emerging as a technology and analytics hub, and our Data Science program equips you with practical knowledge, real-world exposure, and placement assistance to compete in top data-driven roles across India."
 
@@ -3816,7 +3816,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Science Course in Pune with Placement Support | Ivy Professional School",
+      title: "Data Science Course in Pune | Ivy Pro School",
       description: "Join Ivy Professional School’s Data Science Course in Pune with hands-on projects, expert mentors, and industry-focused analytics training.",
       bio: "Looking to build a high-growth career in analytics, Machine Learning, and Artificial Intelligence? The Data Science Course in Kolkata by Ivy Professional School is designed to help students and working professionals master industry-relevant data science skills with hands-on projects, expert faculty, and career-focused training.\n\n Kolkata is fast emerging as a technology and analytics hub, and our Data Science program equips you with practical knowledge, real-world exposure, and placement assistance to compete in top data-driven roles across India."
 
@@ -4120,7 +4120,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Science Course in Chennai with Placement Support | Ivy Pro School",
+      title: "Data Science Course in Chennai | Ivy Pro School",
       description: "Learn data science in Chennai with Ivy Professional School. Master analytics, machine learning, and AI through real-world projects, expert mentorship, and career-focused training. Build job-ready skills for top roles in IT, fintech, and analytics.",
       bio: "Looking to build a high-growth career in analytics, Machine Learning, and Artificial Intelligence? The Data Science Course in Kolkata by Ivy Professional School is designed to help students and working professionals master industry-relevant data science skills with hands-on projects, expert faculty, and career-focused training.\n\n Kolkata is fast emerging as a technology and analytics hub, and our Data Science program equips you with practical knowledge, real-world exposure, and placement assistance to compete in top data-driven roles across India."
 
@@ -4424,7 +4424,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Science Course in Bangalore with Placement | Ivy Professional School",
+      title: "Data Science Course in Bangalore | Ivy Pro School",
       description: "Job-ready Data Science course in Bangalore with ML & GenAI. Learn Excel, SQL, Python through projects, build a portfolio, and get placement support.",
       bio: "Looking to build a high-growth career in analytics, Machine Learning, and Artificial Intelligence? The Data Science Course in Kolkata by Ivy Professional School is designed to help students and working professionals master industry-relevant data science skills with hands-on projects, expert faculty, and career-focused training.\n\n Kolkata is fast emerging as a technology and analytics hub, and our Data Science program equips you with practical knowledge, real-world exposure, and placement assistance to compete in top data-driven roles across India."
 
@@ -4730,7 +4730,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Science Course in Mumbai with Placement Support | Ivy Professional School",
+      title: "Data Science Course in Mumbai | Ivy Pro School",
       description: "Join Ivy Professional School’s Data Science Course in Mumbai with Machine Learning & AI. Industry projects, expert mentors, and career-focused learning.",
       bio: "Looking to build a high-growth career in analytics, Machine Learning, and Artificial Intelligence? The Data Science Course in Kolkata by Ivy Professional School is designed to help students and working professionals master industry-relevant data science skills with hands-on projects, expert faculty, and career-focused training.\n\n Kolkata is fast emerging as a technology and analytics hub, and our Data Science program equips you with practical knowledge, real-world exposure, and placement assistance to compete in top data-driven roles across India."
 
@@ -5035,7 +5035,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics Course in Kolkata with Placement Support | Ivy Professional School",
+      title: "Data Analytics Course in Kolkata | Ivy Pro School",
       description: "Join Ivy Professional School’s Data Analytics With Visualization in Kolkata with real-world projects, Python, SQL, Power BI & career support. Enroll now!",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 
@@ -5289,7 +5289,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics Course in Delhi with Placement Support | Ivy Professional School",
+      title: "Data Analytics Course in Delhi | Ivy Pro School",
       description: "Learn Data Analytics in Delhi with Ivy Professional School - Python, SQL, Excel, Power BI. Includes projects & placement help.",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 
@@ -5542,7 +5542,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics Training in Bangalore + Placement Support | Ivy Professional School",
+      title: "Data Analytics Course in Bangalore | Ivy Pro School",
       description: "Enroll in Ivy Professional School’s Data Analytics With Visualization in Bangalore with hands-on projects, Python, SQL, Power BI & career support.",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 
@@ -5795,7 +5795,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics Training in Mumbai + Placement Support | Ivy Professional School",
+      title: "Data Analytics Course in Mumbai | Ivy Pro School",
       description: "Join Ivy Professional School’s Data Analytics With Visualization in Mumbai - Learn top tools with hands-on projects & career support.",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 
@@ -6048,7 +6048,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics Training in Pune + Placement Support | Ivy Professional School",
+      title: "Data Analytics Course in Pune | Ivy Pro School",
       description: "Join Ivy Professional School’s Data Analytics With Visualization in Mumbai - Learn top tools with hands-on projects & career support.",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 
@@ -6302,7 +6302,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "Generative AI Course in Kolkata with Placement Assistance | Ivy Professional School",
+      title: "Generative AI Course in Kolkata | Ivy Pro School",
       description: "JEnroll in the Generative AI Course in Kolkata by Ivy Professional School. Learn to build GPT models, GANs, and deploy real-world AI projects with expert guidance.",
       bio: "Learn advanced Gen AI skills, build super-functional apps, get certified by IVY, and become the perfect job candidate in 18 weeks."
 
@@ -6585,7 +6585,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "Generative AI Course in Bangalore with Placement Assistance | Ivy Professional School",
+      title: "Generative AI Course in Bangalore | Ivy Pro School",
       description: "Enroll in Ivy Professional School’s Generative AI Course in Bangalore. Master AI tools, build real-world projects & get certified with 100% placement assistance.",
       bio: "Learn advanced Gen AI skills, build super-functional apps, get certified by IVY, and become the perfect job candidate in 18 weeks."
 
@@ -6866,7 +6866,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "Generative AI Course in Delhi with Placement Support | Ivy Professional School",
+      title: "Generative AI Course in Delhi | Ivy Pro School",
       description: "Master Generative AI in Delhi—build GPT apps, LLM projects, and multimodal AI solutions with expert mentorship and industry-recognized certification.",
       bio: "Learn advanced Gen AI skills, build super-functional apps, get certified by IVY, and become the perfect job candidate in 18 weeks."
 
@@ -7147,7 +7147,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "Generative AI Course in Mumbai with Placement Assistance | Ivy Professional School",
+      title: "Generative AI Course in Mumbai | Ivy Pro School",
       description: "Join Ivy Professional School’s Generative AI Course in Mumbai. Gain hands‑on experience with AI tools, build projects, get certified, and access placement support.",
       bio: "Learn advanced Gen AI skills, build super-functional apps, get certified by IVY, and become the perfect job candidate in 18 weeks."
 
@@ -7428,7 +7428,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "Generative AI Course in Pune with Placement Assistance| Ivy Professional School",
+      title: "Generative AI Course in Pune | Ivy Pro School",
       description: "Join Ivy Professional School's Generative AI Course in Pune. Build AI models and enhance your career with hands-on training and expert mentorship.",
       bio: "Learn advanced Gen AI skills, build super-functional apps, get certified by IVY, and become the perfect job candidate in 18 weeks."
 
@@ -7711,7 +7711,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "Generative AI Course in Chennai with Placement Assistance| Ivy Professional School",
+      title: "Generative AI Course in Chennai | Ivy Pro School",
       description: "Enroll in the Generative AI Course in Chennai at Ivy Professional School. Gain practical AI skills with expert guidance and real-world projects.",
       bio: "Learn advanced Gen AI skills, build super-functional apps, get certified by IVY, and become the perfect job candidate in 18 weeks."
 
@@ -7993,7 +7993,7 @@ const courses: Course[] = [
     category: "Data Science",
     students: 5876,
     metaData: {
-      title: "AI for Entrepreneurs | Master Business Automation | Ivy Professional School",
+      title: "AI Course for Entrepreneurs: Business Automation",
       description: "Scale your business with GenAI. Learn to automate workflows, build custom AI agents, and drive ROI. 18-week strategic program for founders & leaders.",
       bio: "Master the ROI of Generative AI. Learn to build AI-driven operations, automate marketing, and lead your industry as an AI-first entrepreneur in just 6 weeks."
     },
@@ -8546,7 +8546,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "AI for Beginners Course with Industry ready portfolio | Ivy Professional School",
+      title: "AI Course for Beginners with Portfolio | Ivy Pro School",
       description: "Explore, create, and build with 15+ AI tools. A hands-on program for everyone who want to learn — no prior experience needed.",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 
@@ -8752,7 +8752,7 @@ const courses: Course[] = [
     category: "Deep Learning",
     students: 1243,
     metaData: {
-      title: "Data Analytics Training in Chennai + Placement Support | Ivy Professional School",
+      title: "Data Analytics Course in Chennai | Ivy Pro School",
       description: "Join Ivy Professional School’s Data Analytics With Visualization in Chennai - Learn top tools with hands-on projects & career support.",
       bio: "Learn to analyze and visualize data, work on industry projects, earn a prestigious certificate, and become a job-ready data analyst within 12-14 months."
 

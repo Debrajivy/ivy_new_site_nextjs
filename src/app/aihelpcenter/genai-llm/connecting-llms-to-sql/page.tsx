@@ -52,7 +52,7 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  title,
+  title: "Connecting LLMs to SQL with Text-to-SQL Agents",
   description,
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },

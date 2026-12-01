@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Claude Opus 4.7 vs. Claude Mythos: Full Benchmark Comparison | AI Strategy (PM) | Ivy Pro School",
+  title: "Claude Opus 4.7 vs Claude Mythos Benchmarks | Ivy Pro School",
   description:
     "Claude Opus 4.7 vs. Claude Mythos — complete benchmark breakdown across SWE-bench, BrowseComp, GPQA, MCP Atlas, OS World, and CyberGym. Which model should you use, and why is Mythos restricted?",
   openGraph: {

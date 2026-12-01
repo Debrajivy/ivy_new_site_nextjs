@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Star Schema vs Snowflake Schema: Differences, SQL Examples & When to Use | Data Engineering | Ivy Pro School",
+  title: "Star Schema vs Snowflake Schema with SQL | Ivy Pro School",
   description:
     "A complete guide to Star Schema and Snowflake Schema — key differences, SQL examples, performance trade-offs, and when to use each model in your data warehouse design.",
   openGraph: {

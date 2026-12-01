@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Enterprise Data Science & AI Training Success Stories | Ivy Pro School",
+  title: "Case Studies: Enterprise Data & AI Training | Ivy Pro School",
   description:
     "Explore real-world case studies of how Ivy Pro School transformed organizations with Data Science, AI, and Analytics training — from manufacturing giants to global retail leaders.",
   openGraph: {
-    title: "Case Studies | Enterprise Data Science & AI Training Success Stories | Ivy Pro School",
+    title: "Case Studies: Enterprise Data & AI Training | Ivy Pro School",
     description:
       "See how Ivy Pro School partnered with leading enterprises to drive workforce transformation through Data Science, AI, and Analytics — with measurable business impact.",
     url: "https://ivyproschool.com/casestudies",

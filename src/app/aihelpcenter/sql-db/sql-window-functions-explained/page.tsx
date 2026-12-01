@@ -14,7 +14,7 @@ const canonical =
   "https://ivyproschool.com/aihelpcenter/sql-db/sql-window-functions-explained";
 
 export const metadata: Metadata = {
-  title: `${title} | Ivy Professional School`,
+  title: "SQL Window Functions Explained | Ivy Pro School",
   description,
   alternates: { canonical },
   authors: [

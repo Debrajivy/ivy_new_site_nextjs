@@ -35,7 +35,7 @@
       "topics": [
         {
           "id": "etl-vs-elt-2026",
-          "metaTitle": "ETL vs ELT: Key Differences, When to Use & Tools in 2026 | Data Engineering | Ivy Pro School",
+          "metaTitle": "ETL vs ELT: Differences and Tools in 2026 | Ivy Pro School",
           "title": "What is the difference between ETL vs ELT in 2026",
           "description": "Understand ETL vs ELT — key differences, architecture comparisons, pros and cons, real-world case studies, and which framework to choose for your cloud-native data strategy in 2026.",
           "duration": "12 min read",
@@ -390,7 +390,7 @@
         },
         {
           "id": "apache-airflow-python-data-pipelines",
-          "metaTitle": "Building Scalable Data Pipelines with Apache Airflow and Python | Data Engineering | Ivy Pro School",
+          "metaTitle": "Data Pipelines with Airflow and Python | Ivy Pro School",
           "title": "Building Scalable Data Pipelines with Apache Airflow and Python",
           "description": "A beginner-friendly guide to modern ETL workflows — covering Apache Airflow DAGs, Python setup, real-world pipelines, best practices, monitoring, and the recommended 2026 data engineering tech stack.",
           "duration": "15 min read",
