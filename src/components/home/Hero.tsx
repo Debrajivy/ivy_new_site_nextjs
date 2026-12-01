@@ -138,7 +138,7 @@ const Hero = () => {
         {/* Centered Heading */}
         <div className="w-full text-center mb-6 md:mb-8">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-            India's #1 <span className="text-[#009fda]">Data & GenAI</span> Training Institute
+            <span className="text-[#009fda]">Data & GenAI</span> Training Institute
           </h1>
         </div>
 

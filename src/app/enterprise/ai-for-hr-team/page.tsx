@@ -88,5 +88,8 @@ export default function AIForHRPage(){return <div className={styles.page}><Navba
  </main><Footer/></div>}
 
 export const metadata: Metadata = {
+  title: "AI for HR Teams: Enterprise AI Training | Ivy Pro School",
+  description:
+    "Hands-on AI programme for HR teams: recruitment, payroll review, workforce reporting and employee service workflows, with human review built in.",
   alternates: { canonical: "https://ivyproschool.com/enterprise/ai-for-hr-team" },
 };
