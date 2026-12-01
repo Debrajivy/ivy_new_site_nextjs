@@ -161,5 +161,8 @@ const PrivacyPolicy = () => {
     export default PrivacyPolicy;
 
 export const metadata: Metadata = {
+  title: "Privacy Policy | Ivy Pro School",
+  description:
+    "How Ivy Professional School collects, uses and protects the personal information you share through our website, enquiry forms, courses and programmes.",
   alternates: { canonical: "https://ivyproschool.com/privacy" },
 };

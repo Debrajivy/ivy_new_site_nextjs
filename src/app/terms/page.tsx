@@ -157,5 +157,8 @@ const termsConditions = () => {
 export default termsConditions;
 
 export const metadata: Metadata = {
+  title: "Terms & Conditions | Ivy Pro School",
+  description:
+    "Terms and conditions for using the Ivy Professional School website, enrolling in our data and AI courses, and taking part in our training programmes.",
   alternates: { canonical: "https://ivyproschool.com/terms" },
 };
