@@ -16,11 +16,23 @@ export const showreel: VideoSlot = {
 
 // One demo per portfolio capability, in the same order as the portfolio section.
 export const capabilityVideos: Record<string, VideoSlot> = {
-  "expert-led": { title: "Expert-led real footage video demo", url: null },
+  "expert-led": {
+    title: "Expert-led real footage video demo",
+    url: "https://drive.google.com/file/d/1pYiSJpCWwYBv8dAkbgPcA9xnq4PuigQ5/view?usp=sharing",
+  },
   "3d-character": { title: "3D character-based learning demo", url: null },
-  "animated-safety": { title: "Animated learning and safety video demo", url: null },
-  "ai-3d-explainer": { title: "AI-assisted 3D explainer video demo", url: null },
-  scorm: { title: "Interactive SCORM package demo", url: null },
+  "animated-safety": {
+    title: "Animated learning and safety video demo",
+    url: "https://drive.google.com/file/d/15lS7auaAyLhTVITfbVtbs7Z5qnJlKAnR/view?usp=sharing",
+  },
+  "ai-3d-explainer": {
+    title: "AI-assisted 3D explainer video demo",
+    url: "https://drive.google.com/file/d/1JOP2nAbxbNwV0Yh5JO0FtvSE4qaxq4Mi/view?usp=sharing",
+  },
+  scorm: {
+    title: "Interactive SCORM package demo",
+    url: "https://drive.google.com/file/d/16cm6GeHgx7NJ1K8IOrZQLaJUNdHUHKY5/view?usp=sharing",
+  },
   prepai: { title: "PrepAI digital learning delivery demo", url: null },
 };
 
