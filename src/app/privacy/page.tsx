@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import React from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { withShareTags } from "@/lib/share-metadata";
 const PrivacyPolicy = () => {
     const containerStyle = {
         maxWidth: '800px',
@@ -160,9 +161,9 @@ const PrivacyPolicy = () => {
     
     export default PrivacyPolicy;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "Privacy Policy | Ivy Pro School",
   description:
     "How Ivy Professional School collects, uses and protects the personal information you share through our website, enquiry forms, courses and programmes.",
   alternates: { canonical: "https://ivyproschool.com/privacy" },
-};
+});

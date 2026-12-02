@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Case Studies: Enterprise Data & AI Training | Ivy Pro School",
   description:
     "Explore real-world case studies of how Ivy Pro School transformed organizations with Data Science, AI, and Analytics training — from manufacturing giants to global retail leaders.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     images: ["https://ivyproschool.com/assets/logo.webp"],
   },
   alternates: { canonical: "https://ivyproschool.com/casestudies" },
-};
+});
 
 export default function CaseStudiesLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

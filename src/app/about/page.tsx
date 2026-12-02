@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import About from "./About";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "About Ivy Professional School: Our Story and Leaders",
   description:
     "Discover Ivy Professional School's journey, meet founders Prateek and Eeshani Agrawal, and explore the Ivy ecosystem across AI, education, mobility and real estate.",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     description: "Meet our founders and explore the growing Ivy ecosystem.",
   },
   alternates: { canonical: "https://ivyproschool.com/about" },
-};
+});
 
 export default function AboutPage() {
   return <About />;

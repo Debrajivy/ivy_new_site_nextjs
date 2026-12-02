@@ -3,6 +3,7 @@ import Index from "@/pages/Index";
 import { COMPANY } from "@/lib/company-facts";
 
 
+import { withShareTags } from "@/lib/share-metadata";
 export default function Home() {
   return (
     <Index/>
@@ -15,7 +16,7 @@ const HOME_TITLE = "Ivy Professional School | Data & AI Training Institute";
 // Same wording as the root layout description, with figures from company-facts.
 const HOME_DESCRIPTION = `Advance your career in Data Science with Ivy Pro, trusted by ${COMPANY.alumniLabel} alumni across ${COMPANY.hiringCompaniesLabel} firms. Rated ${COMPANY.googleRating}/5. Industry-led training since ${COMPANY.foundingYear}.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: HOME_TITLE,
   alternates: { canonical: "https://ivyproschool.com/" },
   openGraph: {
@@ -33,4 +34,4 @@ export const metadata: Metadata = {
     site: "@IvyProSchool",
     images: ["https://ivyproschool.com/assets/logo.webp"],
   },
-};
+});

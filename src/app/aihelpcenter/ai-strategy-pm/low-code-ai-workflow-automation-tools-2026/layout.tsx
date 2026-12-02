@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Low-Code AI Workflow Automation Tools 2026 | Ivy Pro School",
   description:
     "Discover the top low-code AI workflow automation tools in 2026 — Zapier, Make, n8n, Power Automate, Vellum AI and more. Learn how to implement AI workflows step by step with real use cases.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     canonical:
       "https://ivyproschool.com/aihelpcenter/ai-strategy-pm/low-code-ai-workflow-automation-tools-2026",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

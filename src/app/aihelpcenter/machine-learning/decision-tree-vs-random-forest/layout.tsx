@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Decision Tree vs Random Forest | Ivy Pro School",
   description:
     "Understand the difference between Decision Tree and Random Forest with real-world examples, performance metrics, and use cases. A complete beginner-to-advanced guide for 2026.",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://ivyproschool.com/aihelpcenter/machine-learning/decision-tree-vs-random-forest",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

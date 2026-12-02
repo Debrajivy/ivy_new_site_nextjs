@@ -5,6 +5,7 @@ import { articleMarkup } from "./article-markup";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import TutorialVideo from "./TutorialVideo";
 
+import { withShareTags } from "@/lib/share-metadata";
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -108,7 +109,7 @@ const faqStructuredData = {
   ],
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "Data Cleaning in Pandas: Step-by-Step Tutorial",
   description,
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
@@ -123,7 +124,7 @@ export const metadata: Metadata = {
     modifiedTime: "2026-10-29T00:00:00+05:30",
     authors: ["Prateek Agrawal", "Eeshani Agrawal"],
   },
-};
+});
 
 export default function PandasDataCleaningTutorialPage() {
   const heroEnd = articleMarkup.indexOf("</header>") + "</header>".length;

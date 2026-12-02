@@ -15,6 +15,7 @@ import tataSteelLogo from "@/assests/Tata Steel.png";
 import mspSteelLogo from "@/assests/MSP Steel.png";
 import canonLogo from "@/assests/Canon.png";
 
+import { withShareTags } from "@/lib/share-metadata";
 // Brand fonts for this page: Montserrat for headings, Poppins for body text.
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat", display: "swap" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap" });
@@ -25,7 +26,7 @@ const TITLE = "Custom E-Learning Development Services | Ivy Pro School";
 const DESCRIPTION =
   "Transform workforce learning with Ivy's customized e-learning services, expert-led videos, 3D animation, interactive SCORM content and digital learning solutions.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
   openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, type: "website" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
-};
+});
 
 // Client logos the brief approves for this page. LEL and Crescent are added when their logo files arrive.
 const clientLogos: { src: StaticImageData; name: string }[] = [

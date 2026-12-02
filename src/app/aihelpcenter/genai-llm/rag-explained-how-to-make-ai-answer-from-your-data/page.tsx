@@ -4,6 +4,7 @@ import styles from "./article.module.css";
 import { articleMarkup } from "./article-markup";
 import { breadcrumbListNode } from "@/lib/breadcrumbs";
 
+import { withShareTags } from "@/lib/share-metadata";
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
 
@@ -52,7 +53,7 @@ const structuredData = {
   ],
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title,
   description,
   keywords: ["RAG explained", "retrieval-augmented generation", "RAG pipeline", "RAG vs fine-tuning", "document chunking", "vector database"],
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     authors: ["Prateek Agrawal", "Eeshani Agrawal"],
   },
   twitter: { card: "summary", title, description, site: "@IvyProSchool" },
-};
+});
 
 export default function RagExplainedArticlePage() {
   return (

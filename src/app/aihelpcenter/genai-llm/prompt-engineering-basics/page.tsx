@@ -5,6 +5,7 @@ import { articleMarkup } from "./article-markup";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { faqStructuredData } from "./faq-structured-data";
 
+import { withShareTags } from "@/lib/share-metadata";
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
 
@@ -25,7 +26,7 @@ const structuredData = {
   publisher: { "@type": "Organization", name: "Ivy Professional School" },
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "Prompt Engineering Basics: The 5-Part Framework",
   description: "Prompt engineering basics for students: a simple 5-part framework (role, task, context, format, constraints), examples and a 25-minute exercise.",
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     modifiedTime: "2026-10-23T00:00:00+05:30",
     authors: ["Prateek Agrawal", "Eeshani Agrawal"],
   },
-};
+});
 
 export default function PromptEngineeringBasicsPage() {
   return (

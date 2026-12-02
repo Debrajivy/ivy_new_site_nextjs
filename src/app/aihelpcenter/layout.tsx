@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import FooterMain from "@/components/layout/Footer";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "AI Help Center: Free Data & AI Tutorials | Ivy Pro School",
   description:
     "Free tutorials on Generative AI, LLMs, Data Science, Python, SQL, Machine Learning, MLOps and more. Expert-authored learning resources from Ivy Pro School.",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     images: ["https://ivyproschool.com/assets/logo.webp"],
   },
   alternates: { canonical: "https://ivyproschool.com/aihelpcenter" },
-};
+});
 
 export default function AIHelpCenterLayout({
   children,

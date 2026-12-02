@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
 import { COMPANY } from "@/lib/company-facts";
+import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/share-metadata";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
@@ -28,22 +29,19 @@ export const metadata: Metadata = {
   verification: {
     google: "5DI8S_HoObJNVtsYs8s9vhGls8HL93FvxJdZYSPo_G4",
   },
+  // Makes relative image and URL values absolute (SEO-029).
+  metadataBase: new URL(SITE_URL),
+  // Site-wide defaults only. Each page's metadata adds its own title, description and URL
+  // through withShareTags (src/lib/share-metadata.ts).
   openGraph: {
-    title: "#1 Data Science & GenAI Training Institute | Placement Assistance | Ivy Professional School",
-    description:
-      "Advance your career in Data Science with Ivy Pro, trusted by 37,500+ alumni across 500+ firms. Rated 4.8/5. Industry-led training since 2008.",
-    url: "https://ivyproschool.com/",
     type: "website",
-    siteName: "Ivy Professional School",
-    images: ["https://ivyproschool.com/assets/logo.webp"],
+    siteName: SITE_NAME,
+    images: [DEFAULT_SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "#1 Data Science & GenAI Training Institute | Placement Assistance | Ivy Professional School",
-    description:
-      "Advance your career in Data Science with Ivy Pro, trusted by 37,500+ alumni across 500+ firms. Rated 4.8/5. Industry-led training since 2008.",
     site: "@IvyProSchool",
-    images: ["https://ivyproschool.com/assets/logo.webp"],
+    images: [DEFAULT_SHARE_IMAGE],
   },
   icons: { icon: "/favicon.ico" },
 };

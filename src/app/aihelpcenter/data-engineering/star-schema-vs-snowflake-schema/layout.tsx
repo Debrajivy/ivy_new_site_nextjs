@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Star Schema vs Snowflake Schema with SQL | Ivy Pro School",
   description:
     "A complete guide to Star Schema and Snowflake Schema — key differences, SQL examples, performance trade-offs, and when to use each model in your data warehouse design.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     canonical:
       "https://ivyproschool.com/aihelpcenter/data-engineering/star-schema-vs-snowflake-schema",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

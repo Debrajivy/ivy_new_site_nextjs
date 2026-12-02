@@ -6,6 +6,7 @@ import PrateekAgarwal from "@/assests/pratilk.webp";
 import EeshaniAgarwal from "@/assests/eeshani.webp";
 import styles from "../../sql-db/sql-window-functions-explained/article.module.css";
 
+import { withShareTags } from "@/lib/share-metadata";
 const title =
   "Bagging vs Boosting in Machine Learning: Differences and When to Use Each";
 const description =
@@ -13,7 +14,7 @@ const description =
 const canonical =
   "https://ivyproschool.com/aihelpcenter/machine-learning/bagging-vs-boosting-machine-learning";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "Bagging vs Boosting in Machine Learning | Ivy Pro School",
   description,
   alternates: { canonical },
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
       "https://www.linkedin.com/in/prateekagrawal/",
     ],
   },
-};
+});
 
 const roadmap = [
   ["why-does-the-choice-between-bagging-and-boosting-matter", "Why does the choice matter?"],

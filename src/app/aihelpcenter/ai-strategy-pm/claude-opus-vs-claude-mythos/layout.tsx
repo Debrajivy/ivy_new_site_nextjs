@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Claude Opus 4.7 vs Claude Mythos Benchmarks | Ivy Pro School",
   description:
     "Claude Opus 4.7 vs. Claude Mythos — complete benchmark breakdown across SWE-bench, BrowseComp, GPQA, MCP Atlas, OS World, and CyberGym. Which model should you use, and why is Mythos restricted?",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     canonical:
       "https://ivyproschool.com/aihelpcenter/ai-strategy-pm/claude-opus-vs-claude-mythos",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

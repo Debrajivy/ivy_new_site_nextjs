@@ -3,6 +3,7 @@ import { Montserrat, Poppins } from "next/font/google";
 import styles from "./article.module.css";
 import { articleMarkup } from "./article-markup";
 
+import { withShareTags } from "@/lib/share-metadata";
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
 
@@ -76,7 +77,7 @@ const structuredData = {
   ],
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title,
   description,
   keywords: ["rag vs ai agents", "rag vs agentic ai", "ai agents vs agentic ai", "agentic rag", "what is rag", "ai agent vs rag", "retrieval augmented generation"],
@@ -94,7 +95,7 @@ export const metadata: Metadata = {
     authors: ["Prateek Agrawal", "Eeshani Agrawal"],
   },
   twitter: { card: "summary_large_image", title: headline, description, site: "@IvyProSchool" },
-};
+});
 
 export default function RagVsAiAgentsVsAgenticAiPage() {
   return (

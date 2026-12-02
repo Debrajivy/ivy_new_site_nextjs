@@ -1,7 +1,8 @@
 import { COMPANY } from "@/lib/company-facts";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Ivy Pro School Reviews: Student Success Stories",
   description:
     "Read " + COMPANY.googleReviewsLabel + " Google reviews of Ivy Professional School's Data Science, Generative AI & Analytics courses. Watch video testimonials from alumni placed at Amazon, Google, IBM, Deloitte & 500+ firms.",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     images: ["https://ivyproschool.com/assets/logo.webp"],
   },
   alternates: { canonical: "https://ivyproschool.com/reviews" },
-};
+});
 
 export default function ReviewsLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

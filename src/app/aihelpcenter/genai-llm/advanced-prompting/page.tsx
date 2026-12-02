@@ -5,6 +5,7 @@ import { articleMarkup } from "./article-markup";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { faqStructuredData } from "./faq-structured-data";
 
+import { withShareTags } from "@/lib/share-metadata";
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -52,7 +53,7 @@ const structuredData = {
   },
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "Advanced Prompting: Few-Shot and Chain-of-Thought",
   description,
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     modifiedTime: "2026-11-02T00:00:00+05:30",
     authors: ["Prateek Agrawal", "Eeshani Agrawal"],
   },
-};
+});
 
 export default function AdvancedPromptingPage() {
   return (
