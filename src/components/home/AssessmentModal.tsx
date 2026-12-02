@@ -320,7 +320,7 @@ const AssessmentModal: React.FC<AssessmentModalProps> = ({ isOpen, onClose }) =>
               )}
 
               {currentQuestion.type === 'input' && (
-                <Input
+                <Input aria-label={currentQuestion.question}
                   type="text"
                   value={answers[currentQuestion.id] || ''}
                   onChange={(e) => handleAnswerChange(currentQuestion.id, e.target.value)}

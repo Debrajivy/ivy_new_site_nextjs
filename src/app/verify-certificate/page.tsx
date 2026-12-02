@@ -32,6 +32,7 @@ interface ButtonProps {
 }
 
 interface InputProps {
+    ariaLabel?: string;
     placeholder?: string;
     value: string;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -66,8 +67,9 @@ const Button: React.FC<ButtonProps> = ({ children, onClick, className = '', disa
     </button>
 );
 
-const Input: React.FC<InputProps> = ({ placeholder, value, onChange, className = '' }) => (
+const Input: React.FC<InputProps> = ({ placeholder, value, onChange, className = '', ariaLabel }) => (
     <input
+        aria-label={ariaLabel ?? placeholder}
         type="text"
         placeholder={placeholder}
         value={value}
@@ -289,6 +291,7 @@ const VerifyCertificatePage: React.FC<PageProps> = ({ navigate }) => {
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-6">
                     <Input
+                        ariaLabel="Certificate ID"
                         placeholder="Enter Certificate ID"
                         value={certificateId}
                         onChange={(e) => setCertificateId(e.target.value)}

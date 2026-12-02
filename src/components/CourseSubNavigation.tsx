@@ -227,7 +227,7 @@ const CourseSubNavigation = ({ course }: CourseOverviewProps) => {  const [isSub
                 </div>
                 <form className="space-y-4">
                   <div>
-                    <input
+                    <input aria-label="Full name"
                       type="text"
                       placeholder="Enter your Name*"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
@@ -235,7 +235,7 @@ const CourseSubNavigation = ({ course }: CourseOverviewProps) => {  const [isSub
                     />
                   </div>
                   <div>
-                    <input
+                    <input aria-label="Email address"
                       type="email"
                       placeholder="Enter your Email*"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
@@ -243,7 +243,7 @@ const CourseSubNavigation = ({ course }: CourseOverviewProps) => {  const [isSub
                     />
                   </div>
                   <div>
-                    <input
+                    <input aria-label="Phone number"
                       type="tel"
                       placeholder="Enter your phone*"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
@@ -251,7 +251,7 @@ const CourseSubNavigation = ({ course }: CourseOverviewProps) => {  const [isSub
                     />
                   </div>
                   <div>
-                    <select
+                    <select aria-label="City"
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-gray-400"
                       required
                       defaultValue=""

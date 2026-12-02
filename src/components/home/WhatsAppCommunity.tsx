@@ -132,7 +132,7 @@ const WhatsAppCommunity = () => {
                   </div>
 
                   <form onSubmit={handleChatSubmit} className="mt-4 flex items-center">
-                    <input
+                    <input aria-label="Message"
                       type="text"
                       placeholder="Type a message..."
                       className="flex-1 bg-gray-100 border-0 rounded-full py-2 px-4 focus:ring-green-500 focus:ring-2 focus:outline-none"
