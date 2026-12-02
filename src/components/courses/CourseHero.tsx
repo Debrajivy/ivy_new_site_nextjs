@@ -1824,7 +1824,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                 onSubmit={handleSubmit}
               >
                 <div>
-                  <input
+                  <input aria-label="Full name"
                     type="text"
                     placeholder="Enter your Name*"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm md:text-base"
@@ -1835,7 +1835,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                   />
                 </div>
                 <div>
-                  <input
+                  <input aria-label="Email address"
                     type="email"
                     placeholder="Enter your Email*"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm md:text-base"
@@ -1846,7 +1846,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                   />
                 </div>
                 <div>
-                  <input
+                  <input aria-label="Phone number"
                     type="tel"
                     placeholder="Enter your phone*"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm md:text-base"
@@ -1857,7 +1857,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                   />
                 </div>
                 <div>
-                  <select
+                  <select aria-label="City"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm md:text-base text-gray-700"
                     required
                     name="city"
@@ -2015,7 +2015,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
             </div>
 
             <form className="space-y-3 p-6 text-slate-900" onSubmit={handleSubmit}>
-              <input
+              <input aria-label="Full name"
                 type="text"
                 placeholder="Enter your Name*"
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm transition-all focus:border-[#009fda] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009fda]/20"
@@ -2024,7 +2024,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                 value={formData.name}
                 onChange={handleChange}
               />
-              <input
+              <input aria-label="Email address"
                 type="email"
                 placeholder="Enter your Email*"
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm transition-all focus:border-[#009fda] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009fda]/20"
@@ -2033,7 +2033,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                 value={formData.email}
                 onChange={handleChange}
               />
-              <input
+              <input aria-label="Phone number"
                 type="tel"
                 placeholder="Enter your phone*"
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm transition-all focus:border-[#009fda] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009fda]/20"
@@ -2042,7 +2042,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                 value={formData.phone}
                 onChange={handleChange}
               />
-              <select
+              <select aria-label="City"
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 transition-all focus:border-[#009fda] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009fda]/20"
                 required
                 name="city"
@@ -2094,7 +2094,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                   </div>
                 </div>
 
-                <input
+                <input aria-label="Verification code"
                   type="text"
                   placeholder="Enter verification code*"
                   className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm uppercase tracking-widest transition-all focus:border-[#009fda] focus:outline-none focus:ring-2 focus:ring-[#009fda]/20"

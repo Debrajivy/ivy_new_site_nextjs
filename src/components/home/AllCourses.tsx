@@ -429,7 +429,7 @@ const FeaturedCourses = () => {
             <div className="mb-6">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-                <Input
+                <Input aria-label="Search courses"
                   type="text"
                   placeholder="Search courses..."
                   className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"

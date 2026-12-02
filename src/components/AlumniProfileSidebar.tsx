@@ -267,7 +267,7 @@ const AlumniProfileSidebar: React.FC<AlumniProfileSidebarProps> = ({ isOpen, onC
                                 {/* Full Name */}
                                 <div>
                                     <label className="block text-lg font-medium text-gray-900 mb-2">Full Name*</label>
-                                    <input
+                                    <input aria-label="Full name"
                                         type="text"
                                         name="fullName"
                                         value={formData.fullName}
@@ -281,7 +281,7 @@ const AlumniProfileSidebar: React.FC<AlumniProfileSidebarProps> = ({ isOpen, onC
                                 {/* Email */}
                                 <div>
                                     <label className="block text-lg font-medium text-gray-900 mb-2">Email*</label>
-                                    <input
+                                    <input aria-label="Email address"
                                         type="email"
                                         name="email"
                                         value={formData.email}
@@ -297,7 +297,7 @@ const AlumniProfileSidebar: React.FC<AlumniProfileSidebarProps> = ({ isOpen, onC
                                     <label className="block text-lg font-medium text-gray-900 mb-2">Phone Number*</label>
                                     <p className="text-sm text-gray-600 mb-2">OTP will be sent to this number for verification</p>
                                     <div className="flex gap-2">
-                                        <select
+                                        <select aria-label="Country code"
                                             name="countryCode"
                                             value={formData.countryCode}
                                             onChange={handleInputChange}
@@ -306,7 +306,7 @@ const AlumniProfileSidebar: React.FC<AlumniProfileSidebarProps> = ({ isOpen, onC
                                             <option value="+91">+91</option>
 
                                         </select>
-                                        <input
+                                        <input aria-label="Phone number"
                                             type="tel"
                                             name="phone"
                                             value={formData.phone}
@@ -322,7 +322,7 @@ const AlumniProfileSidebar: React.FC<AlumniProfileSidebarProps> = ({ isOpen, onC
                                 {/* Graduation Year */}
                                 <div>
                                     <label className="block text-lg font-medium text-gray-900 mb-2">Years of experience*</label>
-                                    <input
+                                    <input aria-label="Years of experience"
                                         type="text"
                                         name="graduationYear"
                                         value={formData.graduationYear}

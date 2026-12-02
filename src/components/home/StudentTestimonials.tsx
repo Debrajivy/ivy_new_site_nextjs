@@ -384,7 +384,7 @@ const StudentTestimonials = () => {
                                         {captchaCode}
                                     </div>
 
-                                    <input
+                                    <input aria-label="Verification code"
                                         type="text"
                                         value={userInput}
                                         onChange={(e) => setUserInput(e.target.value)}

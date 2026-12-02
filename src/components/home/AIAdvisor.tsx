@@ -403,7 +403,7 @@ If unsure:
                 <div ref={messagesEndRef} />
               </div>
               <div className="border-t p-4 flex gap-2">
-                <Input
+                <Input aria-label="Your background"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onFocus={loadMarkdown}
@@ -477,7 +477,7 @@ If unsure:
                     {captchaCode}
                   </div>
 
-                  <input
+                  <input aria-label="Verification code"
                     type="text"
                     value={userInput}
                     onChange={(e) => setUserInput(e.target.value)}

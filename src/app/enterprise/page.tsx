@@ -698,7 +698,7 @@ const Enterprise = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#013a81] ml-1 block">Full Name</label>
-                        <Input
+                        <Input aria-label="Full name"
                           className="bg-cyan-50/60 border-cyan-200 text-slate-900 placeholder:text-slate-400 focus:ring-[#009fda] rounded-xl text-sm w-full py-5 sm:py-6"
                           placeholder="John Doe"
                           value={heroFormData.name}
@@ -708,7 +708,7 @@ const Enterprise = () => {
                       </div>
                       <div className="space-y-1.5">
                         <label className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#013a81] ml-1 block">Work Email</label>
-                        <Input
+                        <Input aria-label="Work email"
                           type="email"
                           className="bg-cyan-50/60 border-cyan-200 text-slate-900 placeholder:text-slate-400 focus:ring-[#009fda] rounded-xl text-sm w-full py-5 sm:py-6"
                           placeholder="john@enterprise.com"
@@ -721,7 +721,7 @@ const Enterprise = () => {
 
                     <div className="space-y-1.5">
                       <label className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#013a81] ml-1 block">Company / Organization</label>
-                      <Input
+                      <Input aria-label="Company or organisation"
                         className="bg-cyan-50/60 border-cyan-200 text-slate-900 placeholder:text-slate-400 focus:ring-[#009fda] rounded-xl text-sm w-full py-5 sm:py-6"
                         placeholder="e.g. Fortune 500 Co."
                         value={heroFormData.company}
@@ -732,7 +732,7 @@ const Enterprise = () => {
 
                     <div className="space-y-1.5">
                       <label className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#013a81] ml-1 block">Training Requirements</label>
-                      <Textarea
+                      <Textarea aria-label="Training requirements"
                         className="bg-cyan-50/60 border-cyan-200 text-slate-900 placeholder:text-slate-400 focus:ring-[#009fda] rounded-xl resize-none text-sm w-full"
                         placeholder="How can we help your team?"
                         rows={3}
@@ -1799,30 +1799,30 @@ const Enterprise = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
                       <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">Name</label>
-                      <Input placeholder="Your name" className="w-full text-sm sm:text-base" />
+                      <Input aria-label="Name" placeholder="Your name" className="w-full text-sm sm:text-base" />
                     </div>
                     <div>
                       <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">Role</label>
-                      <Input placeholder="e.g., L&D Manager" className="w-full text-sm sm:text-base" />
+                      <Input aria-label="Role" placeholder="e.g., L&D Manager" className="w-full text-sm sm:text-base" />
                     </div>
                   </div>
                   <div>
                     <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">Company</label>
-                    <Input placeholder="Your company" className="w-full text-sm sm:text-base" />
+                    <Input aria-label="Company" placeholder="Your company" className="w-full text-sm sm:text-base" />
                   </div>
                   <div>
                     <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">Email</label>
-                    <Input type="email" placeholder="Your work email" className="w-full text-sm sm:text-base" />
+                    <Input aria-label="Email" type="email" placeholder="Your work email" className="w-full text-sm sm:text-base" />
                   </div>
                   <div>
                     <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">Team Size</label>
-                    <Input placeholder="Number of team members" className="w-full text-sm sm:text-base" />
+                    <Input aria-label="Team size" placeholder="Number of team members" className="w-full text-sm sm:text-base" />
                   </div>
                   <div>
                     <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
                       Training Interest
                     </label>
-                    <Textarea
+                    <Textarea aria-label="Training interest"
                       placeholder="Which programs are you interested in? (GenAI, Analytics, Data Science, Leadership)"
                       rows={3}
                       className="w-full text-sm sm:text-base"
