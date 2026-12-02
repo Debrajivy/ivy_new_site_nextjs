@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Case Studies: Enterprise Data & AI Training | Ivy Pro School",
   description:
-    "Explore real-world case studies of how Ivy Pro School transformed organizations with Data Science, AI, and Analytics training — from manufacturing giants to global retail leaders.",
+    "Case studies from Ivy Pro School: enterprise data, AI and analytics training programmes, plus hands-on SQL and Python data drills you can practise.",
   openGraph: {
     title: "Case Studies: Enterprise Data & AI Training | Ivy Pro School",
     description:

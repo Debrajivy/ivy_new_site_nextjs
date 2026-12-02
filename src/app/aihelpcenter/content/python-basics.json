@@ -332,6 +332,7 @@
         },
         {
           "id": "polars-library",
+          "metaDescription": "Learn the Polars DataFrame library in Python for fast, memory-efficient data processing, with beginner examples, a Pandas comparison and lazy execution.",
           "metaTitle": "Polars Library in Python | Complete DataFrame Guide",
           "title": "Polars Library",
           "description": "Learn the Polars DataFrame library for fast, memory-efficient data processing in Python, with beginner-friendly examples, comparisons with Pandas, and lazy execution workflows.",
@@ -1110,6 +1111,7 @@
       "topics": [
         {
           "id": "excel-automation-openpyxl",
+          "metaDescription": "Automate Excel reports with Python and OpenPyXL: set up the library, create workbooks, write data automatically and turn manual reporting into one click.",
           "metaTitle": "Excel Automation in Python Using OpenPyXL | Tutorial",
           "title": "Automating Excel Reports Using Python and OpenPyXL: From Manual Drudgery to One-Click Reports",
           "description": "Transform repetitive Excel tasks into automated workflows with Python",

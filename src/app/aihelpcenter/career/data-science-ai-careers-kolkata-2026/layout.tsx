@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Data Science & AI Careers in Kolkata 2026 | Ivy Pro School",
   description:
-    "Everything you need to know about the booming Data Science, Machine Learning, and AI job market in Kolkata — top roles, salary ranges, must-have skills, and how to launch your career in 2026.",
+    "Data science and AI careers in Kolkata in 2026: the roles in demand, the skills employers ask for, and how to start a career in the city.",
   openGraph: {
     title: "Data Science & AI Careers in Kolkata: The Complete 2026 Guide",
     description:

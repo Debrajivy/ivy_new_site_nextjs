@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "How to Use Claude in Finance and Excel | Ivy Pro School",
   description:
-    "Complete guide to using Claude AI for financial analysis, modeling, and Excel automation — DCF models, scenario analysis, dashboards, data cleaning, and formula building with AI.",
+    "How to use Claude AI for financial analysis, modelling and Excel automation: DCF models, scenario analysis, dashboards, data cleaning and formulas.",
   openGraph: {
     title: "How to Use Claude in Finance: AI for Financial Analysis, Modeling & Excel",
     description:

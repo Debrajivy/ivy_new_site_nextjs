@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Star Schema vs Snowflake Schema with SQL | Ivy Pro School",
   description:
-    "A complete guide to Star Schema and Snowflake Schema — key differences, SQL examples, performance trade-offs, and when to use each model in your data warehouse design.",
+    "Star schema vs snowflake schema: key differences, SQL examples, performance trade-offs and when to use each model in your data warehouse design.",
   openGraph: {
     title: "Star Schema vs Snowflake Schema: Differences, Use Cases, SQL Examples, and Choosing the Right Data Warehouse Model",
     description:

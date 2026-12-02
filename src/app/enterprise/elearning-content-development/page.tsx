@@ -28,7 +28,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = withShareTags({
   title: TITLE,
-  description: DESCRIPTION,
+  description: "Custom e-learning development services from Ivy: expert-led videos, 3D animation, interactive SCORM content and digital learning for your workforce.",
   keywords: [
     "corporate e-learning content development services",
     "custom e-learning development India",

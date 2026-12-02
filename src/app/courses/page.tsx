@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { COMPANY } from "@/lib/company-facts";
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CoursesListing from '@/components/courses/CoursesListing';
@@ -7,7 +8,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: 'All Data Science & AI Courses | Ivy Professional School',
   description:
-    'Explore NASSCOM, IBM & IIT certified Data Science, Generative AI, Data Engineering, and Data Analytics courses. Join a 37,500+ alumni community with a reported 67% average salary hike.',
+    `Data science, generative AI, data engineering and data analytics courses from Ivy Pro School, with placement assistance and a ${COMPANY.alumniLabel} alumni community.`,
   keywords: [
     'data science course',
     'generative AI course',

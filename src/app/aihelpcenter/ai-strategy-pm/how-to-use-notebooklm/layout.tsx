@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "How to Use NotebookLM: Features and Pricing | Ivy Pro School",
   description:
-    "Complete guide to NotebookLM — features, pricing plans, use cases, audio overviews, slide decks, mind maps, best practices, alternatives, and whether it's worth it in 2026.",
+    "How to use NotebookLM: features, pricing plans, use cases, audio overviews, slide decks, mind maps, alternatives and whether it is worth it in 2026.",
   openGraph: {
     title: "How to Use NotebookLM: Complete Guide to Features, Pricing, and Best Practices",
     description:

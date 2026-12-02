@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Data Science for Commerce Students | Ivy Pro School",
   description:
-    "A complete, practical roadmap for BCom graduates entering Data Science and Analytics careers — covering skills, roles, salary, and the step-by-step path from commerce to Business Analyst, Data Analyst, and beyond.",
+    "Is data science a good career for commerce students? A practical roadmap for BCom graduates: skills to learn, roles to target and the path to data analyst.",
   openGraph: {
     title: "Is Data Science a Good Career for Commerce Students? Career Guide 2025",
     description:

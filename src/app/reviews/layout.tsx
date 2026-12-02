@@ -5,7 +5,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Ivy Pro School Reviews: Student Success Stories",
   description:
-    "Read " + COMPANY.googleReviewsLabel + " Google reviews of Ivy Professional School's Data Science, Generative AI & Analytics courses. Watch video testimonials from alumni placed at Amazon, Google, IBM, Deloitte & 500+ firms.",
+    `Read ${COMPANY.googleReviewsLabel} Google reviews of Ivy Professional School's data science, generative AI and analytics courses, and watch video testimonials from alumni.`,
   keywords: [
     "Ivy Professional School reviews",
     "data science course reviews India",

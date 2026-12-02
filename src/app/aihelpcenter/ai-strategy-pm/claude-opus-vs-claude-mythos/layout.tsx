@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Claude Opus 4.7 vs Claude Mythos Benchmarks | Ivy Pro School",
   description:
-    "Claude Opus 4.7 vs. Claude Mythos — complete benchmark breakdown across SWE-bench, BrowseComp, GPQA, MCP Atlas, OS World, and CyberGym. Which model should you use, and why is Mythos restricted?",
+    "Claude Opus 4.7 vs Claude Mythos benchmarks on SWE-bench, BrowseComp, GPQA, MCP Atlas, OS World and CyberGym, which to use and why Mythos is restricted.",
   openGraph: {
     title: "Claude Opus 4.7 vs. Claude Mythos: Full Benchmark Comparison",
     description:

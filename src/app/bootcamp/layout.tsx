@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Free AI & Data Science Bootcamps | Ivy Pro School",
   description:
-    "Join free live bootcamps on Generative AI, AI Agents, SQL, Python, Excel and more. Hands-on workshops mentored by industry experts. Get certified with Ivy Pro School.",
+    "Free live bootcamps on generative AI, AI agents, SQL, Python and Excel from Ivy Pro School: hands-on online workshops led by industry practitioners.",
   openGraph: {
     title: "Free AI & Data Science Bootcamps | Ivy Pro School",
     description:

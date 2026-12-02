@@ -5,7 +5,7 @@ export const metadata: Metadata = withShareTags({
   title:
     "Random Forest vs XGBoost | Ivy Pro School",
   description:
-    "Random Forest builds trees in parallel and averages them. XGBoost builds trees in sequence, each fixing the last. Learn the differences, tested results, and when to use each.",
+    "Random forest vs XGBoost: random forest averages trees built in parallel, XGBoost builds them in sequence. Learn the differences and when to use each.",
   openGraph: {
     title: "Random Forest vs XGBoost: Differences, Use Cases & When to Use Each",
     description:

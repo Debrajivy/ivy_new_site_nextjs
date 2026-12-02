@@ -1099,6 +1099,7 @@
       "topics": [
         {
           "id": "rag-vs-finetuning",
+          "metaDescription": "RAG vs fine-tuning for Llama 2: the key differences, how each works step by step, implementation examples and how to decide which approach to use.",
           "metaTitle": "RAG vs Fine-Tuning Explained | GenAI Comparison Guide",
           "title": "RAG vs Fine-Tuning Llama 2: When to Use Which?",
           "description": "Complete guide to choosing between RAG and fine-tuning",

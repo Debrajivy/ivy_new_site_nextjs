@@ -90,7 +90,7 @@ const structuredData = {
 
 export const metadata: Metadata = withShareTags({
   title,
-  description,
+  description: "Normalization vs denormalization in data warehousing: normalise to 3NF step by step, build a star schema from it, and learn which layer needs which.",
   keywords: [...keywords],
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },

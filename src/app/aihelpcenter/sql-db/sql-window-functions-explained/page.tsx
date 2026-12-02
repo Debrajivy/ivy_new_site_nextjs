@@ -16,7 +16,7 @@ const canonical =
 
 export const metadata: Metadata = withShareTags({
   title: "SQL Window Functions Explained | Ivy Pro School",
-  description,
+  description: "SQL window functions explained: OVER, PARTITION BY, ROW_NUMBER, RANK, LAG, LEAD and running totals, with worked examples that keep every row.",
   alternates: { canonical },
   authors: [
     { name: "Prateek Agrawal", url: "https://www.linkedin.com/in/prateekagrawal/" },

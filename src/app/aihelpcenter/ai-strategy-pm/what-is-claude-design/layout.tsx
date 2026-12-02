@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "What is Claude Design? AI Visual Tool Guide | Ivy Pro School",
   description:
-    "Anthropic launched Claude Design on April 17, 2026 — powered by Claude Opus 4.7. Learn what it is, how it works, six real use cases, competitive landscape, and what it means for professional development.",
+    "What is Claude Design? Anthropic's visual tool launched on 17 April 2026 with Claude Opus 4.7: how it works, six use cases and how it compares with others.",
   openGraph: {
     title: "What is Claude Design? The AI-Powered Visual Tool for Every Professional",
     description:
