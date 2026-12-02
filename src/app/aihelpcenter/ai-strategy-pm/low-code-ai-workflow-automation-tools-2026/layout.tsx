@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Low-Code AI Workflow Automation Tools 2026 | Ivy Pro School",
   description:
-    "Discover the top low-code AI workflow automation tools in 2026 — Zapier, Make, n8n, Power Automate, Vellum AI and more. Learn how to implement AI workflows step by step with real use cases.",
+    "Low-code AI workflow automation tools in 2026, including Zapier, Make, n8n, Power Automate and Vellum AI, and how to implement AI workflows step by step.",
   openGraph: {
     title: "Top Low-Code AI Workflow Automation Tools in 2026 + How to Implement Them",
     description:

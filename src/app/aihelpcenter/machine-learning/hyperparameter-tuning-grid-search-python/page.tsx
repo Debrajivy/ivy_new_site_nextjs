@@ -72,7 +72,7 @@ const structuredData = {
 
 export const metadata: Metadata = withShareTags({
   title,
-  description,
+  description: "Hyperparameter tuning with GridSearchCV in Python: tune scikit-learn models and use a pipeline to stop data leakage, with a tested example.",
   keywords: ["hyperparameter tuning", "grid search python", "gridsearchcv", "scikit-learn grid search", "randomizedsearchcv", "data leakage pipeline"],
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },

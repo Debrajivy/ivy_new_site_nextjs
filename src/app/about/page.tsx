@@ -5,7 +5,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "About Ivy Professional School: Our Story and Leaders",
   description:
-    "Discover Ivy Professional School's journey, meet founders Prateek and Eeshani Agrawal, and explore the Ivy ecosystem across AI, education, mobility and real estate.",
+    "About Ivy Professional School: our story, founders Prateek and Eeshani Agrawal, and the wider Ivy group across AI, education, mobility and real estate.",
   openGraph: {
     title: "About Ivy Professional School: Our Story and Leaders",
     description:

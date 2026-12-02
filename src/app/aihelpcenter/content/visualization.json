@@ -675,6 +675,7 @@
       "topics": [
         {
           "id": "dual-axis-charts",
+          "metaDescription": "How to create dual-axis charts in Tableau: when they help business decisions, when to avoid them, and how to add a second measure step by step.",
           "metaTitle": "Dual Axis Charts Explained | Data Visualization Guide",
           "title": "How to Create Dual-Axis Charts in Tableau: Complete Guide",
           "description": "Master dual-axis charts for business decision-making",

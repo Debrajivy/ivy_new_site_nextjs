@@ -11,6 +11,7 @@ import FaqJsonLd from "@/components/seo/FaqJsonLd"
 import { getCoursePageFaqs } from "@/lib/course-faqs"
 import { DE_BRAND, deH1, deMetaDescription, isDataEngineeringSlug } from "@/lib/data-engineering-course"
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd"
+import { COURSE_META_DESCRIPTIONS } from "@/lib/course-meta-descriptions"
 import CourseAccreditation from "@/components/courses/CourseAccreditation"
 import CourseAtAGlance from "@/components/courses/CourseAtAGlance"
 import CourseEnrollCTA from "@/components/courses/CourseEnrollCTA"
@@ -52,7 +53,8 @@ export async function generateMetadata(
     if (!course) return withShareTags({ title: "Course Not Found | Ivy Professional School" })
 
     // Data Engineering pages: meta description from the change brief (differs from the hero subheadline)
-    const metaDescription = isDataEngineeringSlug(slug) ? deMetaDescription(slug) : course.description
+    const metaDescription =
+      COURSE_META_DESCRIPTIONS[slug] ?? (isDataEngineeringSlug(slug) ? deMetaDescription(slug) : course.description)
 
     return withShareTags({
       title: `${course?.metaData?.title ? course?.metaData?.title : `${course.title} | Ivy Professional School`}`,

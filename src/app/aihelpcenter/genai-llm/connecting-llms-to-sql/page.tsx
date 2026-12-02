@@ -55,7 +55,7 @@ const structuredData = {
 
 export const metadata: Metadata = withShareTags({
   title: "Connecting LLMs to SQL with Text-to-SQL Agents",
-  description,
+  description: "Connect LLMs to SQL with text-to-SQL agents: how an agent turns a plain-English question into a checked query, where it fails, and how to build one.",
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },
   openGraph: {

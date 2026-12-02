@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { COMPANY } from "@/lib/company-facts";
 
 import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Alumni Success Stories in Data Science & AI | Ivy Pro School",
   description:
-    "Explore real placement stories from 37,500+ Ivy Pro School alumni. See how students landed roles at Amazon, Google, IBM, Deloitte, PwC and more — with salary hikes of 40%–400%.",
+    `Success stories from Ivy Pro School's ${COMPANY.alumniLabel} alumni: see how learners moved into data science, analytics and AI roles, and the path each one took.`,
   openGraph: {
     title: "Alumni Success Stories in Data Science & AI | Ivy Pro School",
     description:

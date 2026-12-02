@@ -35,6 +35,7 @@
       "topics": [
         {
           "id": "etl-vs-elt-2026",
+          "metaDescription": "ETL vs ELT in 2026: key differences, legacy and cloud-native architecture, pros and cons, real-world case studies and how to choose for your data stack.",
           "metaTitle": "ETL vs ELT: Differences and Tools in 2026 | Ivy Pro School",
           "title": "What is the difference between ETL vs ELT in 2026",
           "description": "Understand ETL vs ELT — key differences, architecture comparisons, pros and cons, real-world case studies, and which framework to choose for your cloud-native data strategy in 2026.",
@@ -390,6 +391,7 @@
         },
         {
           "id": "apache-airflow-python-data-pipelines",
+          "metaDescription": "Build data pipelines with Apache Airflow and Python: ETL basics, DAGs, setup, real-world pipelines and monitoring, in a beginner-friendly guide for 2026.",
           "metaTitle": "Data Pipelines with Airflow and Python | Ivy Pro School",
           "title": "Building Scalable Data Pipelines with Apache Airflow and Python",
           "description": "A beginner-friendly guide to modern ETL workflows — covering Apache Airflow DAGs, Python setup, real-world pipelines, best practices, monitoring, and the recommended 2026 data engineering tech stack.",

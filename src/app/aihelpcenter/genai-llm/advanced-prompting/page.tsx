@@ -55,7 +55,7 @@ const structuredData = {
 
 export const metadata: Metadata = withShareTags({
   title: "Advanced Prompting: Few-Shot and Chain-of-Thought",
-  description,
+  description: "Advanced prompting techniques: few-shot prompting, chain-of-thought, structured outputs and prompt chaining, explained with a 30-minute exercise.",
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },
   openGraph: {

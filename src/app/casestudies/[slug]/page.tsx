@@ -71,6 +71,25 @@ const caseStudyPageTitle = (slug: string, readableTitle: string) => {
   return `${name} Case Study | Ivy Pro School`;
 };
 
+// Meta descriptions for case studies whose default one is under 70 characters (SEO-030):
+// each drill's own objective as shown on the page.
+const caseStudyDescriptions: Record<string, string> = {
+  "cohort-analysis":
+    "Cohort Analysis SQL data drill: understand customer retention by analysing the gap between first and second orders, using window functions and LAG.",
+  "department-payroll":
+    "Department Payroll SQL data drill: practise SQL JOINs and aggregate functions by calculating the total salary expenditure for each department.",
+  "merchandising":
+    "Merchandising SQL data drill: analyse product returns, store-level demand and return-heavy products to support better merchandising decisions.",
+  "performance-trends":
+    "Performance Trends SQL data drill: use window functions and aggregations to analyse monthly sales, AOV trends and returning customer behaviour.",
+  "rank-and-file":
+    "Rank and File SQL data drill: use window functions to find the second highest and third lowest earners in each department in one result table.",
+  "skeleton-crew":
+    "Skeleton Crew SQL data drill: find understaffed departments with fewer than two employees using LEFT JOIN, GROUP BY and HAVING in SQL.",
+  "web-event-analysis":
+    "Web Event Analysis SQL data drill: analyse customer web events for brand interest, campaign funnel performance and user-level engagement.",
+};
+
 const titleFromSlug = (slug: string) => {
   try {
     return decodeURIComponent(slug);
@@ -101,7 +120,7 @@ export async function generateMetadata({ params }: AsyncPageProps): Promise<Meta
 
   return withShareTags({
     title: pageTitle,
-    description: `Read the ${readableTitle} case study from Ivy Professional School.`,
+    description: caseStudyDescriptions[normalizedSlug] ?? `Read the ${readableTitle} case study from Ivy Professional School.`,
     alternates: {
       canonical: `https://ivyproschool.com/casestudies/${normalizedSlug}`,
     },

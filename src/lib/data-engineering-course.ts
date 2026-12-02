@@ -43,7 +43,10 @@ export function dePageTitle(slug: string) {
 }
 export function deMetaDescription(slug: string) {
   const city = cityOf(slug);
-  return `160-hour data engineering programme${city ? ` in ${city}` : ""}: SQL, Python, PySpark, Databricks and Azure, with a capstone project, Databricks certification prep and placement support.`;
+  // City pages: shorter so the description fits search results (SEO-030).
+  return city
+    ? `160-hour data engineering course in ${city}: SQL, Python, PySpark, Databricks and Azure, with a capstone project and placement support.`
+    : "160-hour data engineering programme: SQL, Python, PySpark, Databricks and Azure, with a capstone project, Databricks certification prep and placement support.";
 }
 export function deH1(slug: string) {
   const city = cityOf(slug);

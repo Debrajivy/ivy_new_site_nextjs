@@ -57,7 +57,7 @@ const structuredData = {
 
 export const metadata: Metadata = withShareTags({
   title,
-  description,
+  description: "Reshape pandas DataFrames with melt and pivot: turn wide data into long and back, fix the duplicate-entries error and choose between pivot and pivot_table.",
   keywords: ["pandas melt", "pandas pivot", "pivot vs pivot_table", "wide to long pandas", "reshape dataframe", "Index contains duplicate entries cannot reshape"],
   authors: [{ name: "Prateek Agrawal" }, { name: "Eeshani Agrawal" }],
   alternates: { canonical: canonicalUrl },

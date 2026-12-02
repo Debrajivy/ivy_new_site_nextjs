@@ -4,7 +4,7 @@ import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "Decision Tree vs Random Forest | Ivy Pro School",
   description:
-    "Understand the difference between Decision Tree and Random Forest with real-world examples, performance metrics, and use cases. A complete beginner-to-advanced guide for 2026.",
+    "Decision tree vs random forest: the differences explained with real-world examples, performance metrics and use cases, from beginner to advanced level.",
   openGraph: {
     title: "Decision Tree vs Random Forest: Differences, Use Cases & When to Use Each",
     description:

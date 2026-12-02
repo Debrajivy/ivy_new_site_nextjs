@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { withShareTags } from "@/lib/share-metadata";
 export const metadata: Metadata = withShareTags({
   title: "AI for Sales & MIS Automation | Ivy Professional School",
-  description: "A customized enterprise AI program that helps Sales and MIS teams automate recurring reporting, reconciliation, analysis and follow-up workflows with responsible AI and Microsoft 365 Copilot.",
+  description: "AI for Sales and MIS teams: a custom enterprise programme to automate reporting, reconciliation, analysis and follow-ups with Microsoft 365 Copilot.",
   keywords: ["AI for sales", "MIS automation", "sales automation training", "Microsoft 365 Copilot training", "enterprise AI training"],
   alternates: { canonical: "/enterprise/ai-for-sales" },
   openGraph: {

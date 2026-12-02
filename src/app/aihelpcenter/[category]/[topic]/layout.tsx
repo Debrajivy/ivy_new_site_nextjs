@@ -21,7 +21,8 @@ export async function generateMetadata(
         alternates: { canonical: `https://ivyproschool.com/aihelpcenter/${category}/${topic}` },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         title: (found as any).metaTitle ?? `${found.title} | Ivy Pro School`,
-        description: found.description,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        description: (found as any).metaDescription ?? found.description,
       });
     }
   }
