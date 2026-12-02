@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Alumni Success Stories in Data Science & AI | Ivy Pro School",
   description:
     "Explore real placement stories from 37,500+ Ivy Pro School alumni. See how students landed roles at Amazon, Google, IBM, Deloitte, PwC and more — with salary hikes of 40%–400%.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     images: ["https://ivyproschool.com/assets/logo.webp"],
   },
   alternates: { canonical: "https://ivyproschool.com/alumni" },
-};
+});
 
 export default function AlumniLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

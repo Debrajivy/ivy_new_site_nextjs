@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { data } from "../../lib/data";
 
+import { withShareTags } from "@/lib/share-metadata";
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string; topic: string }> }
 ): Promise<Metadata> {
@@ -8,7 +9,7 @@ export async function generateMetadata(
 
   const categoryData = data.categories[category as keyof typeof data.categories];
   if (!categoryData) {
-    return { title: "AI Help Center | Ivy Pro School" };
+    return withShareTags({ title: "AI Help Center | Ivy Pro School" });
   }
 
   // Search for the topic across all subcategories
@@ -16,16 +17,16 @@ export async function generateMetadata(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const found = (subcat as any).topics?.find((t: any) => t.id === topic);
     if (found) {
-      return {
+      return withShareTags({
         alternates: { canonical: `https://ivyproschool.com/aihelpcenter/${category}/${topic}` },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         title: (found as any).metaTitle ?? `${found.title} | Ivy Pro School`,
         description: found.description,
-      };
+      });
     }
   }
 
-  return { title: "AI Help Center | Ivy Pro School" };
+  return withShareTags({ title: "AI Help Center | Ivy Pro School" });
 }
 
 export default function TopicLayout({ children }: { children: React.ReactNode }) {

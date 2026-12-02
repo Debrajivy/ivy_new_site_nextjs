@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "How to Use NotebookLM: Features and Pricing | Ivy Pro School",
   description:
     "Complete guide to NotebookLM — features, pricing plans, use cases, audio overviews, slide decks, mind maps, best practices, alternatives, and whether it's worth it in 2026.",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://ivyproschool.com/aihelpcenter/ai-strategy-pm/how-to-use-notebooklm",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

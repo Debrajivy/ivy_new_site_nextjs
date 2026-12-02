@@ -19,6 +19,7 @@ import cxo5 from "@/assests/cxo5.jpeg";
 import cxo6 from "@/assests/cxo6.jpeg";
 import aiHr from "@/assests/aihr.jpeg";
 
+import { withShareTags } from "@/lib/share-metadata";
 const useCases = [
   ["01","Quick win","HRBP Monthly Workforce Review Pack","Consolidate HRMS, payroll, attendance, hiring, attrition and L&D inputs into an evidence-led leadership pack.","HRBP / HR Analytics","2–3 months"],
   ["02","Quick win","Employee Master Data Validation","Find duplicates, missing fields and inconsistent department, grade, location, manager and cost-centre values.","HR Operations","1–2 months"],
@@ -87,9 +88,9 @@ export default function AIForHRPage(){return <div className={styles.page}><Navba
   <section className={styles.cta} id="contact"><div className={styles.shell}><p className={styles.eyebrow}>BUILD YOUR HR AI PROGRAMME</p><h2>Start with the workflows your HR team needs to improve now.</h2><p>We will assess participant maturity, data readiness, tool access and business priorities, then configure the programme, case materials, deliverables and measurement plan.</p><a className={styles.button} href="mailto:corporate@ivyproschool.com?subject=AI%20for%20HR%20Programme">Book a Conversation <ArrowRight size={17}/></a></div></section>
  </main><Footer/></div>}
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "AI for HR Teams: Enterprise AI Training | Ivy Pro School",
   description:
     "Hands-on AI programme for HR teams: recruitment, payroll review, workforce reporting and employee service workflows, with human review built in.",
   alternates: { canonical: "https://ivyproschool.com/enterprise/ai-for-hr-team" },
-};
+});

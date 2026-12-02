@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudiesPage from "../page";
 
+import { withShareTags } from "@/lib/share-metadata";
 type Params = { slug: string };
 type AsyncPageProps = { params: Promise<Params> };
 
@@ -98,7 +99,7 @@ export async function generateMetadata({ params }: AsyncPageProps): Promise<Meta
     .replace(/\b\w/g, (char) => char.toUpperCase());
   const pageTitle = caseStudyPageTitle(normalizedSlug, readableTitle);
 
-  return {
+  return withShareTags({
     title: pageTitle,
     description: `Read the ${readableTitle} case study from Ivy Professional School.`,
     alternates: {
@@ -110,7 +111,7 @@ export async function generateMetadata({ params }: AsyncPageProps): Promise<Meta
       url: `https://ivyproschool.com/casestudies/${normalizedSlug}`,
       type: "article",
     },
-  };
+  });
 }
 
 export default async function CaseStudyDetailPage({ params }: AsyncPageProps) {

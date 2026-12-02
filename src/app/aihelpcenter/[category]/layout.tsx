@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { data } from "../lib/data";
 
+import { withShareTags } from "@/lib/share-metadata";
 // Custom meta titles and descriptions for specific category landing pages
 const categoryMeta: Record<string, { title: string; description: string }> = {
   "machine-learning": {
@@ -44,18 +45,18 @@ export async function generateMetadata(
   const canonical = `https://ivyproschool.com/aihelpcenter/${category}`;
 
   if (categoryMeta[category]) {
-    return {
+    return withShareTags({
       alternates: { canonical },
       title: categoryMeta[category].title,
       description: categoryMeta[category].description,
-    };
+    });
   }
 
   const categoryData = data.categories[category as keyof typeof data.categories];
   const categoryTitle = categoryData?.title ?? category;
   const categoryDesc = (categoryData as any)?.description ?? "";
 
-  return {
+  return withShareTags({
     alternates: { canonical },
     // Long names drop the middle "AI Help Center" part so the title stays within 60 characters.
     title: `${categoryTitle} Tutorials | AI Help Center | Ivy Pro School`.length <= 60
@@ -64,7 +65,7 @@ export async function generateMetadata(
     description: categoryDesc
       ? `${categoryDesc} — Free tutorials and learning resources from Ivy Pro School's AI Help Center.`
       : `Free ${categoryTitle} tutorials, guides, and learning resources from Ivy Pro School's AI Help Center.`,
-  };
+  });
 }
 
 export default function CategoryLayout({ children }: { children: React.ReactNode }) {

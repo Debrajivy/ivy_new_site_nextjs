@@ -24,6 +24,7 @@ import CourseAIAdvisorShell from "@/components/courses/CourseAIAdvisorShell"
 import CourseEntrepreneurDetails from "@/components/courses/CourseEntrepreneurDetails"
 import CourseEntrepreneurTestimonials from "@/components/courses/CourseEntrepreneurTestimonials"
 
+import { withShareTags } from "@/lib/share-metadata";
 // Types that match Next's generated PageProps
 type Params = { slug: string }
 type AsyncPageProps = { params: Promise<Params> }
@@ -48,12 +49,12 @@ export async function generateMetadata(
 
 
 
-    if (!course) return { title: "Course Not Found | Ivy Professional School" }
+    if (!course) return withShareTags({ title: "Course Not Found | Ivy Professional School" })
 
     // Data Engineering pages: meta description from the change brief (differs from the hero subheadline)
     const metaDescription = isDataEngineeringSlug(slug) ? deMetaDescription(slug) : course.description
 
-    return {
+    return withShareTags({
       title: `${course?.metaData?.title ? course?.metaData?.title : `${course.title} | Ivy Professional School`}`,
       description: metaDescription,
       keywords: `${course.title}, ${course.category}, Ivy Professional School, Data Science, AI, Machine Learning, Course, Training`,
@@ -72,9 +73,9 @@ export async function generateMetadata(
       alternates: {
         canonical: `https://ivyproschool.com/courses/${slug}`,
       },
-    }
+    })
   } catch {
-    return { title: "Course Not Found | Ivy Professional School" }
+    return withShareTags({ title: "Course Not Found | Ivy Professional School" })
   }
 }
 

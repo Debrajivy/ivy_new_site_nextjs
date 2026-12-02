@@ -6,6 +6,7 @@ import PrateekAgarwal from "@/assests/pratilk.webp";
 import EeshaniAgarwal from "@/assests/eeshani.webp";
 import styles from "./article.module.css";
 
+import { withShareTags } from "@/lib/share-metadata";
 const title =
   "SQL Window Functions Explained: ROW_NUMBER, RANK, LAG and LEAD with Examples";
 const description =
@@ -13,7 +14,7 @@ const description =
 const canonical =
   "https://ivyproschool.com/aihelpcenter/sql-db/sql-window-functions-explained";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "SQL Window Functions Explained | Ivy Pro School",
   description,
   alternates: { canonical },
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
       "https://www.linkedin.com/in/eeshani-agrawal-b674045/",
     ],
   },
-};
+});
 
 const roadmap = [
   ["why-do-window-functions-matter", "Why do window functions matter?"],

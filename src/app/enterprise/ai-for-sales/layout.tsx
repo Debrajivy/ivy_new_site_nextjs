@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "AI for Sales & MIS Automation | Ivy Professional School",
   description: "A customized enterprise AI program that helps Sales and MIS teams automate recurring reporting, reconciliation, analysis and follow-up workflows with responsible AI and Microsoft 365 Copilot.",
   keywords: ["AI for sales", "MIS automation", "sales automation training", "Microsoft 365 Copilot training", "enterprise AI training"],
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     title: "AI for Sales & MIS Automation",
     description: "Practical AI and Microsoft 365 Copilot training for Sales and MIS teams.",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

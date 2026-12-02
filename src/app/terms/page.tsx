@@ -3,6 +3,7 @@ import React from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
+import { withShareTags } from "@/lib/share-metadata";
 const termsConditions = () => {
     const containerStyle = {
         maxWidth: '800px',
@@ -156,9 +157,9 @@ const termsConditions = () => {
 
 export default termsConditions;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title: "Terms & Conditions | Ivy Pro School",
   description:
     "Terms and conditions for using the Ivy Professional School website, enrolling in our data and AI courses, and taking part in our training programmes.",
   alternates: { canonical: "https://ivyproschool.com/terms" },
-};
+});

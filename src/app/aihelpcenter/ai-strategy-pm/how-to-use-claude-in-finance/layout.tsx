@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "How to Use Claude in Finance and Excel | Ivy Pro School",
   description:
     "Complete guide to using Claude AI for financial analysis, modeling, and Excel automation — DCF models, scenario analysis, dashboards, data cleaning, and formula building with AI.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     canonical:
       "https://ivyproschool.com/aihelpcenter/ai-strategy-pm/how-to-use-claude-in-finance",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

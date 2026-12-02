@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Data Science for Commerce Students | Ivy Pro School",
   description:
     "A complete, practical roadmap for BCom graduates entering Data Science and Analytics careers — covering skills, roles, salary, and the step-by-step path from commerce to Business Analyst, Data Analyst, and beyond.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     canonical:
       "https://ivyproschool.com/aihelpcenter/career/data-science-for-commerce-students",
   },
-};
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

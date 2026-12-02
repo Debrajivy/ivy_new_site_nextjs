@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { withShareTags } from "@/lib/share-metadata";
+export const metadata: Metadata = withShareTags({
   title: "Free AI & Data Science Bootcamps | Ivy Pro School",
   description:
     "Join free live bootcamps on Generative AI, AI Agents, SQL, Python, Excel and more. Hands-on workshops mentored by industry experts. Get certified with Ivy Pro School.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     images: ["https://ivyproschool.com/assets/logo.webp"],
   },
   alternates: { canonical: "https://ivyproschool.com/bootcamp" },
-};
+});
 
 export default function BootcampLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

@@ -4,6 +4,7 @@ import ArticleReviewProgress from "@/components/helpcenter/ArticleReviewProgress
 import styles from "./article.module.css";
 import { articleMarkup } from "./article-markup";
 
+import { withShareTags } from "@/lib/share-metadata";
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
 
@@ -88,7 +89,7 @@ const structuredData = {
   ],
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title,
   description,
   keywords: [...keywords],
@@ -106,7 +107,7 @@ export const metadata: Metadata = {
     authors: ["Prateek Agrawal", "Eeshani Agrawal"],
   },
   twitter: { card: "summary_large_image", title: headline, description, site: "@IvyProSchool" },
-};
+});
 
 export default function BuildYourFirstAiAgentPythonLanggraphPage() {
   return (

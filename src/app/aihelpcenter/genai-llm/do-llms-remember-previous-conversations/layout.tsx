@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
+import { withShareTags } from "@/lib/share-metadata";
 const title = "Do LLMs Remember Previous Conversations? AI Memory Explained";
 const description =
   "Do LLMs remember previous conversations? Learn how context windows, saved memory, RAG and chat history make AI appear to remember you.";
 const url =
   "https://ivyproschool.com/aihelpcenter/genai-llm/do-llms-remember-previous-conversations";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title,
   description,
   keywords: [
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     description,
     site: "@IvyProSchool",
   },
-};
+});
 
 export default function LlmMemoryArticleLayout({
   children,

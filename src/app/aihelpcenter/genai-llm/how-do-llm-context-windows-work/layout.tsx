@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
+import { withShareTags } from "@/lib/share-metadata";
 const title = "How Do LLM Context Windows Work? Tokens & Limits";
 const description =
   "An LLM context window is the token limit a model can read and write in one request. How it fills up, why AI forgets, and when a bigger window won't help.";
 const url = "https://ivyproschool.com/aihelpcenter/genai-llm/how-do-llm-context-windows-work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShareTags({
   title,
   description,
   keywords: [
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     description,
     site: "@IvyProSchool",
   },
-};
+});
 
 export default function ContextWindowArticleLayout({
   children,
