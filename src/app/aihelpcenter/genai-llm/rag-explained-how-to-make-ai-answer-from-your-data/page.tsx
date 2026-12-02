@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import styles from "./article.module.css";
 import { articleMarkup } from "./article-markup";
+import { breadcrumbListNode } from "@/lib/breadcrumbs";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
@@ -47,6 +48,7 @@ const structuredData = {
         acceptedAnswer: { "@type": "Answer", text: answer },
       })),
     },
+    breadcrumbListNode("/aihelpcenter/genai-llm/rag-explained-how-to-make-ai-answer-from-your-data", title),
   ],
 };
 

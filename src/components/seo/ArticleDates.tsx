@@ -1,5 +1,6 @@
 import { COMPANY } from "@/lib/company-facts";
 import { formatArticleDate, getArticleDates, type ArticleAuthor } from "@/lib/article-dates";
+import { breadcrumbListNode } from "@/lib/breadcrumbs";
 
 /**
  * Visible "Last updated" line for an article or case study, with <time> tags,
@@ -81,13 +82,21 @@ const toPerson = (a: ArticleAuthor): Person =>
  * author = the people named in the page's byline, or the organisation when the page names none.
  * Outputs nothing when the path has no dates or no headline.
  */
-export function ArticleJsonLd({ path, headline }: { path: string; headline?: string }) {
+export function ArticleJsonLd({
+  path,
+  headline,
+  breadcrumb = true,
+}: {
+  path: string;
+  headline?: string;
+  /** Adds a BreadcrumbList (Home > section > category > this page) to the same @graph (SEO-028). */
+  breadcrumb?: boolean;
+}) {
   const dates = getArticleDates(path);
   const title = headline ?? dates?.headline;
   if (!dates || !title) return null;
   const url = `${COMPANY.url}${path}`;
-  const data: ArticleNode = {
-    "@context": "https://schema.org",
+  const article: Omit<ArticleNode, "@context"> = {
     "@type": "Article",
     "@id": `${url}#article`,
     url,
@@ -99,6 +108,9 @@ export function ArticleJsonLd({ path, headline }: { path: string; headline?: str
     publisher: ORGANIZATION,
     inLanguage: "en-IN",
   };
+  const data = breadcrumb
+    ? { "@context": "https://schema.org", "@graph": [article, breadcrumbListNode(path, title)] }
+    : { "@context": "https://schema.org", ...article };
   return (
     <script
       type="application/ld+json"

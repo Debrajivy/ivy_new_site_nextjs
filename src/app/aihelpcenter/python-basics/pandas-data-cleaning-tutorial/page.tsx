@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import styles from "./article.module.css";
 import { articleMarkup } from "./article-markup";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import TutorialVideo from "./TutorialVideo";
 
 const montserrat = Montserrat({
@@ -135,6 +136,7 @@ export default function PandasDataCleaningTutorialPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <BreadcrumbJsonLd path="/aihelpcenter/python-basics/pandas-data-cleaning-tutorial" name={title} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}

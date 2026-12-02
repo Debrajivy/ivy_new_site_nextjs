@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import styles from "./article.module.css";
 import { articleMarkup } from "./article-markup";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { faqStructuredData } from "./faq-structured-data";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
@@ -46,6 +47,7 @@ export default function PromptEngineeringBasicsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
+      <BreadcrumbJsonLd path="/aihelpcenter/genai-llm/prompt-engineering-basics" name={"Prompt Engineering Basics: The 5-Part Framework for Better AI Answers"} />
       <div className={`${styles.page} ${montserrat.variable} ${poppins.variable}`} dangerouslySetInnerHTML={{ __html: articleMarkup }} />
     </>
   );

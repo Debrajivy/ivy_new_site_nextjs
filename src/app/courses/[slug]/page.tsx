@@ -9,7 +9,8 @@ import DeferredCourseAlumni from "@/components/courses/DeferredCourseAlumni"
 import DeferredCourseFAQ from "@/components/courses/DeferredCourseFAQ"
 import FaqJsonLd from "@/components/seo/FaqJsonLd"
 import { getCoursePageFaqs } from "@/lib/course-faqs"
-import { DE_BRAND, deMetaDescription, isDataEngineeringSlug } from "@/lib/data-engineering-course"
+import { DE_BRAND, deH1, deMetaDescription, isDataEngineeringSlug } from "@/lib/data-engineering-course"
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd"
 import CourseAccreditation from "@/components/courses/CourseAccreditation"
 import CourseAtAGlance from "@/components/courses/CourseAtAGlance"
 import CourseEnrollCTA from "@/components/courses/CourseEnrollCTA"
@@ -123,6 +124,11 @@ export default async function CoursePage({ params }: AsyncPageProps) {
           <div id="course-faq-section" className="course-deferred-section">
             {/* Same data and lookup as the visible FAQ in CourseFAQ.tsx */}
             <FaqJsonLd items={getCoursePageFaqs(course.title, course.slug)} />
+            {/* Home > Courses > course, named with the same H1 as CourseHero (SEO-028) */}
+            <BreadcrumbJsonLd
+              path={`/courses/${course.slug}`}
+              name={isDataEngineeringSlug(course.slug) ? deH1(course.slug) : course.title}
+            />
             <DeferredCourseFAQ course={{ title: course.title, slug: course.slug }} />
           </div>
           <div id="course-enrollcta-section" className="course-deferred-section">

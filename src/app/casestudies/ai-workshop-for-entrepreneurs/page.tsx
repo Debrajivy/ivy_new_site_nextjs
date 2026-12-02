@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import workshop from "@/assests/workshop.jpeg";
 import ArticleDates from "@/components/seo/ArticleDates";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { getArticleDates } from "@/lib/article-dates";
 
 const ARTICLE_PATH = "/casestudies/ai-workshop-for-entrepreneurs";
@@ -70,7 +71,7 @@ const Cards = ({ items, columns = 2 }: { items: string[][]; columns?: number }) 
 
 export default function AIWorkshopCaseStudy() {
   const structuredData = { "@context": "https://schema.org", "@type": "Article", ...(articleDates && { datePublished: articleDates.published, dateModified: articleDates.modified }), headline: "AI Workshop for Entrepreneurs: From Chatbots to Predictive AI", description: "See how Ivy’s hands-on AI workshop helped 50 entrepreneurs identify 86 use cases, build 18 prototypes and launch 14 pilots.", author: { "@type": "Organization", name: "Ivy Professional School" }, publisher: { "@type": "Organization", name: "Ivy Professional School" }, mainEntityOfPage: "https://ivyproschool.com/casestudies/ai-workshop-for-entrepreneurs" };
-  return <><Navbar/><main className="case-document bg-white text-slate-900"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}/>
+  return <><Navbar/><main className="case-document bg-white text-slate-900"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}/><BreadcrumbJsonLd path={ARTICLE_PATH} name="AI Workshop for Entrepreneurs"/>
     <style>{`
       .case-document { --doc-blue:#0b5795; --doc-cyan:#109ed1; --doc-orange:#f59d0a; --doc-ink:#101d2d; --doc-gray:#f1f4f6; }
       .case-document .rounded-3xl, .case-document .rounded-2xl, .case-document .rounded-b-3xl { border-radius: 0 !important; }
