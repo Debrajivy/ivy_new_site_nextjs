@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import styles from "../prompt-engineering-basics/article.module.css";
 import { articleMarkup } from "./article-markup";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { faqStructuredData } from "./faq-structured-data";
 
 const montserrat = Montserrat({
@@ -75,6 +76,7 @@ export default function ConnectingLlmsToSqlPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <BreadcrumbJsonLd path="/aihelpcenter/genai-llm/connecting-llms-to-sql" name={title} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
