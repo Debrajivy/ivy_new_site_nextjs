@@ -1,14 +1,28 @@
-// Video demos for /enterprise/elearning-content-development.
-// Paste a Google Drive share link (https://drive.google.com/file/d/<id>/view...) or a YouTube link
-// into `url`. While `url` is null the page shows a "Demo video coming soon" placeholder in that slot.
-// Drive files must be shared as "Anyone with the link can view".
+// Video demos and behind-the-scenes media for /enterprise/elearning-content-development.
+//
+// VIDEOS: paste a Google Drive share link (https://drive.google.com/file/d/<id>/view...) or a YouTube
+// link into `url`. Drive files must be shared as "Anyone with the link can view".
+//
+// PHOTOS: put the image in public/enterprise/elearning/behind-the-scenes/ (JPG or WebP, landscape,
+// at least 1200px wide, under 400 KB) and set `src` to its path, e.g.
+// "/enterprise/elearning/behind-the-scenes/shoot-plant-floor.jpg". Write `alt` as what the photo shows.
+//
+// Empty slots (url or src null) are hidden on the live site. In `npm run dev` they show as
+// labelled placeholders so you can see where each photo or video goes.
 
 export interface VideoSlot {
   title: string;
   url: string | null;
 }
 
-// 60 to 75 second showreel in the hero.
+export interface PhotoSlot {
+  /** What the photo should show. Used as the placeholder label and as a fallback alt text. */
+  label: string;
+  src: string | null;
+  alt?: string;
+}
+
+// 60 to 75 second showreel in the hero. While it is empty the hero shows the first portfolio video.
 export const showreel: VideoSlot = {
   title: "Ivy enterprise e-learning showreel",
   url: null,
@@ -35,6 +49,22 @@ export const capabilityVideos: Record<string, VideoSlot> = {
   },
   prepai: { title: "PrepAI digital learning delivery demo", url: null },
 };
+
+// Behind the scenes: photos from shoots, studio and review work. The first photo is shown large.
+export const behindTheScenesPhotos: PhotoSlot[] = [
+  { label: "On-site shoot at a plant or shop floor", src: null },
+  { label: "Subject matter expert being filmed", src: null },
+  { label: "Script and storyboard review with the client", src: null },
+  { label: "3D or animation work in progress", src: null },
+  { label: "Voice-over or audio recording", src: null },
+  { label: "Quality review before delivery", src: null },
+];
+
+// Behind the scenes: short making-of clips (Drive or YouTube links).
+export const behindTheScenesVideos: VideoSlot[] = [
+  { title: "Making of an expert-led training video", url: null },
+  { title: "From storyboard to 3D explainer", url: null },
+];
 
 // Turns a Drive or YouTube share link into an embeddable URL. Returns null for anything else.
 export function toEmbedUrl(url: string | null): string | null {

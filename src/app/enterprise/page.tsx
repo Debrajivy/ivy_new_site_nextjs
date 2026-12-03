@@ -1445,6 +1445,49 @@ const Enterprise = () => {
           </div>
         </section>
 
+        {/* E-LEARNING CONTENT DEVELOPMENT (internal link to /enterprise/elearning-content-development) */}
+        <section aria-labelledby="elearning-heading" className="py-12 sm:py-16 bg-white border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-12 items-center">
+            <div>
+              <p className="text-sm font-semibold text-[#1a98cb] mb-3">Beyond training programmes</p>
+              <h2 id="elearning-heading" className="text-2xl sm:text-3xl font-bold text-[#0b5394] leading-tight">
+                Custom e-learning content development for your workforce
+              </h2>
+              <p className="text-slate-600 mt-4 text-sm sm:text-base leading-relaxed max-w-2xl">
+                We turn your SOPs, manuals, presentations and expert knowledge into expert-led videos, animated safety
+                videos, 3D explainers and interactive SCORM packages for your LMS.
+              </p>
+              <div className="flex flex-wrap gap-3 mt-6">
+                <Link
+                  href="/enterprise/elearning-content-development"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0b5394] px-5 py-3 text-sm font-semibold text-white hover:bg-[#08427a] transition-colors"
+                >
+                  Explore e-learning content development <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/enterprise/elearning-content-development#portfolio"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#0b5394] px-5 py-3 text-sm font-semibold text-[#0b5394] hover:bg-sky-50 transition-colors"
+                >
+                  Watch sample videos
+                </Link>
+              </div>
+            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                'Expert-led real footage videos',
+                'Animated learning and safety videos',
+                'AI-assisted 3D explainer videos',
+                'Interactive SCORM-compliant packages',
+              ].map((format) => (
+                <li key={format} className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800">
+                  <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-[#1a98cb]" aria-hidden="true" />
+                  {format}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* L&D CHALLENGES SECTION */}
         <section className="py-12 sm:py-16 lg:py-20 bg-slate-50">
           <div className="container mx-auto px-4 sm:px-6">
