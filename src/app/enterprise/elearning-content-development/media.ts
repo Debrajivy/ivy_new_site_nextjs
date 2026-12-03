@@ -109,15 +109,23 @@ export const behindTheScenesPhotos: PhotoSlot[] = [
   },
 ];
 
-// Behind the scenes: short making-of clips (Drive or YouTube links, or a self-hosted .mp4).
-export const behindTheScenesVideos: VideoSlot[] = [
+// Two wide photos with captions, shown side by side under the gallery.
+export const behindTheScenesWide: PhotoSlot[] = [
   {
-    title: "On location: filming inside a plant",
-    url: `${BTS}/making-of-plant-shoot.mp4`,
-    poster: `${BTS}/making-of-plant-shoot-poster.webp`,
+    label: "On location: filming inside a plant",
+    src: `${BTS}/catwalk-camera-crew.webp`,
+    alt: "Ivy camera operator filming plant equipment from a catwalk with a client engineer",
   },
-  { title: "From storyboard to 3D explainer", url: null },
+  {
+    label: "Setting up an outdoor shot at the raw material yard",
+    src: `${BTS}/outdoor-tripod-setup.webp`,
+    alt: "Ivy crew setting up a tripod shot on a raw material heap outside a plant",
+  },
 ];
+
+// Behind the scenes: short making-of clips (Drive or YouTube links, or a self-hosted .mp4).
+// Shown under the photos when a link is set.
+export const behindTheScenesVideos: VideoSlot[] = [];
 
 export function isSelfHosted(url: string | null): url is string {
   return !!url && url.startsWith("/") && url.endsWith(".mp4");

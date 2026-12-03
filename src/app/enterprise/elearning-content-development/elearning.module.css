@@ -95,6 +95,9 @@
 .photo img{object-fit:cover}
 .photoFeatured{grid-column:span 2;grid-row:span 2}
 .makingOfGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.widePhoto{margin:0}
+.widePhotoFrame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--paper)}
+.widePhotoFrame img{object-fit:cover}
 .makingOfGrid>:only-child{grid-column:1/-1;justify-self:center;width:min(100%,820px)}
 .caption{margin:10px 0 0;color:var(--ink);font-size:14px;font-weight:600}
 

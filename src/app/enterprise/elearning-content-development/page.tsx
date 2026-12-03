@@ -11,6 +11,7 @@ import ConsultationForm from "./ConsultationForm";
 import {
   behindTheScenesPhotos,
   behindTheScenesVideos,
+  behindTheScenesWide,
   capabilityVideos,
   heroBackground,
   isSelfHosted,
@@ -292,7 +293,8 @@ export default function ElearningLandingPage() {
     : Object.values(capabilityVideos).find((v) => v.url) ?? showreel;
   const photos = behindTheScenesPhotos.filter((p) => p.src || SHOW_EMPTY_SLOTS);
   const makingOf = behindTheScenesVideos.filter((v) => v.url || SHOW_EMPTY_SLOTS);
-  const showBehindTheScenes = photos.length > 0 || makingOf.length > 0;
+  const widePhotos = behindTheScenesWide.filter((p) => p.src);
+  const showBehindTheScenes = photos.length > 0 || widePhotos.length > 0 || makingOf.length > 0;
 
   return (
     <div className={`${styles.page} ${montserrat.variable} ${poppins.variable}`}>
@@ -447,6 +449,18 @@ export default function ElearningLandingPage() {
                 <div className={styles.photoGrid}>
                   {photos.map((photo, i) => (
                     <Photo key={photo.label} photo={photo} featured={i === 0} />
+                  ))}
+                </div>
+              )}
+              {widePhotos.length > 0 && (
+                <div className={styles.makingOfGrid}>
+                  {widePhotos.map((photo) => (
+                    <figure key={photo.label} className={styles.widePhoto}>
+                      <div className={styles.widePhotoFrame}>
+                        <Image src={photo.src!} alt={photo.alt ?? photo.label} fill sizes="(max-width: 600px) 100vw, 50vw" />
+                      </div>
+                      <figcaption className={styles.caption}>{photo.label}</figcaption>
+                    </figure>
                   ))}
                 </div>
               )}
