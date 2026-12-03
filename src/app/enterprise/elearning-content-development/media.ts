@@ -36,13 +36,14 @@ export const heroBackground = {
   alt: "Ivy crew filming a training video on a steel plant shop floor",
 };
 
-// Hero video. Self-hosted (720p, about 8.5 MB, compressed from the Drive original
-// 1WPhJ8RwcRPKDk8cFsm9LkEWdrm0G-uUC) so it autoplays muted and never hits Drive's playback limit.
+// Hero video. Self-hosted so it autoplays muted and never hits Drive's playback limit.
+// It is the first 2 minutes 5 seconds of the 26-minute Drive original
+// 1fASJN-kpUvTcWAXdkWti6UaPeK2VvXFK (STP 1, pickling and acid water rinse), 720p, about 10 MB.
 // If set to null, the hero shows the first portfolio video instead.
 export const showreel: VideoSlot = {
-  title: "Expert-led training video: STP activation tank",
-  url: "/enterprise/elearning/expert-led-demo-720p.mp4",
-  poster: "/enterprise/elearning/expert-led-demo-poster.webp",
+  title: "Expert-led training video: pickling and acid water rinse",
+  url: "/enterprise/elearning/expert-led-pickling-720p.mp4",
+  poster: "/enterprise/elearning/expert-led-pickling-poster.webp",
 };
 
 // One demo per portfolio capability, in the same order as the portfolio section.
