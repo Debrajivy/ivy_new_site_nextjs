@@ -397,7 +397,7 @@ export default function ElearningLandingPage() {
 
         {/* 4. Portfolio: real work first */}
         <section className={`${styles.section} ${styles.paper}`} id="portfolio" aria-labelledby="portfolio-heading">
-          <div className={styles.shell}>
+          <div className={`${styles.shell} ${styles.shellWide}`}>
             <div className={styles.heading}>
               <h2 id="portfolio-heading">Sample work: e-learning formats we develop</h2>
               <p>

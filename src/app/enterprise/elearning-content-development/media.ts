@@ -36,10 +36,13 @@ export const heroBackground = {
   alt: "Ivy crew filming a training video on a steel plant shop floor",
 };
 
-// 60 to 75 second showreel in the hero. While it is empty the hero shows the first portfolio video.
+// Hero video. Self-hosted (720p, about 8.5 MB, compressed from the Drive original
+// 1WPhJ8RwcRPKDk8cFsm9LkEWdrm0G-uUC) so it autoplays muted and never hits Drive's playback limit.
+// If set to null, the hero shows the first portfolio video instead.
 export const showreel: VideoSlot = {
-  title: "Ivy enterprise e-learning showreel",
-  url: null,
+  title: "Expert-led training video: STP activation tank",
+  url: "/enterprise/elearning/expert-led-demo-720p.mp4",
+  poster: "/enterprise/elearning/expert-led-demo-poster.webp",
 };
 
 // One demo per portfolio capability, in the same order as the portfolio section.
