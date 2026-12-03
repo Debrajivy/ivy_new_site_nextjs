@@ -326,10 +326,12 @@ export default function ElearningLandingPage() {
             <h2 id="clients-heading" className={styles.logoHeading}>
               Enterprise teams we have worked with
             </h2>
-            <ul className={styles.logoRow}>
-              {clientLogos.map((client) => (
-                <li key={client.name}>
-                  <Image src={client.src} alt={`${client.name} logo`} sizes="160px" />
+          </div>
+          <div className={styles.logoCarousel}>
+            <ul className={styles.logoTrack}>
+              {[...clientLogos, ...clientLogos].map((client, i) => (
+                <li key={`${client.name}-${i}`} aria-hidden={i >= clientLogos.length}>
+                  <Image src={client.src} alt={i < clientLogos.length ? `${client.name} logo` : ""} sizes="160px" />
                 </li>
               ))}
             </ul>
