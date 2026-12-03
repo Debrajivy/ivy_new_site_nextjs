@@ -125,6 +125,7 @@ export const behindTheScenesWide: PhotoSlot[] = [
 ];
 
 // During the shoot: short silent clips filmed by our crew on client sites, shown in their own section.
+// They do not autoplay or preload: nothing downloads until a visitor presses play.
 // Each is 12 seconds or less, 480p, no sound, under about 1.2 MB. Files are in public/enterprise/elearning/process/.
 // To add one: put <name>.mp4 and a <name>.webp still in that folder and add a line here.
 const PROCESS = "/enterprise/elearning/process";
@@ -133,15 +134,15 @@ export interface ProcessClipSlot {
   name: string;
 }
 export const processClips: ProcessClipSlot[] = [
-  { caption: "Safety briefing with the shop-floor crew before filming", name: "crew-safety-briefing" },
-  { caption: "Filming ladle preparation in the melt shop", name: "ladle-preparation" },
-  { caption: "Capturing ladle preheating up close", name: "ladle-preheating" },
-  { caption: "Filming furnace tapping in the melt shop", name: "furnace-tapping" },
-  { caption: "Recording molten metal being poured into moulds", name: "pouring-into-moulds" },
-  { caption: "Filming hot rolling at the rolling mill", name: "rolling-mill" },
-  { caption: "Recording a surface inspection step by step", name: "surface-inspection" },
-  { caption: "Filming grinding and finishing of a casting", name: "grinding-and-finishing" },
-  { caption: "An engineer demonstrating a measurement procedure", name: "measurement-demo" },
+  { caption: "A supervisor briefing the shop-floor crew", name: "crew-safety-briefing" },
+  { caption: "Workers preparing a ladle on the melt shop floor", name: "ladle-preparation" },
+  { caption: "A worker in heat-protective gear tending a red-hot ladle", name: "ladle-preheating" },
+  { caption: "Molten metal being tapped as a worker gives hand signals", name: "furnace-tapping" },
+  { caption: "Molten metal flowing into sand moulds on the casting floor", name: "pouring-into-moulds" },
+  { caption: "A red-hot bar passing through the rolling mill", name: "rolling-mill" },
+  { caption: "Dye penetrant inspection: wiping excess dye off a casting", name: "surface-inspection" },
+  { caption: "Grinding a casting to finish its surface", name: "grinding-and-finishing" },
+  { caption: "An engineer demonstrating a FARO portable measuring arm", name: "measurement-demo" },
 ];
 export const processClipSrc = (name: string) => ({ src: `${PROCESS}/${name}.mp4`, poster: `${PROCESS}/${name}.webp` });
 

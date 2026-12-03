@@ -7,9 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { COMPANY } from "@/lib/company-facts";
 import { ArrowRight, Camera, Check, PlayCircle } from "lucide-react";
 import styles from "./elearning.module.css";
-import ConsultationForm from "./ConsultationForm";
-import ProcessClip from "./ProcessClip";
-import {
+import ConsultationForm from "./ConsultationForm";import {
   behindTheScenesPhotos,
   behindTheScenesVideos,
   behindTheScenesWide,
@@ -498,7 +496,8 @@ export default function ElearningLandingPage() {
                   return (
                     <figure key={clip.name} className={styles.clip}>
                       <div className={styles.clipFrame}>
-                        <ProcessClip src={src} poster={poster} label={clip.caption} />
+                        {/* Click to play: preload="none" so no video data loads until the visitor presses play. */}
+                        <video src={src} poster={poster} aria-label={clip.caption} controls muted playsInline preload="none" />
                       </div>
                       <figcaption>{clip.caption}</figcaption>
                     </figure>
