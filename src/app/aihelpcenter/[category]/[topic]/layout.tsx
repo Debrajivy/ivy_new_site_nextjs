@@ -2,6 +2,19 @@ import type { Metadata } from "next";
 import { data } from "../../lib/data";
 
 import { withShareTags } from "@/lib/share-metadata";
+
+// SEO-032: list every article so Next.js builds them once at deploy time (static HTML that
+// Cloudflare can cache) instead of rendering them on every request. Same data the page reads.
+// Unknown slugs still render on request, exactly as before (dynamicParams stays at its default).
+export function generateStaticParams() {
+  return Object.entries(data.categories).flatMap(([category, categoryData]) =>
+    Object.values(categoryData.subcategories ?? {}).flatMap((subcat) =>
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ((subcat as any).topics ?? []).map((t: { id: string }) => ({ category, topic: t.id }))
+    )
+  );
+}
+
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string; topic: string }> }
 ): Promise<Metadata> {

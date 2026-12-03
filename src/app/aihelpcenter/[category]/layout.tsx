@@ -38,6 +38,12 @@ const categoryMeta: Record<string, { title: string; description: string }> = {
   },
 };
 
+// SEO-032: build every category hub once at deploy time instead of on every request.
+// Unknown categories still render on request, exactly as before.
+export function generateStaticParams() {
+  return Object.keys(data.categories).map((category) => ({ category }));
+}
+
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string }> }
 ): Promise<Metadata> {
