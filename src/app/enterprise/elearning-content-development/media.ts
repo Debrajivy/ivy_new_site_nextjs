@@ -32,8 +32,8 @@ const BTS = "/enterprise/elearning/behind-the-scenes";
 
 // Hero background: a real shoot photo behind the headline, under a Deep Blue overlay.
 export const heroBackground = {
-  src: `${BTS}/hero-plant-floor-shoot.webp`,
-  alt: "Ivy crew filming a training video on a steel plant shop floor",
+  src: `${BTS}/hero-rolling-mill.webp`,
+  alt: "Red-hot steel bars running through a rolling mill on a plant floor",
 };
 
 // Hero video. Self-hosted so it autoplays muted and never hits Drive's playback limit.
