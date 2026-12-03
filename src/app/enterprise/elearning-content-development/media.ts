@@ -48,7 +48,10 @@ export const capabilityVideos: Record<string, VideoSlot> = {
     title: "Expert-led real footage video demo",
     url: "https://drive.google.com/file/d/1pYiSJpCWwYBv8dAkbgPcA9xnq4PuigQ5/view?usp=sharing",
   },
-  "3d-character": { title: "3D character-based learning demo", url: null },
+  "3d-character": {
+    title: "3D character-based learning demo",
+    url: "https://drive.google.com/file/d/1z6T9aphmZOMkqnDIhXybAKel-dG0mCAE/view?usp=sharing",
+  },
   "animated-safety": {
     title: "Animated learning and safety video demo",
     url: "https://drive.google.com/file/d/15lS7auaAyLhTVITfbVtbs7Z5qnJlKAnR/view?usp=sharing",

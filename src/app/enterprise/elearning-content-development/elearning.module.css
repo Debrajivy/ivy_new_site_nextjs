@@ -25,7 +25,8 @@
 /* Hero */
 /* Real shoot photo behind the hero, under a Deep Blue overlay so white text stays readable. */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#0a3560}
-.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082f57f2 0%,#0b5394d9 45%,#0b539466 100%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082f57b8 0%,#0b539480 50%,#0b539426 100%)}
+.hero .heroLead,.hero .heroPoints,.hero .breadcrumb,.hero .eyebrow,.hero .trustLine{text-shadow:0 1px 10px #04203acc}
 .heroBg{z-index:-2;object-fit:cover;object-position:center 40%}
 .heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 76px}
 .breadcrumb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;color:#cfe3f1;font-size:13px}
@@ -188,7 +189,7 @@
 }
 @media(max-width:900px){
   .heroGrid,.twoCol,.heading,.formLayout{grid-template-columns:1fr;gap:28px}
-  .hero:after{background:linear-gradient(180deg,#082f57e0 0%,#0b5394c7 55%,#082f57f0 100%)}
+  .hero:after{background:linear-gradient(180deg,#082f57b3 0%,#0b539494 55%,#082f57cc 100%)}
   .portfolioGrid,.makingOfGrid,.relatedGrid{grid-template-columns:1fr 1fr}
   .applicationGrid,.steps{grid-template-columns:1fr 1fr}
   .photoGrid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
