@@ -8,6 +8,7 @@ import { COMPANY } from "@/lib/company-facts";
 import { ArrowRight, Camera, Check, PlayCircle } from "lucide-react";
 import styles from "./elearning.module.css";
 import ConsultationForm from "./ConsultationForm";
+import ProcessClip from "./ProcessClip";
 import {
   behindTheScenesPhotos,
   behindTheScenesVideos,
@@ -15,6 +16,8 @@ import {
   capabilityVideos,
   heroBackground,
   isSelfHosted,
+  processClips,
+  processClipSrc,
   showreel,
   toEmbedUrl,
   type PhotoSlot,
@@ -478,8 +481,41 @@ export default function ElearningLandingPage() {
           </section>
         )}
 
+        {/* 5b. During the shoot: short silent clips from client sites */}
+        {processClips.length > 0 && (
+          <section className={`${styles.section} ${styles.paper}`} id="during-the-shoot" aria-labelledby="shoot-heading">
+            <div className={`${styles.shell} ${styles.shellWide}`}>
+              <div className={styles.heading}>
+                <h2 id="shoot-heading">During the shoot: footage from the plant floor</h2>
+                <p>
+                  Short clips our crew filmed on client sites: melt shops, rolling mills, casting, inspection and finishing
+                  lines. This is the raw footage that becomes your expert-led training video.
+                </p>
+              </div>
+              <div className={styles.clipGrid}>
+                {processClips.map((clip) => {
+                  const { src, poster } = processClipSrc(clip.name);
+                  return (
+                    <figure key={clip.name} className={styles.clip}>
+                      <div className={styles.clipFrame}>
+                        <ProcessClip src={src} poster={poster} label={clip.caption} />
+                      </div>
+                      <figcaption>{clip.caption}</figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+              <div className={styles.inlineCta}>
+                <a className={styles.button} href="#consultation">
+                  Plan a shoot at your site <ArrowRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* 6. How it works */}
-        <section className={`${styles.section} ${styles.paper}`} aria-labelledby="process-heading">
+        <section className={styles.section} aria-labelledby="process-heading">
           <div className={styles.shell}>
             <div className={styles.heading}>
               <h2 id="process-heading">How an e-learning project works with Ivy</h2>

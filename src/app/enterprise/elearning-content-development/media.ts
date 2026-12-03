@@ -124,6 +124,27 @@ export const behindTheScenesWide: PhotoSlot[] = [
   },
 ];
 
+// During the shoot: short silent clips filmed by our crew on client sites, shown in their own section.
+// Each is 12 seconds or less, 480p, no sound, under about 1.2 MB. Files are in public/enterprise/elearning/process/.
+// To add one: put <name>.mp4 and a <name>.webp still in that folder and add a line here.
+const PROCESS = "/enterprise/elearning/process";
+export interface ProcessClipSlot {
+  caption: string;
+  name: string;
+}
+export const processClips: ProcessClipSlot[] = [
+  { caption: "Safety briefing with the shop-floor crew before filming", name: "crew-safety-briefing" },
+  { caption: "Filming ladle preparation in the melt shop", name: "ladle-preparation" },
+  { caption: "Capturing ladle preheating up close", name: "ladle-preheating" },
+  { caption: "Filming furnace tapping in the melt shop", name: "furnace-tapping" },
+  { caption: "Recording molten metal being poured into moulds", name: "pouring-into-moulds" },
+  { caption: "Filming hot rolling at the rolling mill", name: "rolling-mill" },
+  { caption: "Recording a surface inspection step by step", name: "surface-inspection" },
+  { caption: "Filming grinding and finishing of a casting", name: "grinding-and-finishing" },
+  { caption: "An engineer demonstrating a measurement procedure", name: "measurement-demo" },
+];
+export const processClipSrc = (name: string) => ({ src: `${PROCESS}/${name}.mp4`, poster: `${PROCESS}/${name}.webp` });
+
 // Behind the scenes: short making-of clips (Drive or YouTube links, or a self-hosted .mp4).
 // Shown under the photos when a link is set.
 export const behindTheScenesVideos: VideoSlot[] = [];

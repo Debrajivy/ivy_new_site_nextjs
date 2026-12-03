@@ -95,6 +95,12 @@
 .photo img{object-fit:cover}
 .photoFeatured{grid-column:span 2;grid-row:span 2}
 .makingOfGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+/* During the shoot: 3 x 3 grid of silent clips */
+.clipGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.clip{margin:0}
+.clipFrame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0d2a45}
+.clipFrame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip figcaption{margin-top:10px;color:var(--ink);font-size:14px;font-weight:600;line-height:1.45}
 .widePhoto{margin:0}
 .widePhotoFrame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--paper)}
 .widePhotoFrame img{object-fit:cover}
@@ -199,6 +205,12 @@
   .applicationGrid,.steps{grid-template-columns:1fr 1fr}
   .photoGrid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
   .photo:last-child:nth-child(even){grid-column:span 2}
+  /* Clips become a swipeable row on tablets and phones instead of a long stack */
+  .clipGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;gap:14px}
+  .clip{scroll-snap-align:start}
+}
+@media(max-width:600px){
+  .clipGrid{grid-auto-columns:82%}
 }
 @media(max-width:600px){
   .shell,.hero .shell{width:calc(100% - 32px)}
