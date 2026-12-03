@@ -76,7 +76,7 @@
 .inlineCta{margin-top:36px;text-align:center}
 
 /* Behind the scenes */
-.photoGrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
+.photoGrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:200px;gap:14px}
 .photo{position:relative;margin:0;overflow:hidden;border-radius:10px;background:var(--paper)}
 .photo img{object-fit:cover}
 .photoFeatured{grid-column:span 2;grid-row:span 2}
