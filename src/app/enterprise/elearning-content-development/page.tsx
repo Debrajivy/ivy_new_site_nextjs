@@ -175,8 +175,12 @@ const faqs = [
   ["Do you provide end-to-end solutions?", "Learning needs analysis, content, delivery and management can be scoped as an integrated solution."],
 ] as const;
 
+// Enterprise case studies, linked in the body copy (internal linking).
 const GURUKUL_CASE_STUDY =
   "/casestudies/establishing-gurukul-a-centralized-learning-and-development-department-for-workforce-transformation";
+const ENTERPRISE_TRAINING_CASE_STUDY = "/casestudies/enterprise-wide-training-in-data-analytics-data-science-and-ai";
+const AI_LEADERS_CASE_STUDY =
+  "/casestudies/ai-for-leaders-enabling-cxos-and-senior-executives-to-drive-enterprise-transformation";
 
 // Other enterprise pages, linked from the bottom of this page (internal linking).
 const relatedLinks = [
@@ -323,7 +327,12 @@ export default function ElearningLandingPage() {
               <h1>Custom e-learning content development for enterprise training</h1>
               <p className={styles.heroLead}>
                 We turn your SOPs, manuals, presentations and expert knowledge into expert-led videos, animated safety
-                videos, 3D explainers and interactive SCORM packages, built for your workforce and your LMS.
+                videos, 3D explainers and interactive SCORM packages, built for your workforce and your LMS. It is part of
+                our{" "}
+                <Link className={styles.textLink} href="/enterprise">
+                  enterprise training and upskilling services
+                </Link>
+                .
               </p>
               <ul className={styles.heroPoints}>
                 {["Expert-led video, animation and 3D", "SCORM packages for your LMS", "Start with an agreed pilot", "SME validation and client approval"].map((point) => (
@@ -345,7 +354,15 @@ export default function ElearningLandingPage() {
                 {COMPANY.recognition}
               </p>
             </div>
-            <VideoFrame video={heroVideo} large />
+            <div>
+              <VideoFrame video={heroVideo} large />
+              <p className={styles.heroCaption}>
+                Sample: an expert-led plant training video from the{" "}
+                <Link className={styles.textLink} href={GURUKUL_CASE_STUDY}>
+                  Gurukul learning and development programme
+                </Link>
+              </p>
+            </div>
           </div>
         </section>
 
@@ -383,6 +400,17 @@ export default function ElearningLandingPage() {
                 people need to learn. We convert them into structured, accessible digital learning designed around your
                 workforce.
               </p>
+              <p className={styles.leadCopy}>
+                E-learning often sits alongside live training. Read how we ran{" "}
+                <Link className={styles.textLink} href={ENTERPRISE_TRAINING_CASE_STUDY}>
+                  enterprise-wide training in data analytics, data science and AI
+                </Link>{" "}
+                and how we helped{" "}
+                <Link className={styles.textLink} href={AI_LEADERS_CASE_STUDY}>
+                  CXOs and senior executives drive AI transformation
+                </Link>
+                .
+              </p>
             </div>
             <div className={styles.problemCard}>
               <h3>Sound familiar?</h3>
@@ -405,7 +433,11 @@ export default function ElearningLandingPage() {
               <h2 id="portfolio-heading">Sample work: e-learning formats we develop</h2>
               <p>
                 Different learning objectives need different formats. Watch a sample of each, then tell us what your teams
-                need to learn.
+                need to learn. To see these formats working together in one programme, read the{" "}
+                <Link className={styles.textLink} href={GURUKUL_CASE_STUDY}>
+                  Gurukul case study
+                </Link>
+                .
               </p>
             </div>
             <div className={styles.portfolioGrid}>
@@ -443,7 +475,11 @@ export default function ElearningLandingPage() {
                 <h2 id="bts-heading">Behind the scenes: how we make your training content</h2>
                 <p>
                   From filming with subject matter experts to scripts, storyboards, 3D work and quality review. Every module
-                  is validated by your subject matter experts and approved by your team.
+                  is validated by your subject matter experts and approved by your team. Browse our{" "}
+                  <Link className={styles.textLink} href="/casestudies">
+                    enterprise case studies
+                  </Link>{" "}
+                  to see the results.
                 </p>
               </div>
               {photos.length > 0 && (
@@ -487,7 +523,12 @@ export default function ElearningLandingPage() {
                 <h2 id="shoot-heading">During the shoot: footage from the plant floor</h2>
                 <p>
                   Short clips our crew filmed on client sites: melt shops, rolling mills, casting, inspection and finishing
-                  lines. This is the raw footage that becomes your expert-led training video.
+                  lines. This is the raw footage that becomes an expert-led training video, like the ones we produced for
+                  the{" "}
+                  <Link className={styles.textLink} href={GURUKUL_CASE_STUDY}>
+                    Gurukul plant training programme
+                  </Link>
+                  .
                 </p>
               </div>
               <div className={styles.clipGrid}>
