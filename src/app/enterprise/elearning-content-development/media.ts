@@ -124,9 +124,10 @@ export const behindTheScenesWide: PhotoSlot[] = [
   },
 ];
 
-// During the shoot: short silent clips filmed by our crew on client sites, shown in their own section.
-// They do not autoplay or preload: nothing downloads until a visitor presses play.
-// Each is 12 seconds or less, 480p, no sound, under about 1.2 MB. Files are in public/enterprise/elearning/process/.
+// During the shoot: short clips filmed by our crew on client sites, shown in their own section.
+// They do not autoplay or preload: nothing downloads until a visitor presses play. They play with sound;
+// visitors can mute or change the volume from the player controls.
+// Each is 12 seconds or less, 480p, with sound, under about 1.4 MB. Files are in public/enterprise/elearning/process/.
 // To add one: put <name>.mp4 and a <name>.webp still in that folder and add a line here.
 const PROCESS = "/enterprise/elearning/process";
 export interface ProcessClipSlot {

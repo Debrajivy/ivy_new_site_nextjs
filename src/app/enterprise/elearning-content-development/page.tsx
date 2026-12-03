@@ -515,7 +515,7 @@ export default function ElearningLandingPage() {
           </section>
         )}
 
-        {/* 5b. During the shoot: short silent clips from client sites */}
+        {/* 5b. During the shoot: short click-to-play clips from client sites */}
         {processClips.length > 0 && (
           <section className={`${styles.section} ${styles.paper}`} id="during-the-shoot" aria-labelledby="shoot-heading">
             <div className={`${styles.shell} ${styles.shellWide}`}>
@@ -538,7 +538,7 @@ export default function ElearningLandingPage() {
                     <figure key={clip.name} className={styles.clip}>
                       <div className={styles.clipFrame}>
                         {/* Click to play: preload="none" so no video data loads until the visitor presses play. */}
-                        <video src={src} poster={poster} aria-label={clip.caption} controls muted playsInline preload="none" />
+                        <video src={src} poster={poster} aria-label={clip.caption} controls playsInline preload="none" />
                       </div>
                       <figcaption>{clip.caption}</figcaption>
                     </figure>
