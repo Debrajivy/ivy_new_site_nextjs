@@ -12,6 +12,8 @@ import {
   behindTheScenesPhotos,
   behindTheScenesVideos,
   capabilityVideos,
+  heroBackground,
+  isSelfHosted,
   showreel,
   toEmbedUrl,
   type PhotoSlot,
@@ -226,11 +228,26 @@ const structuredData = {
 
 // Plays the video when a link is set in media.ts. Empty slots render nothing on the live site.
 function VideoFrame({ video, large = false }: { video: VideoSlot; large?: boolean }) {
-  const embed = toEmbedUrl(video.url);
-  if (!embed && !SHOW_EMPTY_SLOTS) return null;
+  const selfHosted = isSelfHosted(video.url);
+  const embed = selfHosted ? null : toEmbedUrl(video.url);
+  if (!embed && !selfHosted && !SHOW_EMPTY_SLOTS) return null;
   return (
     <div className={`${styles.video} ${large ? styles.videoLarge : ""}`}>
-      {embed ? (
+      {selfHosted ? (
+        // Short clip: plays muted on a loop like a moving photo; controls let visitors turn on sound.
+        <video
+          src={video.url!}
+          poster={video.poster}
+          title={video.title}
+          aria-label={video.title}
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          preload="metadata"
+        />
+      ) : embed ? (
         <iframe
           src={embed}
           title={video.title}
@@ -257,6 +274,7 @@ function Photo({ photo, featured = false }: { photo: PhotoSlot; featured?: boole
           alt={photo.alt ?? photo.label}
           fill
           sizes={featured ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"}
+          style={photo.focus ? { objectPosition: photo.focus } : undefined}
         />
       ) : (
         <div className={styles.placeholder} role="img" aria-label={`${photo.label}: photo slot`}>
@@ -284,6 +302,14 @@ export default function ElearningLandingPage() {
 
         {/* 1. Hero: what we do, for whom, one action */}
         <section className={styles.hero} id="top">
+          <Image
+            className={styles.heroBg}
+            src={heroBackground.src}
+            alt={heroBackground.alt}
+            fill
+            priority
+            sizes="100vw"
+          />
           <div className={`${styles.shell} ${styles.heroGrid}`}>
             <div>
               <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -304,7 +330,7 @@ export default function ElearningLandingPage() {
                 ))}
               </ul>
               <div className={styles.actions}>
-                <a className={styles.button} href="#consultation">
+                <a className={styles.buttonLight} href="#consultation">
                   Book a free consultation <ArrowRight size={17} aria-hidden="true" />
                 </a>
                 <a className={styles.textButton} href="#portfolio">

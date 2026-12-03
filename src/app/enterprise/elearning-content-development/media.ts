@@ -2,6 +2,8 @@
 //
 // VIDEOS: paste a Google Drive share link (https://drive.google.com/file/d/<id>/view...) or a YouTube
 // link into `url`. Drive files must be shared as "Anyone with the link can view".
+// A short clip can also be self-hosted: put the .mp4 (under about 3 MB) in public/ and set `url` to its
+// path. Self-hosted clips play muted on a loop, like a moving photo, with controls for sound.
 //
 // PHOTOS: put the image in public/enterprise/elearning/behind-the-scenes/ (JPG or WebP, landscape,
 // at least 1200px wide, under 400 KB) and set `src` to its path, e.g.
@@ -13,6 +15,8 @@
 export interface VideoSlot {
   title: string;
   url: string | null;
+  /** Still image shown before a self-hosted .mp4 starts playing. */
+  poster?: string;
 }
 
 export interface PhotoSlot {
@@ -20,7 +24,17 @@ export interface PhotoSlot {
   label: string;
   src: string | null;
   alt?: string;
+  /** CSS object-position, to keep people in frame when a portrait photo is cropped. */
+  focus?: string;
 }
+
+const BTS = "/enterprise/elearning/behind-the-scenes";
+
+// Hero background: a real shoot photo behind the headline, under a Deep Blue overlay.
+export const heroBackground = {
+  src: `${BTS}/hero-plant-floor-shoot.webp`,
+  alt: "Ivy crew filming a training video on a steel plant shop floor",
+};
 
 // 60 to 75 second showreel in the hero. While it is empty the hero shows the first portfolio video.
 export const showreel: VideoSlot = {
@@ -51,20 +65,57 @@ export const capabilityVideos: Record<string, VideoSlot> = {
 };
 
 // Behind the scenes: photos from shoots, studio and review work. The first photo is shown large.
+// Six photos fill the 3-column grid exactly (one large + five small).
 export const behindTheScenesPhotos: PhotoSlot[] = [
-  { label: "On-site shoot at a plant or shop floor", src: null },
-  { label: "Subject matter expert being filmed", src: null },
-  { label: "Script and storyboard review with the client", src: null },
-  { label: "3D or animation work in progress", src: null },
-  { label: "Voice-over or audio recording", src: null },
-  { label: "Quality review before delivery", src: null },
+  {
+    label: "Camera set up for an on-site shoot",
+    src: `${BTS}/camera-setup-plant.webp`,
+    alt: "Ivy camera operator filming plant machinery on a tripod",
+  },
+  {
+    label: "Site recce with the client team",
+    src: `${BTS}/site-recce-with-client.webp`,
+    alt: "Ivy crew and client team planning shots at a plant site",
+  },
+  {
+    label: "Walkthrough with plant experts",
+    src: `${BTS}/sme-walkthrough-plant.webp`,
+    alt: "Plant subject matter experts explaining a process to the Ivy team",
+    focus: "center 80%",
+  },
+  {
+    label: "Filming from the catwalk",
+    src: `${BTS}/filming-on-catwalk.webp`,
+    alt: "Ivy team filming from a catwalk inside a plant",
+    focus: "center 40%",
+  },
+  {
+    label: "Filming at the raw material yard",
+    src: `${BTS}/filming-raw-material-yard.webp`,
+    alt: "Ivy team filming beside an excavator at a raw material yard",
+    focus: "center 40%",
+  },
+  {
+    label: "Tripod shoot on the shop floor",
+    src: `${BTS}/tripod-shoot-shop-floor.webp`,
+    alt: "Ivy crew filming shop floor work from a raised platform",
+    focus: "center 55%",
+  },
 ];
 
-// Behind the scenes: short making-of clips (Drive or YouTube links).
+// Behind the scenes: short making-of clips (Drive or YouTube links, or a self-hosted .mp4).
 export const behindTheScenesVideos: VideoSlot[] = [
-  { title: "Making of an expert-led training video", url: null },
+  {
+    title: "On location: filming inside a plant",
+    url: `${BTS}/making-of-plant-shoot.mp4`,
+    poster: `${BTS}/making-of-plant-shoot-poster.webp`,
+  },
   { title: "From storyboard to 3D explainer", url: null },
 ];
+
+export function isSelfHosted(url: string | null): url is string {
+  return !!url && url.startsWith("/") && url.endsWith(".mp4");
+}
 
 // Turns a Drive or YouTube share link into an embeddable URL. Returns null for anything else.
 export function toEmbedUrl(url: string | null): string | null {

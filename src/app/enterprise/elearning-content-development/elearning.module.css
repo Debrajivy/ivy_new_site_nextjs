@@ -23,24 +23,31 @@
 .inlineLink:hover{text-decoration:underline}
 
 /* Hero */
-.hero{background:linear-gradient(180deg,#fff 0,var(--paper) 100%);border-bottom:1px solid var(--line)}
-.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:48px 0 64px}
-.breadcrumb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;color:var(--muted);font-size:13px}
-.breadcrumb a{color:var(--deep)}
+/* Real shoot photo behind the hero, under a Deep Blue overlay so white text stays readable. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0a3560}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082f57f2 0%,#0b5394d9 45%,#0b539466 100%)}
+.heroBg{z-index:-2;object-fit:cover;object-position:center 40%}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 76px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;color:#cfe3f1;font-size:13px}
+.breadcrumb a{color:#fff}
 .breadcrumb a:hover{text-decoration:underline}
-.breadcrumb [aria-current]{color:var(--ink);font-weight:600}
-.hero h1{margin:0;font-size:clamp(32px,4.2vw,50px);line-height:1.12;letter-spacing:-.02em}
-.heroLead{max-width:600px;margin:20px 0 0;color:var(--muted);font-size:17px;line-height:1.7}
-.heroPoints{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:24px 0 0;padding:0;list-style:none;color:var(--ink);font-size:14px;font-weight:500}
+.breadcrumb [aria-current]{color:#fff;font-weight:600}
+.hero .eyebrow{color:#8fd3f0}
+.hero h1{margin:0;color:#fff;font-size:clamp(32px,4.2vw,50px);line-height:1.12;letter-spacing:-.02em;text-shadow:0 2px 18px #04203a66}
+.heroLead{max-width:600px;margin:20px 0 0;color:#e2eef7;font-size:17px;line-height:1.7}
+.heroPoints{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:24px 0 0;padding:0;list-style:none;color:#fff;font-size:14px;font-weight:500}
 .heroPoints li{display:flex;align-items:flex-start;gap:8px}
-.heroPoints svg{flex:none;margin-top:2px;color:var(--blue)}
+.heroPoints svg{flex:none;margin-top:2px;color:var(--amber)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:30px}
-.trustLine{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.hero .textButton{color:#fff}
+.trustLine{margin:22px 0 0;padding-top:18px;border-top:1px solid #ffffff33;color:#cfe3f1;font-size:13px}
+.hero .videoLarge{box-shadow:0 24px 60px #00000059;border:1px solid #ffffff26}
 
 /* Video and photo slots */
 .video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0d2a45}
 .videoLarge{border-radius:14px;box-shadow:0 24px 60px #0b539426}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video video{object-fit:cover;background:#0d2a45}
 .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:2px dashed #9cc3dc;border-radius:inherit;background:var(--tint);color:var(--deep);text-align:center}
 .placeholder span{font-size:12px;font-weight:600;line-height:1.4}
 
@@ -85,6 +92,7 @@
 .photo img{object-fit:cover}
 .photoFeatured{grid-column:span 2;grid-row:span 2}
 .makingOfGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.makingOfGrid>:only-child{grid-column:1/-1;justify-self:center;width:min(100%,820px)}
 .caption{margin:10px 0 0;color:var(--ink);font-size:14px;font-weight:600}
 
 /* How it works */
@@ -180,9 +188,11 @@
 }
 @media(max-width:900px){
   .heroGrid,.twoCol,.heading,.formLayout{grid-template-columns:1fr;gap:28px}
+  .hero:after{background:linear-gradient(180deg,#082f57e0 0%,#0b5394c7 55%,#082f57f0 100%)}
   .portfolioGrid,.makingOfGrid,.relatedGrid{grid-template-columns:1fr 1fr}
   .applicationGrid,.steps{grid-template-columns:1fr 1fr}
   .photoGrid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .photo:last-child:nth-child(even){grid-column:span 2}
 }
 @media(max-width:600px){
   .shell{width:calc(100% - 32px)}
