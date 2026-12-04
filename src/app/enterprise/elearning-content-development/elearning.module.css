@@ -26,9 +26,7 @@
 .textLink{color:var(--deep);font-weight:600;text-decoration:underline;text-decoration-color:#1a98cb80;text-underline-offset:3px}
 .textLink:hover{text-decoration-color:currentColor}
 .textLink:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-/* Regular weight in the hero: the font fallback is tuned for regular text, so a semibold link wrapped
-   to an extra line when Poppins loaded and pushed the hero down (layout shift on mobile). */
-.hero .textLink{color:#fff;font-weight:inherit;text-decoration-color:#ffffff99}
+.hero .textLink{color:#fff;text-decoration-color:#ffffff99}
 .heroCaption{margin:12px 0 0;color:#e2eef7;font-size:13px;line-height:1.5;text-shadow:0 1px 8px #04203acc}
 
 /* Hero */
