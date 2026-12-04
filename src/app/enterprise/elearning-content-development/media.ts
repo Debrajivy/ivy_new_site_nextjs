@@ -3,7 +3,7 @@
 // VIDEOS: paste a Google Drive share link (https://drive.google.com/file/d/<id>/view...) or a YouTube
 // link into `url`. Drive files must be shared as "Anyone with the link can view".
 // A short clip can also be self-hosted: put the .mp4 (under about 3 MB) in public/ and set `url` to its
-// path. Self-hosted clips play muted on a loop, like a moving photo, with controls for sound.
+// path. Self-hosted clips are click-to-play with controls; nothing downloads until play is pressed.
 //
 // PHOTOS: put the image in public/enterprise/elearning/behind-the-scenes/ (JPG or WebP, landscape,
 // at least 1200px wide, under 400 KB) and set `src` to its path, e.g.
@@ -36,7 +36,8 @@ export const heroBackground = {
   alt: "Ivy crew filming a training video on a steel plant shop floor",
 };
 
-// Hero video. Self-hosted so it autoplays muted and never hits Drive's playback limit.
+// Hero video. Self-hosted so it never hits Drive's playback limit. It does not autoplay or preload:
+// visitors see the poster and nothing downloads until they press play.
 // It is the first 2 minutes 5 seconds of the 26-minute Drive original
 // 1fASJN-kpUvTcWAXdkWti6UaPeK2VvXFK (STP 1, pickling and acid water rinse), 720p, about 10 MB.
 // If set to null, the hero shows the first portfolio video instead.
@@ -47,26 +48,34 @@ export const showreel: VideoSlot = {
 };
 
 // One demo per portfolio capability, in the same order as the portfolio section.
+// Each shows its poster (a frame from the video, WebP, in public/enterprise/elearning/samples/) with a
+// play button; the Drive or YouTube player loads only when a visitor clicks.
+const SAMPLES = "/enterprise/elearning/samples";
 export const capabilityVideos: Record<string, VideoSlot> = {
   "expert-led": {
     title: "Expert-led real footage video demo",
     url: "https://drive.google.com/file/d/1pYiSJpCWwYBv8dAkbgPcA9xnq4PuigQ5/view?usp=sharing",
+    poster: `${SAMPLES}/expert-led-poster.webp`,
   },
   "3d-character": {
     title: "3D character-based learning demo",
     url: "https://drive.google.com/file/d/1z6T9aphmZOMkqnDIhXybAKel-dG0mCAE/view?usp=sharing",
+    poster: `${SAMPLES}/3d-character-poster.webp`,
   },
   "animated-safety": {
     title: "Animated learning and safety video demo",
     url: "https://drive.google.com/file/d/15lS7auaAyLhTVITfbVtbs7Z5qnJlKAnR/view?usp=sharing",
+    poster: `${SAMPLES}/animated-safety-poster.webp`,
   },
   "ai-3d-explainer": {
     title: "AI-assisted 3D explainer video demo",
     url: "https://drive.google.com/file/d/1JOP2nAbxbNwV0Yh5JO0FtvSE4qaxq4Mi/view?usp=sharing",
+    poster: `${SAMPLES}/ai-3d-explainer-poster.webp`,
   },
   scorm: {
     title: "Interactive SCORM package demo",
     url: "https://drive.google.com/file/d/16cm6GeHgx7NJ1K8IOrZQLaJUNdHUHKY5/view?usp=sharing",
+    poster: `${SAMPLES}/scorm-poster.webp`,
   },
   prepai: { title: "PrepAI digital learning delivery demo", url: null },
 };

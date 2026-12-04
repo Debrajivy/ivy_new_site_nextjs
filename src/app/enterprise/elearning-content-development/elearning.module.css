@@ -47,6 +47,13 @@
 .heroPoints{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:24px 0 0;padding:0;list-style:none;color:#fff;font-size:14px;font-weight:500}
 .heroPoints li{display:flex;align-items:flex-start;gap:8px}
 .heroPoints svg{flex:none;margin-top:2px;color:var(--amber)}
+/* Each hero point links to its sample video below */
+.heroPoints a{color:#fff;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:4px}
+.heroPoints a:hover{text-decoration-color:#fff}
+.heroPoints a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.heroNote{margin:16px 0 0;color:#e2eef7;font-size:14px;line-height:1.6;text-shadow:0 1px 10px #04203acc}
+/* Hero links land below the fixed navbar */
+.portfolioCard[id]{scroll-margin-top:96px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:30px}
 .hero .textButton{color:#fff}
 .trustLine{margin:22px 0 0;padding-top:18px;border-top:1px solid #ffffff33;color:#cfe3f1;font-size:13px}
@@ -59,17 +66,24 @@
 .video video{object-fit:cover;background:#0d2a45}
 .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:2px dashed #9cc3dc;border-radius:inherit;background:var(--tint);color:var(--deep);text-align:center}
 .placeholder span{font-size:12px;font-weight:600;line-height:1.4}
+/* Sample video poster with play button; the player loads only after a click */
+.facade{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#0d2a45;cursor:pointer}
+.facade img{object-fit:cover}
+.facade:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b539400 40%,#062a4e99 100%);transition:background .2s ease}
+.facade:hover:after{background:linear-gradient(180deg,#0b539426 0%,#062a4eb3 100%)}
+.facadePlay{position:absolute;left:50%;top:50%;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-50%);color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 10px #04203acc}
+.facadePlay svg{filter:drop-shadow(0 2px 10px #04203a99);transition:transform .2s ease}
+.facade:hover .facadePlay svg{transform:scale(1.08)}
+.facade:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
 
 /* Client logos */
 .logoSection{padding:36px 0;border-bottom:1px solid var(--line)}
 .logoHeading{margin:0 0 18px!important;color:var(--muted)!important;font-family:var(--font-poppins),Arial,sans-serif!important;font-size:14px!important;font-weight:600;text-align:center;letter-spacing:0!important}
-.logoCarousel{width:100%;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
-.logoTrack{display:flex;align-items:center;width:max-content;margin:0;padding:0;list-style:none;animation:logoScroll 26s linear infinite}
-.logoCarousel:hover .logoTrack{animation-play-state:paused}
-.logoTrack li{display:flex;align-items:center;justify-content:center;flex:none;width:200px;height:88px;margin-right:18px;padding:18px 28px;border:1px solid #e3ebf1;border-radius:10px;background:#fff}
-.logoTrack img{display:block;width:100%;height:100%;object-fit:contain}
-@keyframes logoScroll{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.logoTrack{animation:none}.logoCarousel{overflow-x:auto;mask-image:none}}
+/* Static row of logos, all the same visual size, no motion */
+/* Logo files are trimmed to their edges, so a fixed box gives them a similar visual weight */
+.logoGrid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 56px;margin:0;padding:0;list-style:none}
+.logoGrid li{display:flex;align-items:center;justify-content:center;width:130px;height:52px}
+.logoGrid img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 
 /* What it is + problems */
 .twoCol{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
@@ -124,6 +138,18 @@
 .lmsGrid h3{margin:0 0 6px;font-size:16px}
 .lmsGrid p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 .lmsGrid a{color:var(--deep);font-weight:600;text-decoration:underline}
+
+/* Our own tools, platforms and studio */
+.stackGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stackGrid article{padding:22px 20px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.stackGrid svg{color:var(--blue)}
+.stackGrid h3{margin:12px 0 6px;font-size:16px;line-height:1.35}
+.stackGrid p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+/* Production figures: shown only when approved numbers are set */
+.metricGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:0 0 24px;padding:0;list-style:none}
+.metricGrid li{padding:20px;border-left:3px solid var(--amber);border-radius:8px;background:#fff}
+.metricGrid strong{display:block;color:var(--deep);font-family:var(--font-montserrat),Arial,sans-serif;font-size:30px;line-height:1.1}
+.metricGrid span{display:block;margin-top:6px;color:var(--muted);font-size:14px}
 
 /* Use cases */
 .applicationGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -203,6 +229,7 @@
 @media(max-width:1100px){
   .steps{grid-template-columns:repeat(3,1fr)}
   .applicationGrid{grid-template-columns:repeat(3,1fr)}
+  .stackGrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
   .heroGrid,.twoCol,.heading,.formLayout{grid-template-columns:1fr;gap:28px}
@@ -231,7 +258,9 @@
   .textButton{justify-content:center}
   .form{padding:20px 16px}
   .problemCard,.caseCard{padding:22px}
-  .logoTrack li{width:150px;height:72px;margin-right:12px;padding:14px 20px}
+  .logoGrid{gap:18px 22px}
+  .logoGrid li{width:92px;height:40px}
+  .stackGrid{grid-template-columns:1fr}
   .faqList summary{font-size:16px}
   .stickyCta{position:fixed;left:0;right:0;bottom:0;z-index:40;display:block;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;box-shadow:0 -6px 20px #0b539414}
 }
