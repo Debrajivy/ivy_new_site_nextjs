@@ -5,9 +5,11 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { COMPANY } from "@/lib/company-facts";
-import { ArrowRight, Camera, Check, PlayCircle } from "lucide-react";
+import { ArrowRight, Camera, Check, Clapperboard, Cpu, PlayCircle, Sparkles, Video } from "lucide-react";
 import styles from "./elearning.module.css";
-import ConsultationForm from "./ConsultationForm";import {
+import ConsultationForm from "./ConsultationForm";
+import SampleVideo from "./SampleVideo";
+import {
   behindTheScenesPhotos,
   behindTheScenesVideos,
   behindTheScenesWide,
@@ -21,11 +23,11 @@ import ConsultationForm from "./ConsultationForm";import {
   type PhotoSlot,
   type VideoSlot,
 } from "./media";
-import itcLogo from "@/assests/ITC.png";
+import itcLogo from "@/assests/ITC.webp";
 import tescoLogo from "@/assests/Tescotra.webp";
-import tataSteelLogo from "@/assests/Tata Steel.png";
-import mspSteelLogo from "@/assests/MSP Steel.png";
-import canonLogo from "@/assests/Canon.png";
+import tataSteelLogo from "@/assests/Tata Steel.webp";
+import mspSteelLogo from "@/assests/MSP Steel.webp";
+import canonLogo from "@/assests/Canon.webp";
 
 import { withShareTags } from "@/lib/share-metadata";
 // Brand fonts for this page: Montserrat for headings, Poppins for body text.
@@ -75,39 +77,46 @@ const challenges = [
   "Lengthy employee onboarding and low engagement with static content.",
 ];
 
+// `short` is the hero point that links down to this sample (#sample-<id>).
 const portfolio = [
   {
     id: "expert-led",
+    short: "Expert-led real footage",
     title: "Expert-led real footage videos",
     text: "Bring real subject matter expertise to your workforce through instructional videos and demonstrations.",
     idealFor: "Technical training, equipment operation, leadership and product training.",
   },
   {
     id: "animated-safety",
+    short: "Animated safety videos",
     title: "Animated learning & safety videos",
     text: "Simplify complex processes and critical safety instructions through visual storytelling and animation.",
     idealFor: "Safety, compliance, SOPs, policies and awareness.",
   },
   {
     id: "ai-3d-explainer",
+    short: "AI-assisted 3D explainers",
     title: "AI-assisted 3D explainer videos",
     text: "Combine generative AI, 3D visualization and instructional storytelling to explain complex concepts.",
     idealFor: "Engineering, equipment mechanisms and product demonstrations.",
   },
   {
     id: "scorm",
+    short: "Interactive SCORM packages",
     title: "Interactive SCORM-compliant packages",
     text: "Go beyond passive video consumption with structured courses, knowledge checks and assessments.",
     idealFor: "Compliance, onboarding and competency development.",
   },
   {
     id: "3d-character",
+    short: "3D character-based learning",
     title: "Immersive 3D character-based learning",
     text: "Transform workplace scenarios into engaging stories through 3D characters and digital environments.",
     idealFor: "Onboarding, behavioral training, customer service and operational learning.",
   },
   {
     id: "prepai",
+    short: "Delivery and assessment on PrepAI",
     title: "Digital learning delivery with PrepAI",
     text: "Explore technology-enabled delivery, assessment and management aligned with workforce development needs.",
     idealFor: "Structured learning and assessments.",
@@ -122,6 +131,34 @@ const processSteps = [
   ["Content development", "We turn your knowledge into expert-led videos, animations, 3D explainers and interactive modules, with SME validation and client approval."],
   ["Deployment and learning management", "Content is packaged for your LMS or delivered through PrepAI, with participation, completion and assessments tracked."],
 ] as const;
+
+// What lets us produce faster. Plain description only: no tool brand names and no speed figures.
+const productionStack = [
+  {
+    icon: Sparkles,
+    title: "Paid professional AI tools",
+    text: "Licensed AI tools for scripting, visualization and 3D work, with every output reviewed by our team.",
+  },
+  {
+    icon: Cpu,
+    title: "Our own AI platforms",
+    text: "Proprietary platforms, including PrepAI for delivery, assessments and progress tracking.",
+  },
+  {
+    icon: Clapperboard,
+    title: "In-house studio",
+    text: "Recording and editing in our own studio, so production does not wait on outside vendors.",
+  },
+  {
+    icon: Video,
+    title: "Our own filming equipment",
+    text: "Our crew brings its own camera equipment to your plant or office for on-site shoots.",
+  },
+];
+
+// Production figures (hours of video, topics, industries). Kept empty until marketing approves the
+// numbers; the block stays hidden while this list is empty. Never type an unapproved figure here.
+const productionMetrics: { value: string; label: string }[] = [];
 
 const applications = [
   ["Manufacturing and operations", "Machine operations, production, quality and operational excellence."],
@@ -232,7 +269,8 @@ const structuredData = {
   ],
 };
 
-// Plays the video when a link is set in media.ts. Empty slots render nothing on the live site.
+// Shows the video when a link is set in media.ts. Nothing autoplays or preloads: self-hosted files
+// are click-to-play, and Drive/YouTube players load only after a click. Empty slots render nothing on the live site.
 function VideoFrame({ video, large = false }: { video: VideoSlot; large?: boolean }) {
   const selfHosted = isSelfHosted(video.url);
   const embed = selfHosted ? null : toEmbedUrl(video.url);
@@ -240,27 +278,18 @@ function VideoFrame({ video, large = false }: { video: VideoSlot; large?: boolea
   return (
     <div className={`${styles.video} ${large ? styles.videoLarge : ""}`}>
       {selfHosted ? (
-        // Short clip: plays muted on a loop like a moving photo; controls let visitors turn on sound.
+        // Click to play: no autoplay, and preload="none" so no video data loads until the visitor presses play.
         <video
           src={video.url!}
           poster={video.poster}
           title={video.title}
           aria-label={video.title}
-          autoPlay
-          muted
-          loop
           playsInline
           controls
-          preload="metadata"
+          preload="none"
         />
       ) : embed ? (
-        <iframe
-          src={embed}
-          title={video.title}
-          loading={large ? "eager" : "lazy"}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
+        <SampleVideo title={video.title} embedUrl={embed} poster={video.poster} />
       ) : (
         <div className={styles.placeholder} role="img" aria-label={`${video.title}: video slot`}>
           <PlayCircle size={40} strokeWidth={1.4} />
@@ -305,7 +334,10 @@ export default function ElearningLandingPage() {
     <div className={`${styles.page} ${montserrat.variable} ${poppins.variable}`}>
       <Navbar />
       <main>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
 
         {/* 1. Hero: what we do, for whom, one action */}
         <section className={styles.hero} id="top">
@@ -334,13 +366,16 @@ export default function ElearningLandingPage() {
                 </Link>
                 .
               </p>
+              {/* Each point jumps to its sample in the portfolio section below. */}
               <ul className={styles.heroPoints}>
-                {["Expert-led video, animation and 3D", "SCORM packages for your LMS", "Start with an agreed pilot", "SME validation and client approval"].map((point) => (
-                  <li key={point}>
-                    <Check size={16} aria-hidden="true" /> {point}
+                {portfolio.map((item) => (
+                  <li key={item.id}>
+                    <Check size={16} aria-hidden="true" />
+                    <a href={`#sample-${item.id}`}>{item.short}</a>
                   </li>
                 ))}
               </ul>
+              <p className={styles.heroNote}>Every project starts with an agreed pilot, with SME validation and your approval.</p>
               <div className={styles.actions}>
                 <a className={styles.buttonLight} href="#consultation">
                   Book a free consultation <ArrowRight size={17} aria-hidden="true" />
@@ -372,12 +407,10 @@ export default function ElearningLandingPage() {
             <h2 id="clients-heading" className={styles.logoHeading}>
               Enterprise teams we have worked with
             </h2>
-          </div>
-          <div className={styles.logoCarousel}>
-            <ul className={styles.logoTrack}>
-              {[...clientLogos, ...clientLogos].map((client, i) => (
-                <li key={`${client.name}-${i}`} aria-hidden={i >= clientLogos.length}>
-                  <Image src={client.src} alt={i < clientLogos.length ? `${client.name} logo` : ""} sizes="160px" />
+            <ul className={styles.logoGrid}>
+              {clientLogos.map((client) => (
+                <li key={client.name}>
+                  <Image src={client.src} alt={`${client.name} logo`} sizes="140px" />
                 </li>
               ))}
             </ul>
@@ -442,7 +475,7 @@ export default function ElearningLandingPage() {
             </div>
             <div className={styles.portfolioGrid}>
               {portfolio.map((item) => (
-                <article key={item.id} className={styles.portfolioCard}>
+                <article key={item.id} id={`sample-${item.id}`} className={styles.portfolioCard}>
                   <VideoFrame video={capabilityVideos[item.id]} />
                   <div className={styles.portfolioBody}>
                     <h3>{item.title}</h3>
@@ -585,6 +618,38 @@ export default function ElearningLandingPage() {
                   .
                 </p>
               </article>
+            </div>
+          </div>
+        </section>
+
+        {/* 6b. Why we can produce faster: our own tools, platforms, studio and equipment */}
+        <section className={`${styles.section} ${styles.paper}`} id="production" aria-labelledby="production-heading">
+          <div className={styles.shell}>
+            <div className={styles.heading}>
+              <h2 id="production-heading">Our own tools, platforms and studio</h2>
+              <p>
+                We produce with paid professional AI tools, our own AI platforms, an in-house studio and our own filming
+                equipment. Because these are ours, we can move from script to finished video faster.
+              </p>
+            </div>
+            {productionMetrics.length > 0 && (
+              <ul className={styles.metricGrid}>
+                {productionMetrics.map((m) => (
+                  <li key={m.label}>
+                    <strong>{m.value}</strong>
+                    <span>{m.label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className={styles.stackGrid}>
+              {productionStack.map(({ icon: Icon, title, text }) => (
+                <article key={title}>
+                  <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
