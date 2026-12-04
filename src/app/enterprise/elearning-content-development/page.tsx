@@ -24,7 +24,7 @@ import {
   type VideoSlot,
 } from "./media";
 import itcLogo from "@/assests/ITC.webp";
-import tescoLogo from "@/assests/Tescotra.webp";
+import tescoLogo from "@/assests/Tesco-logo-trimmed.webp";
 import tataSteelLogo from "@/assests/Tata Steel.webp";
 import mspSteelLogo from "@/assests/MSP Steel.webp";
 import canonLogo from "@/assests/Canon.webp";

@@ -80,8 +80,9 @@
 .logoSection{padding:36px 0;border-bottom:1px solid var(--line)}
 .logoHeading{margin:0 0 18px!important;color:var(--muted)!important;font-family:var(--font-poppins),Arial,sans-serif!important;font-size:14px!important;font-weight:600;text-align:center;letter-spacing:0!important}
 /* Static row of logos, all the same visual size, no motion */
-.logoGrid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 40px;margin:0;padding:0;list-style:none}
-.logoGrid li{display:flex;align-items:center;justify-content:center;width:140px;height:64px}
+/* Logo files are trimmed to their edges, so a fixed box gives them a similar visual weight */
+.logoGrid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 56px;margin:0;padding:0;list-style:none}
+.logoGrid li{display:flex;align-items:center;justify-content:center;width:130px;height:52px}
 .logoGrid img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 
 /* What it is + problems */
@@ -257,8 +258,8 @@
   .textButton{justify-content:center}
   .form{padding:20px 16px}
   .problemCard,.caseCard{padding:22px}
-  .logoGrid{gap:14px 24px}
-  .logoGrid li{width:110px;height:52px}
+  .logoGrid{gap:18px 22px}
+  .logoGrid li{width:92px;height:40px}
   .stackGrid{grid-template-columns:1fr}
   .faqList summary{font-size:16px}
   .stickyCta{position:fixed;left:0;right:0;bottom:0;z-index:40;display:block;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;box-shadow:0 -6px 20px #0b539414}
