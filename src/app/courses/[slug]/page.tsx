@@ -11,6 +11,7 @@ import FaqJsonLd from "@/components/seo/FaqJsonLd"
 import { getCoursePageFaqs } from "@/lib/course-faqs"
 import { DE_BRAND, deH1, deMetaDescription, isDataEngineeringSlug } from "@/lib/data-engineering-course"
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd"
+import CourseJsonLd from "@/components/seo/CourseJsonLd"
 import { COURSE_META_DESCRIPTIONS } from "@/lib/course-meta-descriptions"
 import CourseAccreditation from "@/components/courses/CourseAccreditation"
 import CourseAtAGlance from "@/components/courses/CourseAtAGlance"
@@ -99,6 +100,12 @@ export default async function CoursePage({ params }: AsyncPageProps) {
           {course.title === "AI for Entrepreneurs" && <CourseEntrepreneurTestimonials />}
           <CourseAIAdvisorShell courseTitle={course.title} courseSlug={course.slug} />
           <CourseAtAGlance slug={course.slug} title={course.title} />
+          {/* SEO-004: Course schema from the same confirmed facts; outputs nothing if mode or duration is not confirmed */}
+          <CourseJsonLd
+            slug={course.slug}
+            name={course.title}
+            description={COURSE_META_DESCRIPTIONS[slug] ?? (isDataEngineeringSlug(slug) ? deMetaDescription(slug) : course.description)}
+          />
           {/* Anchor targets */}
           <div id="course-accreditation-section">
             <CourseAccreditation />
