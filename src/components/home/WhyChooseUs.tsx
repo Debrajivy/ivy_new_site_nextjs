@@ -2,6 +2,7 @@
 import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { CalendarClock, Users, Medal, Briefcase, TrendingUp, Award } from 'lucide-react';
+import { COMPANY } from "@/lib/company-facts";
 
 const features = [
   {
@@ -27,7 +28,7 @@ const features = [
   {
     icon: <TrendingUp className="h-8 w-8 text-primary" />,
     title: "Career Growth",
-    description: "94% of our students report significant career advancement within 6 months."
+    description: `Our learners see an average salary hike of ${COMPANY.avgSalaryHikeLabel}.`
   },
   {
     icon: <Award className="h-8 w-8 text-primary" />,
