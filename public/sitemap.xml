@@ -7,9 +7,24 @@
     <lastmod>2025-08-14</lastmod>
   </sitemap>
 
-  <!-- WordPress blog sitemap -->
+  <!-- WordPress blog sitemaps (final URLs, not the redirecting /blog/sitemap.xml) -->
   <sitemap>
-    <loc>https://ivyproschool.com/blog/sitemap.xml</loc>
+    <loc>https://ivyproschool.com/blog/post-sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://ivyproschool.com/blog/page-sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://ivyproschool.com/blog/mastermega_content-sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://ivyproschool.com/blog/category-sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://ivyproschool.com/blog/post_tag-sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://ivyproschool.com/blog/author-sitemap.xml</loc>
   </sitemap>
 
 </sitemapindex>
