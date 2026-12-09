@@ -165,7 +165,13 @@ const nextConfig: NextConfig = {
         destination: "/courses/data-science-and-ml-course",
         statusCode: 301,
       },
-      // Fallbacks: keep these last.
+      // Old links that were fixed at source, redirected too for any outside links.
+      // /blog is served by the WordPress blog; this target returns 200 directly (trailing slash is its canonical form).
+      { source: "/advanced-excel-cheat-sheet-series-2", destination: "/blog/advanced-excel-cheat-sheet-series-2/", statusCode: 301 },
+      { source: "/category/data-analytics", destination: "/courses/data-analytics-course", statusCode: 301 },
+      { source: "/ai-help-center/query-csv-parquet-duckdb-python", destination: "/aihelpcenter/sql-db/duckdb-vs-sqlite", statusCode: 301 },
+      // Fallbacks: keep these last. /ai-help-center articles with no matching page go to the help center home.
+      { source: "/ai-help-center/:path*", destination: "/aihelpcenter", statusCode: 301 },
       { source: "/our-courses/:path*", destination: "/courses", statusCode: 301 },
       { source: "/wp-content/uploads/:path*", destination: "/blog/wp-content/uploads/:path*", statusCode: 301 },
     ]
