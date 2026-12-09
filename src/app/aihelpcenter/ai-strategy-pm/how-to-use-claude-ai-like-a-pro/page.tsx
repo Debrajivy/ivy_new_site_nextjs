@@ -613,7 +613,7 @@ export default function ClaudeAILikeAProPage() {
                       { text: "Content generation", link: null },
                       { text: "Research and summarization", link: null },
                       { text: "Coding assistance", link: "https://ivyproschool.com/courses/iit-data-science-course" },
-                      { text: "Document analysis", link: "https://ivyproschool.com/business-analytics-certification-training-course" },
+                      { text: "Document analysis", link: "https://ivyproschool.com/courses/data-analytics-course" },
                       { text: "Workflow automation", link: "https://ivyproschool.com/courses/ai-product-manager-course" },
                       { text: "Application prototyping", link: null },
                     ].map((item, i) => (

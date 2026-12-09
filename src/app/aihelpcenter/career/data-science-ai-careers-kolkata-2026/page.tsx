@@ -247,7 +247,7 @@ const PROGRAMS = [
     mode: "Online + Offline Flex",
     forWho: "Commerce, arts & science graduates",
     outcome: "Data Analyst / BI Analyst roles",
-    link: "https://ivyproschool.com/courses/business-analytics-course",
+    link: "https://ivyproschool.com/courses/data-analytics-course",
     color: "#f59e0b",
     bg: "#fef3c7",
   },

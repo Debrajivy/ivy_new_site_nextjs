@@ -67,7 +67,9 @@ function cityPeers(slug: string, family: Family): RelatedLink[] {
     "data-analytics": "Data Analytics Course",
   }
   const cities = ["kolkata", "bangalore", "delhi", "mumbai", "pune", "chennai"]
-  const coreSlug = family === "generative-ai" ? "generative-ai-course" : `${family}-course`
+  // SEO-002: there is no /courses/data-science-course; the Data Science core course is data-science-and-ml-course.
+  const coreSlug =
+    family === "generative-ai" ? "generative-ai-course" : family === "data-science" ? "data-science-and-ml-course" : `${family}-course`
 
   return [
     related(labels[family], `/courses/${coreSlug}`),

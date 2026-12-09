@@ -70,7 +70,7 @@ const USE_CASES = [
     detail: `With Claude, you can simply describe the problem. Tell it something like: "There are inconsistent entries in column B where some rows say 'New York' and others say 'NY'. Can you help me standardize these?" — and Claude walks you through exactly how to fix it, including which formulas to use or which Excel features to apply.`,
     example: `"Standardize all date formats in column C to YYYY-MM-DD and flag any blank rows in columns A through F."`,
     links: [
-      { label: "Advanced Excel techniques (Cheat Sheet)", href: "https://blog.ivyproschool.com/advanced-excel-cheat-sheet-series-2/" },
+      { label: "Advanced Excel techniques (Cheat Sheet)", href: "https://ivyproschool.com/blog/advanced-excel-cheat-sheet-series-2/" },
       { label: "Automating Excel reports with Python", href: "https://ivyproschool.com/aihelpcenter/python-basics/excel-automation-openpyxl" },
     ],
   },
@@ -584,7 +584,7 @@ export default function ClaudeInExcelPage() {
                     <ArrowRight size={12} /> AI Strategy for Product Managers
                   </Link>
                   <a
-                    href="https://blog.ivyproschool.com/category/data-analytics/"
+                    href="https://ivyproschool.com/blog/category/data-analytics/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 hover:bg-blue-100 transition-colors"
