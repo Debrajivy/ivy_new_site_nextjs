@@ -322,8 +322,8 @@ WHERE rn &lt;= 2;</code></pre>
   <h2 id="what-should-you-do-next">What should you do next?</h2>
   <ol>
     <li><strong>Run the sample.</strong> Create the <code>monthly_sales</code> table in DuckDB or SQLite and reproduce every result table above. If your numbers differ, find out why before you move on.</li>
-    <li><strong>Rewrite one of your own queries.</strong> Pick a report where you used a self-join to get the previous period, and rewrite it with <code>LAG</code>. Compare the two outputs row by row. Our guide to <a href="/ai-help-center/sql-joins-explained">SQL joins</a> will help you recognise the pattern.</li>
-    <li><strong>Practise the interview patterns.</strong> Write from memory: top N per group, month-on-month change, running total and a 3-month moving average. Then try the same tasks on a CSV file with DuckDB, as shown in our guide to <a href="/ai-help-center/query-csv-parquet-duckdb-python">querying CSV and Parquet files with DuckDB in Python</a>. If your <code>GROUP BY</code> basics are shaky, revise them first in <a href="/ai-help-center/sql-group-by-explained">SQL GROUP BY explained</a>.</li>
+    <li><strong>Rewrite one of your own queries.</strong> Pick a report where you used a self-join to get the previous period, and rewrite it with <code>LAG</code>. Compare the two outputs row by row. Our guide to SQL joins will help you recognise the pattern.</li>
+    <li><strong>Practise the interview patterns.</strong> Write from memory: top N per group, month-on-month change, running total and a 3-month moving average. Then try the same tasks on a CSV file with DuckDB, as shown in our guide to <a href="/aihelpcenter/sql-db/duckdb-vs-sqlite#duckdb-files">querying CSV and Parquet files with DuckDB in Python</a>. If your <code>GROUP BY</code> basics are shaky, revise them first in SQL GROUP BY explained.</li>
   </ol>
   <p>Ivy has been teaching data science and AI since 2008 and has trained 37,500+ alumni. Learners practise SQL on real business datasets, with a trainer reviewing their queries.</p>
 
