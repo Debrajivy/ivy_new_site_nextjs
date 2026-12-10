@@ -1,6 +1,7 @@
 // src/lib/course-facts.ts (import as "@/lib/course-facts")
 // Course facts for the "At a glance" block on course pages (SEO-015).
 // Source: ivy-seo-autopilot/config/course_facts.csv, rows confirmed 2026-12-01 by Debraj (from live page text).
+// Mode for Data Engineering (all 7 pages), Generative AI, AI and Machine Learning and AI for Beginners confirmed by Debraj on 2026-12-10.
 // Only values the course page itself already states with one consistent value. A missing field is left out
 // on purpose (not stated, or stated two different ways). Never add a value here that is not in that CSV.
 // Not included on purpose: next batch dates, job guarantee / refund wording, salary or LPA figures.
@@ -73,6 +74,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 58500,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate; prepares for Databricks Certified Data Engineer Associate exam (exam fee paid to Databricks)",
     placementSupport: "Lifetime placement assistance: resume and GitHub review, mock interviews, interview questions in every session"
   },
@@ -81,6 +83,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 58500,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate; prepares for Databricks Certified Data Engineer Associate exam (exam fee paid to Databricks)",
     placementSupport: "Lifetime placement assistance: resume and GitHub review, mock interviews, interview questions in every session"
   },
@@ -89,6 +92,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 58500,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate; prepares for Databricks Certified Data Engineer Associate exam (exam fee paid to Databricks)",
     placementSupport: "Lifetime placement assistance: resume and GitHub review, mock interviews, interview questions in every session"
   },
@@ -97,6 +101,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 58500,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate; prepares for Databricks Certified Data Engineer Associate exam (exam fee paid to Databricks)",
     placementSupport: "Lifetime placement assistance: resume and GitHub review, mock interviews, interview questions in every session"
   },
@@ -105,6 +110,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 58500,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate; prepares for Databricks Certified Data Engineer Associate exam (exam fee paid to Databricks)",
     placementSupport: "Lifetime placement assistance: resume and GitHub review, mock interviews, interview questions in every session"
   },
@@ -113,6 +119,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 58500,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate; prepares for Databricks Certified Data Engineer Associate exam (exam fee paid to Databricks)",
     placementSupport: "Lifetime placement assistance: resume and GitHub review, mock interviews, interview questions in every session"
   },
@@ -189,6 +196,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 58500,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate; prepares for Databricks Certified Data Engineer Associate exam (exam fee paid to Databricks)",
     placementSupport: "Lifetime placement assistance: resume and GitHub review, mock interviews, interview questions in every session"
   },
@@ -214,6 +222,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 69000,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate",
     placementSupport: "Placement support"
   },
@@ -235,6 +244,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     feeInr: 39000,
     feeNote: "Registration fee ₹10,000 + GST, or pay full amount upfront",
     installments: true,
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate",
     placementSupport: "Placement assistance",
     eligibility: "It is ideal for software engineers, data analysts, STEM graduates, and professionals looking to pivot into AI-specific roles."
@@ -309,6 +319,7 @@ export const COURSE_FACTS: Record<string, CourseFacts> = {
     duration: "20 hours, 6 weeks",
     feeInr: 10000,
     feeNote: "Discounted fee ₹8,500 + GST for students who scored above 80% in their last completed class",
+    mode: "Classroom, live online, hybrid",
     certificate: "Ivy Professional School certificate",
     placementSupport: "Placement support",
     eligibility: "This AI course for beginners is designed for anyone who wants to understand and use AI effectively: high school students, college students, working professionals, and even business owners. No prior technical background is required."
