@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import aiForEntrepreneurs from "../../../assests/ai-for-entrepreneurs.jpeg";
 import aiGovernance from "../../../assests/ai-goverance.jpeg";
 import aiStrategy from "../../../assests/ai-strategy.jpeg";
 import aiProductManagement from "../../../assests/aipm.jpeg";
@@ -32,4 +33,5 @@ export const categoryImages: Record<string, StaticImageData> = {
   "data-story-telling": dataStorytelling,
   "genai-use-cases": genAiUseCases,
   "ai-for-product-managers": aiProductManagement,
+  "ai-for-entrepreneurs": aiForEntrepreneurs,
 };

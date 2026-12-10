@@ -13,6 +13,7 @@ const HUBS: Record<string, string> = {
   "/casestudies": "Case Studies",
   // Help center category pages: names are the category titles in src/app/aihelpcenter/content/*.json,
   // the same names the existing article breadcrumbs use.
+  "/aihelpcenter/ai-for-entrepreneurs": "AI for Entrepreneurs",
   "/aihelpcenter/ai-for-product-managers": "AI For Product Managers",
   "/aihelpcenter/ai-strategy-pm": "AI Strategy (PM)",
   "/aihelpcenter/career": "Career",

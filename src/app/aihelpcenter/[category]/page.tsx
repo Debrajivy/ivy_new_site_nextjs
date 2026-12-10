@@ -36,7 +36,8 @@ import {
   MessageCircle,
   Palette,
   Gauge,
-  Linkedin
+  Linkedin,
+  Store
 } from 'lucide-react';
 import { data } from '../lib/data';
 import { categoryImages } from '../lib/categoryImages';
@@ -75,7 +76,8 @@ const iconMap: Record<string, React.ReactNode> = {
   "MessageCircle": <MessageCircle />,
   "Palette": <Palette />,
   "Gauge": <Gauge />,
-  "Linkedin": <Linkedin />
+  "Linkedin": <Linkedin />,
+  "Store": <Store />
 };
 
 interface PageProps {

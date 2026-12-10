@@ -14,6 +14,7 @@ import {
   MessageSquare,
   Server,
   ShieldCheck,
+  Store,
   Zap,
 } from 'lucide-react';
 import { data } from './lib/data';
@@ -30,6 +31,7 @@ const iconMap: Record<string, React.ReactNode> = {
   MessageSquare: <MessageSquare />,
   Server: <Server />,
   ShieldCheck: <ShieldCheck />,
+  Store: <Store />,
   Zap: <Zap />,
 };
 
