@@ -1,0 +1,24 @@
+{
+  "title": "AI for Entrepreneurs",
+  "icon": "Store",
+  "color": "bg-sky-600",
+  "description": "Practical AI for business owners",
+  "subcategories": {
+    "ai-for-small-business": {
+      "title": "AI for Small Business",
+      "icon": "Store",
+      "color": "bg-sky-500",
+      "topics": [
+        {
+          "id": "ai-for-small-business-owners",
+          "metaTitle": "AI for Entrepreneurs & Business Owners | Ivy Pro School",
+          "title": "AI for Entrepreneurs and Small Business Owners in India",
+          "description": "AI for entrepreneurs and business owners in India: where AI pays back first, a rupee-budget tool stack, a 90-day plan, and how to learn AI without coding.",
+          "duration": "21 min read",
+          "date": "November 8, 2026",
+          "content": {}
+        }
+      ]
+    }
+  }
+}

@@ -32,6 +32,10 @@ const categoryMeta: Record<string, { title: string; description: string }> = {
     title: "MLOps Tutorials & Best Practices | AI Help Center | Ivy Pro School",
     description: "Learn MLOps — model deployment, CI/CD for ML, monitoring, and production best practices. Bridge the gap between data science and engineering.",
   },
+  "ai-for-entrepreneurs": {
+    title: "AI for Entrepreneurs: Practical Guides | Ivy Pro School",
+    description: "Practical AI guides for entrepreneurs and small business owners in India: WhatsApp enquiries, quotations, GST checks, sales analysis and automation.",
+  },
   "data-engineering": {
     title: "Data Engineering Tutorials: Pipelines & ETL | Ivy Pro School",
     description: "Learn data engineering — pipelines, ETL, Apache Spark, data lakes, and modern data stack best practices from Ivy Pro School experts.",
