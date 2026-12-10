@@ -69,7 +69,14 @@ function parseWorkload(duration: string): string | undefined {
   return m ? `PT${m[1]}H` : undefined;
 }
 
+// Pages whose visible text states a different duration from course-facts.ts. No Course schema until that text is fixed.
+const SCHEMA_HOLD: Record<string, string> = {
+  "generative-ai-course":
+    "Its FAQ is the Data Analytics and Generative AI course FAQ and says 225 hours over about 8 months; the confirmed duration is 160 hours.",
+};
+
 export function courseSchema(slug: string, name: string, description: string): CourseNode | null {
+  if (SCHEMA_HOLD[slug]) return null;
   const facts = getCourseFacts(slug);
   if (!facts?.mode || !facts.duration) return null;
   const modes = parseModes(facts.mode);
