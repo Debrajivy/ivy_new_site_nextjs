@@ -11,9 +11,9 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 // --- METADATA & SCHEMA DATA ---
 
 export const metadata: Metadata = {
-  title: "#1 Data Science & GenAI Training Institute | Placement Assistance | Ivy Professional School",
-  description:
-    "Advance your career in Data Science with Ivy Pro, trusted by 37,500+ alumni across 500+ firms. Rated 4.8/5. Industry-led training since 2008.",
+  // Fallback only, for pages without their own metadata (404, thank-you pages). No "#1" claim (SEO-014).
+  title: "Data Science and AI Training | Ivy Professional School",
+  description: `Advance your career in Data Science with Ivy Pro, trusted by ${COMPANY.alumniLabel} alumni across ${COMPANY.hiringCompaniesLabel} firms. Rated ${COMPANY.googleRating}/5. Industry-led training since ${COMPANY.foundingYear}.`,
   authors: [{ name: "Ivy Professional School" }],
   keywords: [
     "GenAI Courses",
