@@ -536,14 +536,14 @@ const Hero = () => {
                 <ShieldCheck className="text-[#0b5394]" size={16} aria-hidden="true" />
                 {COMPANY.recognition}
               </p>
-              <a
-                href="mailto:corporate@ivyproschool.com?subject=Enterprise%20training%20enquiry"
+              <Link
+                href="/enterprise"
                 className="mt-7 inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-lg transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
                 style={{ background: 'linear-gradient(135deg, #013a81 0%, #01509e 100%)' }}
               >
                 Talk to Our Enterprise Team
                 <ArrowRight size={18} />
-              </a>
+              </Link>
             </div>
             <div className="w-full lg:w-1/2">
               <Image
