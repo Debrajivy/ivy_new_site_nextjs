@@ -513,8 +513,11 @@ const Hero = () => {
           <div className="flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-12 min-h-[480px]">
             <div className="w-full lg:w-1/2">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-                AI and Data Training for <span className="text-[#1a98cb]">Your Teams</span>
+                Build <span className="text-[#1a98cb]">AI-Ready</span> Teams
               </h2>
+              <p className="mt-4 text-base md:text-lg text-gray-700 max-w-xl">
+                Practical AI training for your teams, taught by {COMPANY.trainersLabel} trainers and backed by {COMPANY.yearsLabel} of experience.
+              </p>
               <ul className="mt-6 space-y-3 text-base md:text-lg text-gray-700">
                 <li className="flex items-center gap-3">
                   <CheckCircle className="text-[#1a98cb] shrink-0" size={20} aria-hidden="true" />
