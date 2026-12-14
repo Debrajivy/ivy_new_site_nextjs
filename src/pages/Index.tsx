@@ -15,6 +15,7 @@ const CallToAction = dynamic(() => import('@/components/home/CallToAction'));
 const PlacementReportCTA = dynamic(() => import('@/components/home/PlacementReportCTA'));
 const TopFaculty = dynamic(() => import('@/components/home/TopFaculty'));
 const DayAtIvy = dynamic(() => import('@/components/home/DayAtIvy'));
+const BootcampVideos = dynamic(() => import('@/components/home/BootcampVideos'));
 const WhyChooseUs = dynamic(() => import('@/components/home/WhyChooseUs'));
 const AIFeatures = dynamic(() => import('@/components/home/AIFeatures'));
 const AIAdvisor = dynamic(() => import('@/components/home/AIAdvisor'));
@@ -61,6 +62,7 @@ const Index: React.FC = () => {
             <PlacementReportCTA />
             <TopFaculty />
             <DayAtIvy />
+            <BootcampVideos />
             <WhyChooseUs />
             <AIFeatures />
 
