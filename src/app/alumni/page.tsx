@@ -247,9 +247,9 @@ const Alumni = () => {
                 </div>
 
                 <div className="mb-6 text-center">
-                  {alumni.name === "Abhinav Sinha" || alumni.name === "Priti Jha" ? (
+                  {alumni.salaryHikePct ? (
                     <div className="inline-block px-5 py-2 rounded-full text-[11px] font-extrabold bg-[#e8f5e9] text-[#2e7d32]">
-                      {alumni.name === "Abhinav Sinha" ? "400% hike after Ivy Pro School" : "200% hike after Ivy Pro School"}
+                      {alumni.salaryHikePct}% hike after Ivy Pro School
                     </div>
                   ) : (
                     <button

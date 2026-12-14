@@ -1,6 +1,7 @@
 "use client";
 
 import { COMPANY } from "@/lib/company-facts";
+import { sortByEmployer, hikePercent } from "@/lib/company-tiers";
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -86,7 +87,7 @@ interface FeaturedLinkedInReview {
 
 // ─── VIDEO REVIEW DATA ────────────────────────────────────────────────────────
 // videoId: null = placeholder (video not yet linked); add YouTube ID when available
-const videoReviews: VideoReview[] = [
+const videoReviewData: VideoReview[] = [
   {
     id: "v1",
     name: "Priti Jha",
@@ -180,7 +181,7 @@ const videoReviews: VideoReview[] = [
 ];
 
 // ─── WRITTEN REVIEW DATA ──────────────────────────────────────────────────────
-const writtenReviews: WrittenReview[] = [
+const writtenReviewData: WrittenReview[] = [
   // ---- Latest placements (Nov 2026) ----
   {
     id: "w-manas",
@@ -455,7 +456,7 @@ const writtenReviews: WrittenReview[] = [
   },
 ];
 
-const featuredLinkedInReviews: FeaturedLinkedInReview[] = [
+const featuredLinkedInReviewData: FeaturedLinkedInReview[] = [
   // ---- Latest placements (Nov 2026) ----
   {
     name: "Manas Kumar Chatterjee",
@@ -552,6 +553,11 @@ const featuredLinkedInReviews: FeaturedLinkedInReview[] = [
 ];
 
 // ─── PLACEMENT PARTNERS LOGOS (Illustrative) ────────────────────────────────
+// Higher-paying employers first, then by salary hike (src/lib/company-tiers.ts). No review is removed.
+const videoReviews = sortByEmployer(videoReviewData, (r) => r.company, (r) => hikePercent(r.hikeLabel));
+const writtenReviews = sortByEmployer(writtenReviewData, (r) => r.company);
+const featuredLinkedInReviews = sortByEmployer(featuredLinkedInReviewData, (r) => r.company);
+
 const placementPartners = [
   { name: "Amazon", logo: "https://logo.clearbit.com/amazon.com" },
   { name: "Google", logo: "https://logo.clearbit.com/google.com" },
