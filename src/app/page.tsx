@@ -12,7 +12,7 @@ export default function Home() {
 
 // Homepage only. Other pages keep their own titles; the root layout title is unchanged.
 // openGraph/twitter are set here because a page-level object replaces the layout's one.
-const HOME_TITLE = "Data & AI Training Institute in India | Ivy Pro School";
+const HOME_TITLE = "India's #1 Data & AI Training Institute | Ivy Professional School";
 // Figures from company-facts.
 const HOME_DESCRIPTION = `Learn Data Science, GenAI and Agentic AI at Ivy Pro. ${COMPANY.alumniLabel} alumni, ${COMPANY.hiringCompaniesLabel} hiring companies, rated ${COMPANY.googleRating}/5. Industry-led training since ${COMPANY.foundingYear}.`;
 
