@@ -71,6 +71,20 @@
   }
 }
 
+/* Homepage hero: "AI" blinks through the brand colours (Deep Blue, Sky Blue, Amber). */
+@keyframes ai-colour-blink {
+  0%, 100% { color: #0b5394; opacity: 1; }
+  30%      { color: #1a98cb; opacity: 0.55; }
+  60%      { color: #f7a61b; opacity: 1; }
+  80%      { color: #1a98cb; opacity: 0.55; }
+}
+.ai-colour-blink {
+  animation: ai-colour-blink 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-colour-blink { animation: none; color: #0b5394; }
+}
+
 
 
 .animate-scroll-left {

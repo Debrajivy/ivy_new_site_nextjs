@@ -143,7 +143,7 @@ const Hero = () => {
           <p className="mt-3 text-lg md:text-2xl font-semibold">
             <span className="text-[#0b5394]">Learn today.</span>{" "}
             <span className="bg-gradient-to-r from-[#1a98cb] to-[#0b5394] bg-clip-text text-transparent">Lead with</span>{" "}
-            <span className="font-extrabold text-gray-900">AI</span>{" "}
+            <span className="ai-colour-blink font-extrabold text-[#0b5394]">AI</span>{" "}
             <span className="bg-gradient-to-r from-[#1a98cb] to-[#0b5394] bg-clip-text text-transparent">tomorrow.</span>
           </p>
           <span className="mx-auto mt-3 block h-1 w-16 rounded-full bg-[#f7a61b]" aria-hidden="true" />
