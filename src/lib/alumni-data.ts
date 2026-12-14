@@ -1,3 +1,4 @@
+import { sortByEmployer } from "@/lib/company-tiers";
 import AanchalBhatia from "@/assests/alumni/AanchalBhatia.webp";
 import AbhinavSinha from "@/assests/alumni/AbhinavSinha.webp";
 import AbhishekBhadra from "@/assests/alumni/AbhishekBhadra.webp";
@@ -292,10 +293,14 @@ export interface AlumniData {
     company: StaticImageData
     role: string
   }
+  /** Employer name for the current-company logo; drives card order (see src/lib/company-tiers.ts). */
+  currentCompanyName?: string
+  /** Shown on the card only where the hike is confirmed. */
+  salaryHikePct?: number
   categories: string[]
 }
 
-export const allAlumni: AlumniData[] = [
+const alumniList: AlumniData[] = [
 
   // ---- Recent alumni (added 13 Nov 2026) ----
   {
@@ -313,6 +318,7 @@ export const allAlumni: AlumniData[] = [
       "company": ManasKumarCur,
       "role": "MIS Executive"
     },
+    "currentCompanyName": "SITA Fashions",
     "categories": ["Data Analytics"]
   },
   {
@@ -330,6 +336,7 @@ export const allAlumni: AlumniData[] = [
       "company": SrinjanaDattaCur,
       "role": "MIS Intern"
     },
+    "currentCompanyName": "Coalsale",
     "categories": ["Data Analytics"]
   },
   {
@@ -347,6 +354,7 @@ export const allAlumni: AlumniData[] = [
       "company": DaipayanChatterjeeCur,
       "role": "AI & Automation Generalist"
     },
+    "currentCompanyName": "Skipper",
     "categories": []
   },
   {
@@ -364,6 +372,7 @@ export const allAlumni: AlumniData[] = [
       "company": NabanitaMandalCur,
       "role": "AI Generalist"
     },
+    "currentCompanyName": "Vision Sponge Iron",
     "categories": ["Data Visualization"]
   },
   {
@@ -381,6 +390,7 @@ export const allAlumni: AlumniData[] = [
       "company": ArnabChakrabortyCur,
       "role": "AI Generalist and MIS"
     },
+    "currentCompanyName": "Dynamic Engineers",
     "categories": ["Data Analytics", "Fresher to First Job"]
   },
   {
@@ -398,6 +408,7 @@ export const allAlumni: AlumniData[] = [
       "company": SwarnavaMitraCur,
       "role": "Data Analyst"
     },
+    "currentCompanyName": "WriteX",
     "categories": ["Data Analytics"]
   },
   // ---- End recent alumni ----
@@ -417,6 +428,8 @@ export const allAlumni: AlumniData[] = [
       "company": PritiJhaCur,
       "role": "business analyst"
     },
+    "currentCompanyName": "Amazon",
+    "salaryHikePct": 200,
     "categories": ["Data Science"]
   },
    {
@@ -434,6 +447,8 @@ export const allAlumni: AlumniData[] = [
       "company": AbhinavSinhaCur,
       "role": "HR Analytics"
     },
+    "currentCompanyName": "LinkedIn",
+    "salaryHikePct": 400,
     "categories": ["Business Analytics"]
   },
   {
@@ -451,6 +466,7 @@ export const allAlumni: AlumniData[] = [
       "company": ArindamNeogyCur,
       "role": "Data Analyst"
     },
+    "currentCompanyName": "Publicis Global Delivery",
     "categories": ["Data Analytics"]
   },
   {
@@ -468,6 +484,7 @@ export const allAlumni: AlumniData[] = [
     "company": SayaniHaldarCur,
     "role": ""
   },
+    "currentCompanyName": "Ipsos",
   "categories": ["Data Analytics with Visualization (On-going)"]
 },
 {
@@ -485,6 +502,7 @@ export const allAlumni: AlumniData[] = [
     "company": DiyaAgrawalCur,
     "role": ""
   },
+    "currentCompanyName": "Ipsos",
   "categories": ["Data Analytics with Visualization"]
 },
 {
@@ -502,6 +520,7 @@ export const allAlumni: AlumniData[] = [
     "company": SKFerozAliCur,
     "role": "Manager"
   },
+    "currentCompanyName": "HSBC",
   "categories": ["Data Science and Analytics"]
 },
 {
@@ -519,6 +538,7 @@ export const allAlumni: AlumniData[] = [
     "company": AnkitaMitraCur,
     "role": ""
   },
+    "currentCompanyName": "Enlist",
   "categories": ["Data Analytics with Visualization"]
 },
 {
@@ -536,6 +556,7 @@ export const allAlumni: AlumniData[] = [
     "company": AbhradeepSamantaCur,
     "role": ""
   },
+    "currentCompanyName": "Fogla",
   "categories": ["Data Analytics"]
 },
 {
@@ -553,6 +574,7 @@ export const allAlumni: AlumniData[] = [
     "company": TanmayChakrabortyCur,
     "role": "Machine Learning Engineer"
   },
+    "currentCompanyName": "PwC",
   "categories": ["Data Science with DL, AI, ML & Tableau"]
 },
 {
@@ -570,6 +592,7 @@ export const allAlumni: AlumniData[] = [
     "company": AdityaKumarBarikCur,
     "role": "Data Scientist"
   },
+    "currentCompanyName": "Tiger Analytics",
   "categories": ["Data Science with DL, AI, ML & Tableau"]
 },
 {
@@ -587,6 +610,7 @@ export const allAlumni: AlumniData[] = [
     "company": SoumyadeepSenCur,
     "role": "Associate Cost Model Analyst"
   },
+    "currentCompanyName": "Genpact",
   "categories": ["Excel, SQL, VBA, Power BI, Python"]
 },
 {
@@ -604,6 +628,7 @@ export const allAlumni: AlumniData[] = [
     "company": SambudhyaRoyCur,
     "role": "Pricing Data Analyst"
   },
+    "currentCompanyName": "Avalara",
   "categories": ["Data Analytics with Data Visualisation"]
 }
 ,
@@ -622,6 +647,7 @@ export const allAlumni: AlumniData[] = [
       "company": KinjalDasguptaCur,
       "role": "Data Engineer (BI)"
     },
+    "currentCompanyName": "Tiger Analytics",
     "categories": ["Data Science"]
   },
   {
@@ -639,6 +665,7 @@ export const allAlumni: AlumniData[] = [
       "company": RajdeepTaluckdarCur,
       "role": "Data Engineer"
     },
+    "currentCompanyName": "Sundew",
     "categories": ["Data Analytics"]
   },
   {
@@ -656,6 +683,7 @@ export const allAlumni: AlumniData[] = [
       "company": PranabKumarPaulCur,
       "role": "Cloud Big-Data Engineer"
     },
+    "currentCompanyName": "IBM",
     "categories": ["Data Science"]
   },
   {
@@ -673,6 +701,7 @@ export const allAlumni: AlumniData[] = [
       "company": ShailyModyCur,
       "role": "Business Risk Consultant"
     },
+    "currentCompanyName": "EY",
     "categories": ["Data Analytics"]
   },
   {
@@ -690,6 +719,7 @@ export const allAlumni: AlumniData[] = [
       "company": MdSafeeUzzamaCur,
       "role": "Advance Analyst"
     },
+    "currentCompanyName": "EY",
     "categories": ["Data Analytics"]
   },
   {
@@ -707,6 +737,7 @@ export const allAlumni: AlumniData[] = [
       "company": SnehaShawCur,
       "role": "Senior Analyst"
     },
+    "currentCompanyName": "EY",
     "categories": ["Data Analytics"]
   },
 
@@ -725,6 +756,7 @@ export const allAlumni: AlumniData[] = [
       "company": RitaBeharaCur,
       "role": "MIS Executive"
     },
+    "currentCompanyName": "LINC",
     "categories": ["Data Visualization"]
   }
   ,
@@ -743,6 +775,7 @@ export const allAlumni: AlumniData[] = [
       "company": AnimeshSinghCur,
       "role": "Information Analyst Level II"
     },
+    "currentCompanyName": "IBC Consultants",
     "categories": ["Data Analytics"]
   },
 
@@ -763,6 +796,7 @@ export const allAlumni: AlumniData[] = [
       "company": MrinalDharCur,
       "role": "Senior Analyst"
     },
+    "currentCompanyName": "PwC",
     "categories": ["Business Analytics"]
   },
  
@@ -781,6 +815,7 @@ export const allAlumni: AlumniData[] = [
       "company": BalkrishnaAgarwalCur,
       "role": "Analyst-Actuarial"
     },
+    "currentCompanyName": "WNS",
     "categories": ["Business Analytics"]
   },
   {
@@ -798,6 +833,7 @@ export const allAlumni: AlumniData[] = [
       "company": AbhishekBhadraCur,
       "role": "Senior Associate"
     },
+    "currentCompanyName": "PwC",
     "categories": ["Business Analytics"]
   },
   {
@@ -815,6 +851,7 @@ export const allAlumni: AlumniData[] = [
       "company": SatyajitPramanikCur,
       "role": "Data Analyst"
     },
+    "currentCompanyName": "Dell",
     "categories": ["Data Science"]
   },
   {
@@ -832,6 +869,7 @@ export const allAlumni: AlumniData[] = [
       "company": AnkitaPaulCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "HSBC",
     "categories": ["Business Analytics"]
   },
   {
@@ -849,6 +887,7 @@ export const allAlumni: AlumniData[] = [
       "company": SarveshLuniaCur,
       "role": "Senior Associate"
     },
+    "currentCompanyName": "PwC",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -866,6 +905,7 @@ export const allAlumni: AlumniData[] = [
       "company": AninditaMaityCur,
       "role": "Sr Associate-Analytics"
     },
+    "currentCompanyName": "WNS",
     "categories": ["Business Analytics"]
   },
   {
@@ -883,6 +923,7 @@ export const allAlumni: AlumniData[] = [
       "company": AnupriyaHaldarCur,
       "role": "Financial Analyst"
     },
+    "currentCompanyName": "XL Dynamics",
     "categories": ["Business Analytics"]
   },
   {
@@ -917,6 +958,7 @@ export const allAlumni: AlumniData[] = [
       "company": AnishBanerjeeCur,
       "role": "Associate"
     },
+    "currentCompanyName": "PwC",
     "categories": ["Data Science"]
   },
   {
@@ -934,6 +976,7 @@ export const allAlumni: AlumniData[] = [
       "company": SnehaBaidCur,
       "role": "Data Analyst"
     },
+    "currentCompanyName": "Myntra",
     "categories": ["Business Analytics"]
   },
   // {
@@ -968,6 +1011,7 @@ export const allAlumni: AlumniData[] = [
       "company": DebapriyaGhoshCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "Dell",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -985,6 +1029,7 @@ export const allAlumni: AlumniData[] = [
       "company": SankhadiptyaPaulCur,
       "role": "Analyst-Data Science"
     },
+    "currentCompanyName": "HSBC",
     "categories": ["Business Analytics"]
   },
   {
@@ -1002,6 +1047,7 @@ export const allAlumni: AlumniData[] = [
       "company": SunandaKumariCur,
       "role": "Financial Analyst"
     },
+    "currentCompanyName": "XL Dynamics",
     "categories": ["Business Analytics"]
   },
   {
@@ -1019,6 +1065,7 @@ export const allAlumni: AlumniData[] = [
       "company": ManjuBajajCur,
       "role": "Senior analyst"
     },
+    "currentCompanyName": "KPMG",
     "categories": ["Data Science"]
   },
   {
@@ -1036,6 +1083,7 @@ export const allAlumni: AlumniData[] = [
       "company": SachinKashyapCur,
       "role": "Data Analyst"
     },
+    "currentCompanyName": "Unacademy",
     "categories": ["Data Science"]
   },
   {
@@ -1053,6 +1101,7 @@ export const allAlumni: AlumniData[] = [
       "company": UdayJaiswalCur,
       "role": "Business Analyst"
     },
+    "currentCompanyName": "Bridgei2i",
     "categories": ["Business Analytics"]
   },
   {
@@ -1070,6 +1119,7 @@ export const allAlumni: AlumniData[] = [
       "company": PradiptoDattaCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "CarDekho",
     "categories": ["Data Science"]
   },
   {
@@ -1087,6 +1137,7 @@ export const allAlumni: AlumniData[] = [
       "company": SayantaniChoudhuryCur,
       "role": "Data Analyst"
     },
+    "currentCompanyName": "HSBC",
     "categories": ["Business Analytics"]
   },
   {
@@ -1104,6 +1155,7 @@ export const allAlumni: AlumniData[] = [
       "company": SayanNayakCur,
       "role": "Senior Analyst-Decision Science"
     },
+    "currentCompanyName": "HSBC",
     "categories": ["Data Visualization"]
   },
   {
@@ -1121,6 +1173,7 @@ export const allAlumni: AlumniData[] = [
       "company": SaswataBoseCur,
       "role": "Research Associate"
     },
+    "currentCompanyName": "NIQ",
     "categories": ["Business Analytics"]
   },
   {
@@ -1138,6 +1191,7 @@ export const allAlumni: AlumniData[] = [
       "company": PathikritGangulyCur,
       "role": "Research Associate"
     },
+    "currentCompanyName": "Kantar",
     "categories": ["Business Analytics"]
   },
   {
@@ -1155,6 +1209,7 @@ export const allAlumni: AlumniData[] = [
       "company": SoumalyaDuttaCur,
       "role": "Research Associate"
     },
+    "currentCompanyName": "Bandhan Bank",
     "categories": ["Data Visualization"]
   },
   {
@@ -1172,6 +1227,7 @@ export const allAlumni: AlumniData[] = [
       "company": ArpanBasuCur,
       "role": "Analyst-MMA"
     },
+    "currentCompanyName": "Ipsos",
     "categories": ["Business Analytics"]
   },
   {
@@ -1189,6 +1245,7 @@ export const allAlumni: AlumniData[] = [
       "company": SouvikBoseCur,
       "role": "Data Science Consultant"
     },
+    "currentCompanyName": "EXL",
     "categories": ["Business Analytics"]
   },
   {
@@ -1206,6 +1263,7 @@ export const allAlumni: AlumniData[] = [
       "company": SusmitaMajumderCur,
       "role": "Business Analyst"
     },
+    "currentCompanyName": "Genpact",
     "categories": ["Business Analytics"]
   },
   {
@@ -1223,6 +1281,7 @@ export const allAlumni: AlumniData[] = [
       "company": DebjitChandraCur,
       "role": "Business Analyst"
     },
+    "currentCompanyName": "Cognizant",
     "categories": ["Data Science"]
   },
   {
@@ -1240,6 +1299,7 @@ export const allAlumni: AlumniData[] = [
       "company": LahariSahaCur,
       "role": "Data Scientist"
     },
+    "currentCompanyName": "Axis Bank",
     "categories": ["Business Analytics"]
   },
   {
@@ -1257,6 +1317,7 @@ export const allAlumni: AlumniData[] = [
       "company": SouvikChakrabortyCur,
       "role": "Business Analyst"
     },
+    "currentCompanyName": "TCS",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -1274,6 +1335,7 @@ export const allAlumni: AlumniData[] = [
       "company": PritamChakrabortyCur,
       "role": "Associate Consultant"
     },
+    "currentCompanyName": "EY",
     "categories": ["Business Analytics"]
   },
   {
@@ -1291,6 +1353,7 @@ export const allAlumni: AlumniData[] = [
       "company": AbhishekNathCur,
       "role": "Data Science Intern"
     },
+    "currentCompanyName": "EY",
     "categories": ["Data Science"]
   },
   {
@@ -1308,6 +1371,7 @@ export const allAlumni: AlumniData[] = [
       "company": BhavyaGuptaCur,
       "role": "Senior Data Analyst"
     },
+    "currentCompanyName": "Extramarks",
     "categories": ["Business Analytics", "Product to Service"]
   },
   // {
@@ -1342,6 +1406,7 @@ export const allAlumni: AlumniData[] = [
       "company": AshiGoelCur,
       "role": "Data Scientist"
     },
+    "currentCompanyName": "Fractal",
     "categories": ["Business Analytics"]
   },
   {
@@ -1359,6 +1424,7 @@ export const allAlumni: AlumniData[] = [
       "company": SamikBhattacharyyaCur,
       "role": "Manager - OT/IoT Cybersecurity"
     },
+    "currentCompanyName": "EY",
     "categories": ["Business Analytics"]
   },
   {
@@ -1376,6 +1442,7 @@ export const allAlumni: AlumniData[] = [
       "company": MithilaParialCur,
       "role": "Senior Associate"
     },
+    "currentCompanyName": "Genpact",
     "categories": ["Data Science"]
   },
   {
@@ -1393,6 +1460,7 @@ export const allAlumni: AlumniData[] = [
       "company": KomalWahiCur,
       "role": "Assistant Manager"
     },
+    "currentCompanyName": "Genpact",
     "categories": ["Data Science", "Fresher to First Job"]
   },
   {
@@ -1410,6 +1478,7 @@ export const allAlumni: AlumniData[] = [
       "company": SpandanPanCur,
       "role": "Data Scientist"
     },
+    "currentCompanyName": "Walmart Global Tech",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -1427,6 +1496,7 @@ export const allAlumni: AlumniData[] = [
       "company": SenjutiDasCur,
       "role": "Senior Consultant"
     },
+    "currentCompanyName": "EY",
     "categories": ["Data Visualization"]
   },
 
@@ -1449,6 +1519,7 @@ export const allAlumni: AlumniData[] = [
       "company": TaniaLahaCur,
       "role": "Decision Scientist"
     },
+    "currentCompanyName": "Fractal",
     "categories": ["Data Science"]
   },
   {
@@ -1466,6 +1537,7 @@ export const allAlumni: AlumniData[] = [
       "company": NishaPrabhudesaiCur,
       "role": "Associate BI Analyst"
     },
+    "currentCompanyName": "Acquia",
     "categories": ["Data Science", "Product to Service"]
   },
   {
@@ -1483,6 +1555,7 @@ export const allAlumni: AlumniData[] = [
       "company": SreoshiBhattacharyaCur,
       "role": "Data Scientist"
     },
+    "currentCompanyName": "Zolvit",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -1500,6 +1573,7 @@ export const allAlumni: AlumniData[] = [
       "company": PallaviChandraCur,
       "role": "Business Analyst"
     },
+    "currentCompanyName": "Genpact",
     "categories": ["Business Analytics"]
   },
   {
@@ -1517,6 +1591,7 @@ export const allAlumni: AlumniData[] = [
       "company": SohiniDasCur,
       "role": "Data Engineer"
     },
+    "currentCompanyName": "Fractal",
     "categories": ["Business Analytics"]
   },
   {
@@ -1534,6 +1609,7 @@ export const allAlumni: AlumniData[] = [
       "company": BinoyanandaNandiCur,
       "role": "Tableau Developer"
     },
+    "currentCompanyName": "Myntra",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -1551,6 +1627,7 @@ export const allAlumni: AlumniData[] = [
       "company": AliAhmadCur,
       "role": "Associate Analyst"
     },
+    "currentCompanyName": "Tesco",
     "categories": ["Business Analytics"]
   },
   {
@@ -1568,6 +1645,7 @@ export const allAlumni: AlumniData[] = [
       "company": AliAhmadCur,
       "role": "Associate Analyst"
     },
+    "currentCompanyName": "Tesco",
     "categories": ["Business Analytics", "Fresher to First Job"]
   },
   {
@@ -1585,6 +1663,7 @@ export const allAlumni: AlumniData[] = [
       "company": ParthivaShomeCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "Axtria",
     "categories": ["Business Analytics"]
   },
   {
@@ -1602,6 +1681,7 @@ export const allAlumni: AlumniData[] = [
       "company": SohamBrahmaCur,
       "role": "Business Analyst"
     },
+    "currentCompanyName": "Genpact",
     "categories": ["Business Analytics"]
   },
   {
@@ -1619,6 +1699,7 @@ export const allAlumni: AlumniData[] = [
       "company": IndraPrasadCur,
       "role": "Senior Analyst"
     },
+    "currentCompanyName": "Lowe's",
     "categories": ["Business Analytics"]
   },
   {
@@ -1636,6 +1717,7 @@ export const allAlumni: AlumniData[] = [
       "company": SreerupaKunduCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "Ipsos",
     "categories": ["Data Science", "Fresher to First Job"]
   },
   {
@@ -1653,6 +1735,7 @@ export const allAlumni: AlumniData[] = [
       "company": ParthaSahaCur,
       "role": "Strategy and insight manager"
     },
+    "currentCompanyName": "PepsiCo",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -1670,6 +1753,7 @@ export const allAlumni: AlumniData[] = [
       "company": ShamboSekharGhoshCur,
       "role": "Data Scientist"
     },
+    "currentCompanyName": "IBM",
     "categories": ["Business Analytics", "Product to Service"]
   },
   {
@@ -1687,6 +1771,7 @@ export const allAlumni: AlumniData[] = [
       "company": KaushaniBanerjeeCur,
       "role": "Analyst MMA"
     },
+    "currentCompanyName": "Ipsos",
     "categories": ["Business Analytics"]
   },
   {
@@ -1704,6 +1789,7 @@ export const allAlumni: AlumniData[] = [
       "company": SoumiDasCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "EY",
     "categories": ["Business Analytics", "Fresher to First Job"]
   },
   {
@@ -1721,6 +1807,7 @@ export const allAlumni: AlumniData[] = [
       "company": SoumeeGhoshCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "Cognizant",
     "categories": ["Business Analytics", "Fresher to First Job"]
   },
   {
@@ -1738,6 +1825,7 @@ export const allAlumni: AlumniData[] = [
       "company": ShrutiBanerjeeCur,
       "role": "Senior Analyst"
     },
+    "currentCompanyName": "Capgemini",
     "categories": ["Business Analytics"]
   },
   {
@@ -1755,6 +1843,7 @@ export const allAlumni: AlumniData[] = [
       "company": NaiwritaBoralCur,
       "role": "Business Analyst and Reporting Specialist"
     },
+    "currentCompanyName": "JPMorgan Chase",
     "categories": ["Business Analytics"]
   },
   {
@@ -1772,6 +1861,7 @@ export const allAlumni: AlumniData[] = [
       "company": SubhamRoyCur,
       "role": "Associate Analyst"
     },
+    "currentCompanyName": "XL Dynamics",
     "categories": ["Business Analytics"]
   },
   {
@@ -1789,6 +1879,7 @@ export const allAlumni: AlumniData[] = [
       "company": TouhidJainekhanCur,
       "role": "Data Analytics Aprenticeship"
     },
+    "currentCompanyName": "Google",
     "categories": ["Business Analytics", "Fresher to First Job"]
   },
   {
@@ -1823,6 +1914,7 @@ export const allAlumni: AlumniData[] = [
       "company": AanchalBhatiaCur,
       "role": "Senior Analyst DS"
     },
+    "currentCompanyName": "Capgemini",
     "categories": ["Data Science", "Product to Service"]
   },
   {
@@ -1840,6 +1932,7 @@ export const allAlumni: AlumniData[] = [
       "company": NavinPatleCur,
       "role": "Analyst"
     },
+    "currentCompanyName": "Genpact",
     "categories": ["Business Analytics", "Fresher to First Job"]
   }
 ];
@@ -1854,3 +1947,6 @@ export const filterCategories = [
   "Data Visualization",
   "Data Analytics",
 ]
+
+// Cards show higher-paying employers first (src/lib/company-tiers.ts); no card is removed.
+export const allAlumni: AlumniData[] = sortByEmployer(alumniList, (a) => a.currentCompanyName, (a) => a.salaryHikePct ?? 0);
