@@ -1,0 +1,83 @@
+# Deploys the site to the NEW Azure account (web app: ivyproschool-web, resource group IvyPro).
+# Manual only: it runs when you press "Run workflow" in the Actions tab.
+# The old workflow (main_ivyproschool.yml) keeps deploying to the old Azure app on every push to main,
+# so the old site stays up as the fallback until DNS is switched.
+# After the cutover: delete main_ivyproschool.yml, and change the trigger below to push on main.
+
+name: Deploy Next.js to NEW Azure Web App - ivyproschool-web
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # TEMPORARY FIX: same Next.js 15.4.x Google Fonts patch as the old workflow.
+      - name: Patch next/font Google loader
+        run: |
+          node -e '
+            const fs = require("fs");
+            const f = "node_modules/next/dist/compiled/@next/font/dist/google/loader.js";
+            let s = fs.readFileSync(f, "utf8");
+            const from = "/\\.(woff|woff2|eot|ttf|otf)$/.exec(googleFontFileUrl)[1]";
+            const to   = "(/\\.(woff|woff2|eot|ttf|otf)$/.exec(googleFontFileUrl) || [null, \"woff2\"])[1]";
+            if (s.includes(from)) { fs.writeFileSync(f, s.replace(from, to)); console.log("patched"); }
+            else { console.log("pattern not found, skipping (Next.js may already be fixed)"); }
+          '
+
+      # NEXT_PUBLIC_* values are baked in at build time, so the same four secrets are needed here.
+      - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          NEXT_PUBLIC_LEAD_SQUARED_API_HOST: ${{ secrets.NEXT_PUBLIC_LEAD_SQUARED_API_HOST }}
+          NEXT_PUBLIC_LEAD_SQUARED_ACCESS_KEY: ${{ secrets.NEXT_PUBLIC_LEAD_SQUARED_ACCESS_KEY }}
+          NEXT_PUBLIC_LEAD_SQUARED_SECRET_KEY: ${{ secrets.NEXT_PUBLIC_LEAD_SQUARED_SECRET_KEY }}
+        run: npm run build
+
+      - name: Zip app for deployment
+        run: zip -r -q -y release.zip . -x ".git/*" ".github/*" ".next/cache/*"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-app-new
+          path: release.zip
+          retention-days: 1
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: node-app-new
+
+      - name: Deploy to NEW Azure Web App
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'ivyproschool-web'
+          slot-name: 'Production'
+          package: release.zip
+          type: ZIP
+          clean: true
+          restart: true
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_NEW }}
