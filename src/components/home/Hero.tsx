@@ -140,7 +140,11 @@ const Hero = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
             India&apos;s #1 <span className="text-[#009fda]">Data & AI</span> Training Institute
           </h1>
-          <p className="mt-3 text-lg md:text-xl text-gray-600">Learn today. Lead with AI tomorrow.</p>
+          <p className="mt-3 text-lg md:text-2xl font-semibold">
+            <span className="text-[#0b5394]">Learn today.</span>{" "}
+            <span className="bg-gradient-to-r from-[#1a98cb] to-[#0b5394] bg-clip-text text-transparent">Lead with AI tomorrow.</span>
+          </p>
+          <span className="mx-auto mt-3 block h-1 w-16 rounded-full bg-[#f7a61b]" aria-hidden="true" />
         </div>
 
         <div className="flex flex-col lg:flex-row items-stretch justify-center gap-6 lg:gap-8">
