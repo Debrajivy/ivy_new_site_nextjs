@@ -12,8 +12,20 @@ import AutpPlayYoutube from '../AutoPlayYoutube';
 import Link from 'next/link';
 import { trackOpenAILead } from '@/lib/openaiPixel';
 
-// Career counsellor line, as used elsewhere on the site.
+// Career counsellor line, as used elsewhere on the site ("WhatsApp or call +91 7676882222").
 const COUNSELLOR_TEL = 'tel:+917676882222';
+const COUNSELLOR_WHATSAPP =
+  'https://wa.me/917676882222?text=' +
+  encodeURIComponent('Hi, I would like to talk to a career counsellor at Ivy Professional School.');
+
+// Phones dial the number. Laptops and desktops have no dialer, so open a WhatsApp chat instead.
+const openCounsellor = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const canDial = window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!canDial) {
+    e.preventDefault();
+    window.open(COUNSELLOR_WHATSAPP, '_blank', 'noopener,noreferrer');
+  }
+};
 
 const Hero = () => {
 
@@ -261,6 +273,8 @@ const Hero = () => {
                   </Link>
                   <a
                     href={COUNSELLOR_TEL}
+                    onClick={openCounsellor}
+                    aria-label="Talk to a career counsellor: call or WhatsApp +91 7676882222"
                     className="flex items-center gap-2 px-5 py-3 font-semibold rounded-xl border-2 border-[#0b5394] text-[#0b5394] transition-all duration-200 hover:bg-[#0b5394] hover:text-white text-sm"
                   >
                     <Phone size={17} />
@@ -438,6 +452,8 @@ const Hero = () => {
                 </Link>
                 <a
                   href={COUNSELLOR_TEL}
+                  onClick={openCounsellor}
+                  aria-label="Talk to a career counsellor: call or WhatsApp +91 7676882222"
                   className="flex-1 flex items-center justify-center gap-2 px-4 py-3 font-semibold rounded-xl border-2 border-[#0b5394] text-[#0b5394] text-sm"
                 >
                   <Phone size={16} />
