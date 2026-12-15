@@ -2,12 +2,13 @@
 import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { CalendarClock, Users, Medal, Briefcase, TrendingUp, Award } from 'lucide-react';
+import { COMPANY } from '@/lib/company-facts';
 
 const features = [
   {
     icon: <CalendarClock className="h-8 w-8 text-primary" />,
-    title: "18+ Years of Excellence",
-    description: "Delivering high-quality data science & AI education since 2008 with proven expertise"
+    title: `${COMPANY.yearsLabel.replace(" years", "")} Years of Excellence`,
+    description: `Delivering high-quality data science & AI education since ${COMPANY.foundingYear} with proven expertise`
   },
   {
     icon: <Users className="h-8 w-8 text-primary" />,
@@ -27,7 +28,7 @@ const features = [
   {
     icon: <TrendingUp className="h-8 w-8 text-primary" />,
     title: "Career Growth",
-    description: "94% of our students report significant career advancement within 6 months."
+    description: `${COMPANY.avgSalaryHikeLabel} average salary hike and ${COMPANY.placementPctLabel} placement (overall since ${COMPANY.foundingYear}).`
   },
   {
     icon: <Award className="h-8 w-8 text-primary" />,

@@ -60,7 +60,7 @@ export default function BootcampVideos() {
                 >
                   <Image
                     src={active.thumbnail}
-                    alt=""
+                    alt={`Video thumbnail: ${active.title}`}
                     fill
                     sizes="(min-width: 1024px) 60vw, 100vw"
                     className="object-cover"
@@ -94,7 +94,7 @@ export default function BootcampVideos() {
                     aria-label={`Play: ${r.title}`}
                   >
                     <span className="relative aspect-video w-2/5 shrink-0 bg-gray-900">
-                      <Image src={r.thumbnail} alt="" fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-cover" />
+                      <Image src={r.thumbnail} alt={`Video thumbnail: ${r.title}`} fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-cover" />
                       <span className="absolute inset-0 flex items-center justify-center">
                         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow transition group-hover:scale-110">
                           <Play className="ml-0.5 text-[#0b5394]" size={16} fill="#0b5394" aria-hidden="true" />
