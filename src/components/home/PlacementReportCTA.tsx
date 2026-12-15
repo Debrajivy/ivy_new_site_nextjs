@@ -22,7 +22,7 @@ const PlacementReportCTA = () => {
                       <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary/10 text-primary mr-3">
                         <BarChart3 className="h-5 w-5" />
                       </div>
-                      <h3 className="font-bold text-lg">Placement Report 2025</h3>
+                      <h3 className="font-bold text-lg">Ivy Placement Outcomes</h3>
                     </div>
                     {/* <div className="text-sm text-gray-500">Q1 2025</div> */}
                   </div>
@@ -31,42 +31,33 @@ const PlacementReportCTA = () => {
                     <div>
                       <div className="flex justify-between text-sm mb-1">
                         <span className="font-medium">Average Salary Hike</span>
-                        <span className="text-primary font-semibold">+ 67%</span>
+                        <span className="text-primary font-semibold">+ {COMPANY.avgSalaryHikeLabel}</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div className="bg-primary h-2 rounded-full" style={{ width: "67%" }}></div>
+                        <div className="bg-primary h-2 rounded-full" style={{ width: COMPANY.avgSalaryHikeLabel }}></div>
                       </div>
                     </div>
 
                     <div>
                       <div className="flex justify-between text-sm mb-1">
-                        <span className="font-medium">Placement Rate</span>
-                        <span className="text-primary font-semibold">82%</span>
+                        <span className="font-medium">Placement Rate (overall since {COMPANY.foundingYear})</span>
+                        <span className="text-primary font-semibold">{COMPANY.placementPctLabel}</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div className="bg-primary h-2 rounded-full" style={{ width: "95%" }}></div>
+                        <div className="bg-primary h-2 rounded-full" style={{ width: COMPANY.placementPctLabel }}></div>
                       </div>
                     </div>
 
-                    <div>
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="font-medium">Career Transition Success</span>
-                        <span className="text-primary font-semibold">89%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div className="bg-primary h-2 rounded-full" style={{ width: "89%" }}></div>
-                      </div>
-                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 mt-8">
                     <div className="bg-gray-50 p-3 rounded-lg">
-                      <div className="text-sm text-gray-500 mb-1">Top Companies</div>
-                      <div className="font-semibold">120+</div>
+                      <div className="text-sm text-gray-500 mb-1">Hiring Companies</div>
+                      <div className="font-semibold">{COMPANY.hiringCompaniesLabel}</div>
                     </div>
                     <div className="bg-gray-50 p-3 rounded-lg">
                       <div className="text-sm text-gray-500 mb-1">Years of Ivy</div>
-                      <div className="font-semibold">18+</div>
+                      <div className="font-semibold">{COMPANY.yearsLabel.replace(" years", "")}</div>
                     </div>
                   </div>
 
@@ -91,9 +82,7 @@ const PlacementReportCTA = () => {
               Ivy Professional School has a proven track record of placing students in top
               companies with significant salary improvements. Download our{" "}
               <a
-                href="https://ivyproschool.com/alumni"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/alumni"
                 className="text-[#00a1db] font-semibold hover:underline"
               >
                 latest placement report
@@ -107,14 +96,14 @@ const PlacementReportCTA = () => {
               <div className="flex items-start">
                 <CheckCircle className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="font-semibold">82% Placement Rate</h3>
-                  <p className="text-gray-600">8 out of 10 certified learners find relevant positions within 3 months</p>
+                  <h3 className="font-semibold">{COMPANY.placementPctLabel} Placement Rate</h3>
+                  <p className="text-gray-600">{COMPANY.placementPctLabel} placement overall since {COMPANY.foundingYear}, with {COMPANY.placementAssistanceLabel} for every learner.</p>
                 </div>
               </div>
               <div className="flex items-start">
                 <CheckCircle className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="font-semibold">Rated 4.8/5 on Google</h3>
+                  <h3 className="font-semibold">Rated {COMPANY.googleRating}/5 on Google</h3>
                   <p className="text-gray-600">Rated {COMPANY.googleRating}/5 on Google from {COMPANY.googleReviewsLabel} reviews by learners across different industries.</p>
                 </div>
               </div>

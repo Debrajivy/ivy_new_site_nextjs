@@ -4,7 +4,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Users, Clock, Star, ChevronUp, ChevronDown, ChevronRight, CheckCircle } from 'lucide-react'; // Added CheckCircle for bullet points
+import { Clock, Star, ChevronUp, ChevronDown, ChevronRight, CheckCircle } from 'lucide-react'; // Added CheckCircle for bullet points
 import webp1 from "@/assests/webp1.webp";
 import webp2 from "@/assests/webp2.webp";
 import webp3 from "@/assests/datascience.jpeg";
@@ -329,10 +329,6 @@ const CourseCard = ({ course }: { course: Course }) => {
         <p className="text-gray-600 text-sm mb-4">{course.description}</p>
         <div className="flex justify-between text-sm text-gray-500 mb-4">
           <div className="flex items-center">
-            <Users size={16} className="mr-1" />
-            <span>{course.students.toLocaleString()} students</span>
-          </div>
-          <div className="flex items-center">
             <Clock size={16} className="mr-1" />
             <span>{course.duration}</span>
           </div>
@@ -355,7 +351,6 @@ const CourseCard = ({ course }: { course: Course }) => {
             <Star size={16} className="text-yellow-500 fill-yellow-500" />
             <span className="ml-1 font-medium">{course.rating}</span>
           </div>
-          <span className="text-gray-500 text-sm ml-2">({course.reviewCount} reviews)</span>
         </div>
         <Link
           href={`/courses/${course.slug}`}
@@ -408,7 +403,7 @@ const FeaturedCourses = () => {
               <a
                 className="font-bold"
                 style={{ color: '#013a81' }}
-                href="courses/data-engineering-course"
+                href="/courses/data-engineering-course"
               >
                 &nbsp;Data Engineering&nbsp;
               </a>
@@ -431,19 +426,20 @@ const FeaturedCourses = () => {
           ))}
         </div>
 
-        {showAllCourses && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
-            {remainingCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-        )}
+        {/* Always in the HTML so crawlers see every course link; Show More only toggles visibility. */}
+        <div id="more-courses" className={`${showAllCourses ? "grid" : "hidden"} grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8`}>
+          {remainingCourses.map((course) => (
+            <CourseCard key={course.id} course={course} />
+          ))}
+        </div>
 
         {featuredCourses.length > 4 && (
           <div className="flex justify-center mt-8">
             <Button
               variant="outline"
               onClick={toggleShowAllCourses}
+              aria-expanded={showAllCourses}
+              aria-controls="more-courses"
               className="flex items-center"
               style={{ backgroundColor: '#05a2db', color: 'white' }}
             >

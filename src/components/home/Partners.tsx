@@ -83,19 +83,22 @@ const Partners = () => {
       id: 1,
       company: "Business Insights at TESCO",
       image: img1,
-      description: "Executive KPI dashboards workshop on Tableau"
+      description: "Executive KPI dashboards workshop on Tableau",
+      href: "/enterprise"
     },
     {
       id: 2,
       company: "Agile & Sprint Planning at iQuanti",
       image: img3,
-      description: "Session on real-time backlog management"
+      description: "Session on real-time backlog management",
+      href: "/enterprise"
     },
     {
       id: 3,
       company: "Advanced AI for CXOs at Atlas Copco",
       image: img2,
-      description: "Strategic Integration of AI for Manufacturing Leadership"
+      description: "Strategic Integration of AI for Manufacturing Leadership",
+      href: "/enterprise/ai-for-leaders-and-cxos"
     },
   ];
 
@@ -192,7 +195,7 @@ const Partners = () => {
                   How Does Ivy Pro School Enable Enterprise in AI Transformation?
                 </h2>
                 <p className="text-gray-500 text-sm max-w-2xl mx-auto px-2">
-                  Join 500+ companies who trust Ivy Professional School for their data science and AI training needs
+                  Companies across industries trust Ivy Professional School for their data science and AI training needs
                 </p>
               </div>
             </div>
@@ -204,7 +207,7 @@ const Partners = () => {
               {enterpriseEvents.map((event) => (
                 <Link
                   key={event.id}
-                  href="https://ivyproschool.com/enterprise"
+                  href={event.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block"
@@ -233,7 +236,7 @@ const Partners = () => {
               {enterpriseEvents.map((event) => (
                 <Link
                   key={event.id}
-                  href="https://ivyproschool.com/enterprise"
+                  href="/enterprise"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block"

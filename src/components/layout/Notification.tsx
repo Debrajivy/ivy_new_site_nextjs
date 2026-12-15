@@ -440,13 +440,15 @@ const Notifications = () => {
               className="marquee-content flex items-center h-full"
               style={{ width: "max-content" }}
             >
+              {/* Copies after the first set exist only for the loop: hidden from screen readers and crawlers. */}
               {duplicatedAnnouncements.map((announcement, index) => (
-                <AnnouncementItem
-                  key={index}
-                  icon={announcement.icon}
-                  text={announcement.text}
-                  color={announcement.color}
-                />
+                <span key={index} className="contents" aria-hidden={index >= ANNOUNCEMENTS.length ? true : undefined}>
+                  <AnnouncementItem
+                    icon={announcement.icon}
+                    text={announcement.text}
+                    color={announcement.color}
+                  />
+                </span>
               ))}
             </div>
           </div>

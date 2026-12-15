@@ -168,7 +168,7 @@ const Hero = () => {
           {/* Centered Heading */}
           <div className="w-full text-center mb-6 md:mb-8">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-              India&apos;s #1 <span className="text-[#009fda]">Data & AI</span> Training Institute
+              <span className="text-[#009fda]">Data Science & AI</span> Courses in India
             </h1>
             <p className="mt-3 text-lg md:text-2xl font-semibold">
               <span className="text-[#0b5394]">Learn today.</span>{" "}
@@ -251,15 +251,15 @@ const Hero = () => {
               {/* Description - Hidden on mobile, shown on desktop */}
               <div className="hidden lg:block mt-4">
                 <p className="text-sm md:text-base text-gray-700">
-                  Land high-paying jobs by choosing Ivy Pro's courses that are accredited by
+                  Build job-ready skills with Ivy Pro&apos;s
                   <Link
-                    href="/courses/data-science-and-ml-course"
+                    href="/verify-certificate"
                     className="font-bold"
                     style={{ color: '#013a81' }}
                   >
-                    &nbsp;NASSCOM, IBM, Govt. of India (MEITY)
+                    &nbsp;courses certified with NASSCOM and IBM
                   </Link>
-                   &nbsp;that compiled as per National Occupation Standards.
+                  , {COMPANY.recognition.replace(/^R/, "r")}, and built to National Occupation Standards.
                 </p>
                 {/* CTA Buttons */}
                 <div className="flex flex-wrap gap-3 mt-5">
@@ -438,7 +438,7 @@ const Hero = () => {
             {/* Description - Shown only on mobile after the form */}
             <div className="lg:hidden w-full mt-6">
               <p className="text-sm md:text-base text-gray-700">
-                Land high-paying jobs by choosing Ivy Pro's courses that are accredited by NASSCOM and Govt. of India (MEITY) and compiled as per National Occupation Standards.
+                Build job-ready skills with Ivy Pro&apos;s courses certified with NASSCOM and IBM, {COMPANY.recognition.replace(/^R/, "r")}, and built to National Occupation Standards.
               </p>
               {/* Mobile CTA Buttons */}
               <div className="flex gap-3 mt-4">

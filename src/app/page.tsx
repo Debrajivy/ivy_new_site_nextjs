@@ -1,18 +1,35 @@
 import type { Metadata } from "next";
 import Index from "@/pages/Index";
 import { COMPANY } from "@/lib/company-facts";
+import { homeFaqs } from "@/data/home-faqs";
 
 
 import { withShareTags } from "@/lib/share-metadata";
+// FAQPage schema for the FAQ shown on the homepage (same source as the visible FAQ).
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://ivyproschool.com/#faq",
+  mainEntity: homeFaqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+
 export default function Home() {
   return (
-    <Index/>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <Index/>
+    </>
   );
 }
 
 // Homepage only. Other pages keep their own titles; the root layout title is unchanged.
 // openGraph/twitter are set here because a page-level object replaces the layout's one.
-const HOME_TITLE = "India's #1 Data & AI Training Institute | Ivy Professional School";
+// Keyword-led and within 60 characters. No "#1": not on the approved claims list.
+const HOME_TITLE = "Data Science, GenAI & AI Courses | Ivy Professional School";
 // Figures from company-facts.
 const HOME_DESCRIPTION = `Learn Data Science, GenAI and Agentic AI at Ivy Pro. ${COMPANY.alumniLabel} alumni, ${COMPANY.hiringCompaniesLabel} hiring companies, rated ${COMPANY.googleRating}/5. Industry-led training since ${COMPANY.foundingYear}.`;
 

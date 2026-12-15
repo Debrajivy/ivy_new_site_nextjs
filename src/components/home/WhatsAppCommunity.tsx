@@ -94,7 +94,7 @@ const WhatsAppCommunity = () => {
                   </div>
                   <div className="flex items-center text-green-100 text-sm">
                     <Users className="h-4 w-4 mr-2" />
-                    <span>3,450 members</span>
+                    <span>Learners, alumni and mentors</span>
                   </div>
                 </div>
 
