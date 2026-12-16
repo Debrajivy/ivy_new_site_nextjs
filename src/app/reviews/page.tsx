@@ -553,8 +553,11 @@ const featuredLinkedInReviewData: FeaturedLinkedInReview[] = [
 ];
 
 // ─── PLACEMENT PARTNERS LOGOS (Illustrative) ────────────────────────────────
-// Higher-paying employers first, then by salary hike (src/lib/company-tiers.ts). No review is removed.
-const videoReviews = sortByEmployer(videoReviewData, (r) => r.company, (r) => hikePercent(r.hikeLabel));
+// Video reviews: highest salary hike first, ties by employer tier. Others carry no hike data, so they
+// follow employer tier only (src/lib/company-tiers.ts). No review is removed.
+const videoReviews = sortByEmployer(videoReviewData, (r) => r.company, (r) => hikePercent(r.hikeLabel)).sort(
+  (a, b) => hikePercent(b.hikeLabel) - hikePercent(a.hikeLabel)
+);
 const writtenReviews = sortByEmployer(writtenReviewData, (r) => r.company);
 const featuredLinkedInReviews = sortByEmployer(featuredLinkedInReviewData, (r) => r.company);
 
@@ -872,7 +875,53 @@ export default function ReviewsPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {/* Salary hike stories first (highest hike first), then the rest of the students */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {filteredVideoReviews.map((review) => (
+              <div key={review.id} className="group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col">
+                  <span className="absolute top-3 right-3 bg-[#f7af34] text-[#013a81] text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md">
+                    {review.hikeLabel}
+                  </span>
+
+                <div className="p-5 flex-1">
+                  <div className="flex items-center gap-3 mb-4">
+                    <Image src={review.image} alt={review.name} width={48} height={48} className="rounded-full object-cover border-2 border-[#009fda]/20" />
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-bold text-gray-900">{review.name}</h3>
+                        {review.linkedin && (
+                          <a
+                            href={review.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${review.name} LinkedIn profile`}
+                            className="flex-shrink-0"
+                          >
+                            <svg className="w-4 h-4 text-[#0077B5] hover:opacity-80 transition-opacity" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#009fda] font-semibold">{review.role} · {review.company}</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-0.5 mb-3">
+                    {[1, 2, 3, 4, 5].map(s => <Star key={s} className="w-3.5 h-3.5 fill-[#f7af34] text-[#f7af34]" />)}
+                  </div>
+                  <blockquote className="relative">
+                    <Quote className="w-5 h-5 text-[#009fda]/20 absolute -top-1 -left-1" />
+                    <p className="text-gray-600 text-sm leading-relaxed pl-4 italic">"{review.quote}"</p>
+                  </blockquote>
+                  {/* <Link href={`/courses/${review.courseSlug}`} className="inline-block mt-4 text-xs font-semibold text-[#009fda] hover:underline">
+                    View Course →
+                  </Link> */}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredLinkedInReviews.map((review) => (
               <article key={review.linkedinHandle} className="flex flex-col rounded-2xl border border-[#009fda]/15 bg-gradient-to-br from-white to-cyan-50/60 p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-xl">
                 <div className="flex gap-1 mb-4" aria-label="5 out of 5 stars">
@@ -916,51 +965,6 @@ export default function ReviewsPage() {
                   </span>
                 </a>
               </article>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredVideoReviews.map((review) => (
-              <div key={review.id} className="group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col">
-                  <span className="absolute top-3 right-3 bg-[#f7af34] text-[#013a81] text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md">
-                    {review.hikeLabel}
-                  </span>
-
-                <div className="p-5 flex-1">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Image src={review.image} alt={review.name} width={48} height={48} className="rounded-full object-cover border-2 border-[#009fda]/20" />
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-gray-900">{review.name}</h3>
-                        {review.linkedin && (
-                          <a
-                            href={review.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${review.name} LinkedIn profile`}
-                            className="flex-shrink-0"
-                          >
-                            <svg className="w-4 h-4 text-[#0077B5] hover:opacity-80 transition-opacity" viewBox="0 0 24 24" fill="currentColor">
-                              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                            </svg>
-                          </a>
-                        )}
-                      </div>
-                      <p className="text-xs text-[#009fda] font-semibold">{review.role} · {review.company}</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-0.5 mb-3">
-                    {[1, 2, 3, 4, 5].map(s => <Star key={s} className="w-3.5 h-3.5 fill-[#f7af34] text-[#f7af34]" />)}
-                  </div>
-                  <blockquote className="relative">
-                    <Quote className="w-5 h-5 text-[#009fda]/20 absolute -top-1 -left-1" />
-                    <p className="text-gray-600 text-sm leading-relaxed pl-4 italic">"{review.quote}"</p>
-                  </blockquote>
-                  {/* <Link href={`/courses/${review.courseSlug}`} className="inline-block mt-4 text-xs font-semibold text-[#009fda] hover:underline">
-                    View Course →
-                  </Link> */}
-                </div>
-              </div>
             ))}
           </div>
         </section>
