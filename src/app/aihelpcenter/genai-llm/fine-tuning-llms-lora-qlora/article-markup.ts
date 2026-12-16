@@ -297,6 +297,7 @@ print(tokenizer.decode(output[0][inputs["input_ids"].shape[-1]:], skip_special_t
 <section class="card" id="related-articles"><div class="pill">Keep reading</div><h2>Related articles</h2><ul>
 <li><a href="/aihelpcenter/genai-llm/rag-vs-finetuning">RAG vs fine-tuning: which should you use?</a></li>
 <li><a href="/aihelpcenter/genai-llm/how-to-evaluate-llm-applications">How to evaluate LLM applications</a></li>
+<li><a href="/aihelpcenter/genai-llm/what-is-hugging-face">What is Hugging Face? A beginner's guide</a></li>
 <li><a href="/aihelpcenter/genai-llm/how-are-llms-trained">How are LLMs trained?</a></li>
 <li><a href="/aihelpcenter/genai-llm/why-llms-hallucinate-and-how-to-reduce-it">Why LLMs hallucinate, and how to reduce it</a></li>
 <li><a href="/aihelpcenter/genai-llm/build-your-first-ai-agent-python-langgraph">Build your first AI agent in Python with LangGraph</a></li>

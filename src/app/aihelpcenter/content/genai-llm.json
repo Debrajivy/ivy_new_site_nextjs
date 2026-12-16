@@ -1089,6 +1089,14 @@
               "finalParagraph": "Ivy Professional School has helped thousands of learners build practical data and AI skills. Continue through the series to move from confident AI user to capable AI builder."
             }
           }
+        },
+        {
+          "id": "what-is-hugging-face",
+          "metaTitle": "What Is Hugging Face? A Beginner's Guide | Ivy Pro School",
+          "title": "What Is Hugging Face? A Beginner's Guide",
+          "description": "What Hugging Face is, what the Hub holds, how to read a model card, what it costs, who owns it after the Nvidia deal, and what to check before downloading.",
+          "duration": "10 min read",
+          "date": "December 15, 2026"
         }
       ]
     },

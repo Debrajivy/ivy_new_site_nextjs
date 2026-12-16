@@ -949,6 +949,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ivyproschool.com/aihelpcenter/genai-llm/what-is-hugging-face</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ivyproschool.com/aihelpcenter/data-engineering/etl-vs-elt-2026</loc>
     <lastmod>2026-05-25</lastmod>
     <changefreq>monthly</changefreq>
