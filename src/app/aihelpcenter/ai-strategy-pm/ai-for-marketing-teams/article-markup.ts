@@ -163,7 +163,7 @@ export const articleMarkup = `
 <li><a href="/aihelpcenter/genai-llm/prompt-engineering-basics">Prompt engineering basics</a></li>
 <li><a href="/aihelpcenter/ai-for-product-managers/notebooklm-product-market-research">NotebookLM for product and market research</a></li>
 </ul>
-<p>Another team playbook: <a href="/aihelpcenter/ai-strategy-pm/ai-for-finance-teams">AI for finance teams</a>. More in <a href="/aihelpcenter/ai-strategy-pm">AI Strategy (PM)</a>.</p>
+<p>Other team playbooks: <a href="/aihelpcenter/ai-strategy-pm/ai-for-finance-teams">AI for finance teams</a> · <a href="/aihelpcenter/ai-strategy-pm/ai-for-hr-teams">AI for HR teams</a>. More in <a href="/aihelpcenter/ai-strategy-pm">AI Strategy (PM)</a>.</p>
 <div class="cta"><p><strong>Train your marketing team on its own content and campaign data.</strong> Ivy's enterprise team configures corporate AI workshops around your brand guidelines, campaign exports and approved tools, with approval gates on anything published, spent or sent. For individual marketers, the <a href="/courses/generative-ai-course">Advanced Generative AI course</a> goes deeper into prompting, RAG and LangGraph agents, and the <a href="/courses/data-analytics-and-generative-ai-course">Data Analytics and Generative AI course</a> covers Excel, SQL, Power BI and Python with generative AI.</p>
 <a class="btn" href="/enterprise">Explore corporate AI training for teams</a><a class="btn alt" href="/contact-us">Talk to us about your marketing team</a>
 <p>Not sure where your team stands? Take the free <a href="https://prepai.ivyproschool.com" target="_blank" rel="noopener">PrepAI Diagnose</a>, WhatsApp or call +91 7676882222, or join a free <a href="/bootcamp">live AI bootcamp</a>.</p></div></section>
