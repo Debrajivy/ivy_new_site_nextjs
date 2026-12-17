@@ -175,6 +175,7 @@ export const articleMarkup = `
 </ul></section>
 
 <section class="card" id="related-articles"><div class="pill">Keep reading</div><h2>Related articles</h2><ul>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/chatgpt-vs-claude-vs-gemini-for-business-owners">ChatGPT vs Claude vs Gemini: which AI should a business owner use?</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-for-small-business-owners">AI for entrepreneurs and small business owners in India</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-proposal-and-quotation-generator">How to use AI to write quotations and business proposals</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-marketing-for-small-business">AI marketing for small businesses</a></li>
