@@ -148,7 +148,7 @@ export const articleMarkup = `
 <text x="470" y="130" font-size="12">Review work does not shrink:</text><text x="470" y="148" font-size="12">it is where trust is built.</text>
 <text x="0" y="312" font-size="12" font-style="italic">Illustrative numbers for a worked example; your split will differ.</text>
 </g></svg><figcaption>Illustrative: the hours saved come from production (photos, captions, reels). Time on reviews and customer replies stays, and should.</figcaption></figure>
-<p>A content calendar keeps the routine alive. Sahil Jain, who runs an interior and building materials business in Guwahati, had AI draft a Google Sheet of his next 90 days of social posts (<a href="https://www.youtube.com/shorts/Up7kgOB3OxA" target="_blank" rel="noopener">his story</a>), which turns Monday into execution instead of a blank screen. Once the routine holds for a month, automate the handoffs with <a href="/aihelpcenter/ai-strategy-pm/low-code-ai-workflow-automation-tools-2026">no-code AI automation</a>, and if enquiries arrive on WhatsApp, see <a href="/aihelpcenter/ai-for-entrepreneurs/ai-for-small-business-owners#how-can-ai-handle-whatsapp-enquiries-and-quotations">an AI support agent on WhatsApp</a>.</p>
+<p>A content calendar keeps the routine alive. Sahil Jain, who runs an interior and building materials business in Guwahati, had AI draft a Google Sheet of his next 90 days of social posts (<a href="https://www.youtube.com/shorts/Up7kgOB3OxA" target="_blank" rel="noopener">his story</a>), which turns Monday into execution instead of a blank screen. Once the routine holds for a month, automate the handoffs with <a href="/aihelpcenter/ai-strategy-pm/low-code-ai-workflow-automation-tools-2026">no-code AI automation</a>, and if enquiries arrive on WhatsApp, see <a href="/aihelpcenter/ai-for-entrepreneurs/ai-whatsapp-customer-support-agent">an AI support agent on WhatsApp</a>.</p>
 </section>
 
 <section class="card concl" id="what-should-you-do-this-week"><div class="pill">Action checklist</div><h2>What should you do this week?</h2>
@@ -188,6 +188,7 @@ export const articleMarkup = `
 </ul></section>
 
 <section class="card" id="related-articles"><div class="pill">Keep reading</div><h2>Related articles</h2><ul>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-whatsapp-customer-support-agent">How to set up an AI customer support agent on WhatsApp</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-for-small-business-owners">AI for entrepreneurs and small business owners in India</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-proposal-and-quotation-generator">How to use AI to write quotations and business proposals that win</a></li>
 <li><a href="/aihelpcenter/ai-for-product-managers/best-ai-tools-2026">Best AI tools in 2026</a></li>

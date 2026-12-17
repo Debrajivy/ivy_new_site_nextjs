@@ -57,7 +57,7 @@ export const articleMarkup = `
 <p><strong>Everything the quotation depends on that is not already in your reference pack: who the buyer is, where they are, what they want, by when, and on what terms.</strong> A Google Form or a single sheet tab is enough. Fields: buyer name and type, billing state and GSTIN if available, items and quantities, delivery address and required date, payment terms requested, special specifications, the decision deadline, and the source of the enquiry.</p>
 <p>Enquiries rarely arrive this neatly. Most come as a WhatsApp voice note or a two-line email. Let AI do the sorting first:</p>
 <div class="prompt"><div class="eyebrow">Example prompt · Turn a messy enquiry into an intake form</div>Here is an enquiry we received on WhatsApp: [paste text or transcript]. Fill in our intake form fields: buyer name, buyer type (government, distributor, corporate, export, retail), billing state and GSTIN, items with quantities, delivery location and date, payment terms asked, special specifications, decision deadline. Write "MISSING" for anything not stated. Then draft a polite three-line reply asking only for the missing items.</div>
-<p>The "MISSING" instruction is the important part. It stops the model from assuming a quantity or a state, and gives you a ready reply that makes you look organised. If most enquiries reach you on WhatsApp, an <a href="/aihelpcenter/ai-for-entrepreneurs/ai-for-small-business-owners#how-can-ai-handle-whatsapp-enquiries-and-quotations">AI customer support agent on WhatsApp</a> can ask these questions one at a time and drop the answers into your intake sheet.</p>
+<p>The "MISSING" instruction is the important part. It stops the model from assuming a quantity or a state, and gives you a ready reply that makes you look organised. If most enquiries reach you on WhatsApp, an <a href="/aihelpcenter/ai-for-entrepreneurs/ai-whatsapp-customer-support-agent">AI customer support agent on WhatsApp</a> can ask these questions one at a time and drop the answers into your intake sheet.</p>
 </section>
 
 <section class="card" id="what-does-the-master-prompt-for-an-ai-proposal-generator-look-like"><div class="pill">AI for Entrepreneurs</div><h2>What does the master prompt for an AI proposal generator look like?</h2>
@@ -190,6 +190,7 @@ To: [Buyer name], Plant Head, [Company], Changodar, Ahmedabad, Gujarat
 </ul></section>
 
 <section class="card" id="related-articles"><div class="pill">Keep reading</div><h2>Related articles</h2><ul>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-whatsapp-customer-support-agent">How to set up an AI customer support agent on WhatsApp</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-for-small-business-owners">AI for entrepreneurs and small business owners in India</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-marketing-for-small-business">AI marketing for small businesses: photos, reels, ads and AI search</a></li>
 <li><a href="/aihelpcenter/ai-strategy-pm/how-to-use-claude-in-excel-for-data-analytics">How to use Claude in Excel for data analytics</a></li>
