@@ -190,6 +190,7 @@ To: [Buyer name], Plant Head, [Company], Changodar, Ahmedabad, Gujarat
 </ul></section>
 
 <section class="card" id="related-articles"><div class="pill">Keep reading</div><h2>Related articles</h2><ul>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/chatgpt-vs-claude-vs-gemini-for-business-owners">ChatGPT vs Claude vs Gemini: which AI should a business owner use?</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-whatsapp-customer-support-agent">How to set up an AI customer support agent on WhatsApp</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-for-small-business-owners">AI for entrepreneurs and small business owners in India</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-marketing-for-small-business">AI marketing for small businesses: photos, reels, ads and AI search</a></li>
