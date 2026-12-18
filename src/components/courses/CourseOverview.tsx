@@ -1,5 +1,6 @@
 import { COMPANY } from "@/lib/company-facts";
-import { DE_AVG_SALARY, DE_BRAND, DE_WHO_SHOULD_JOIN, isDataEngineeringSlug } from "@/lib/data-engineering-course";
+import { courseDisplayName } from "@/lib/course-facts";
+import { DE_BRAND, DE_WHO_SHOULD_JOIN, isDataEngineeringSlug } from "@/lib/data-engineering-course";
 import React from 'react';
 import type { Course } from '@/lib/api';
 import { Card, CardContent } from '@/components/ui/card';
@@ -84,7 +85,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                   {course.title !== "Data science course (Pay after Placement)"
                     ? (
                       <>
-                        <span className="text-[#009fda]">{course.title}</span>{" "}
+                        <span className="text-[#009fda]">{courseDisplayName(course.slug, course.title)}</span>{" "}
                         and why should I learn it today?
                       </>
                     )
@@ -105,7 +106,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                   What will I learn in {isDataEngineeringSlug(course.slug) ? DE_BRAND : "Ivy Pro School"}{" "}
                   {
                     course.title !== "Data science course (Pay after Placement)" ?
-                      <span className="text-[#00a0da]">{course.title} course?</span> : <span className="text-[#00a0da]"> Data Science Course?</span>
+                      <span className="text-[#00a0da]">{courseDisplayName(course.slug, course.title)} course?</span> : <span className="text-[#00a0da]"> Data Science Course?</span>
                   }
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -140,7 +141,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                       {/* Section Title */}
                       <h3 className="text-xl font-bold mb-4">
                         Which AI Tools I Will Master in {" "}
-                        <span className="text-[#00a0da]">{course.title} course?</span>
+                        <span className="text-[#00a0da]">{courseDisplayName(course.slug, course.title)} course?</span>
                       </h3>
 
                       {/* Logos Container */}
@@ -283,17 +284,17 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                           <div className="bg-white p-3 rounded-lg border border-slate-100">
                             <Award size={14} className="text-blue-500 mb-2" />
                             <div className="font-bold text-[13px] mb-1">Placement</div>
-                            <p className="text-slate-500 text-[11px] leading-snug">{COMPANY.cohortPlacementLabel} | 4-5 LPA avg | 17k+ jobs in India.</p>
+                            <p className="text-slate-500 text-[11px] leading-snug">{COMPANY.placementPctLabel} placement since {COMPANY.foundingYear} | {COMPANY.avgSalaryHikeLabel} average salary hike | {COMPANY.hiringCompaniesLabel} hiring companies.</p>
                           </div>
                           <div className="bg-white p-3 rounded-lg border border-slate-100">
                             <Users size={14} className="text-blue-500 mb-2" />
                             <div className="font-bold text-[13px] mb-1">Alumni</div>
-                            <p className="text-slate-500 text-[11px] leading-snug">Connect with 17,000+ professionals at F500 firms.</p>
+                            <p className="text-slate-500 text-[11px] leading-snug">Connect with {COMPANY.alumniLabel} alumni.</p>
                           </div>
                           <div className="bg-white p-3 rounded-lg border border-slate-100">
                             <Zap size={14} className="text-blue-500 mb-2" />
                             <div className="font-bold text-[13px] mb-1">Industry</div>
-                            <p className="text-slate-500 text-[11px] leading-snug">Hiring partners like Google, IBM & Microsoft.</p>
+                            <p className="text-slate-500 text-[11px] leading-snug">{COMPANY.hiringCompaniesLabel} hiring companies.</p>
                           </div>
                         </>
                       )}
@@ -446,7 +447,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                               <Briefcase size={25} className="text-ivy-blue mr-3 mt-1" />
                               <div>
                                 <div className="font-medium">Hiring Partners</div>
-                                <p className="text-sm text-gray-600"> {COMPANY.cohortPlacementLabel} | 4-5 LPA avg salary | 17,000+ job openings in India</p>
+                                <p className="text-sm text-gray-600"> {COMPANY.placementPctLabel} placement since {COMPANY.foundingYear} | {COMPANY.avgSalaryHikeLabel} average salary hike | {COMPANY.hiringCompaniesLabel} hiring companies</p>
                               </div>
 
                             </div>
@@ -476,7 +477,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                               <Award size={35} className="text-ivy-blue mr-3 mt-1" />
                               <div>
                                 <div className="font-medium">Industry Recognition</div>
-                                <p className="text-sm text-gray-600">Fortune 500 hiring partners including Google, Microsoft, Accenture, IBM, Oracle, Cognizant</p>
+                                <p className="text-sm text-gray-600">{COMPANY.hiringCompaniesLabel} hiring companies</p>
                               </div>
                             </div>
                           </>
@@ -492,7 +493,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                               <Briefcase size={25} className="text-ivy-blue mr-3 mt-1" />
                               <div>
                                 <div className="font-medium">Hiring Partners</div>
-                                <p className="text-sm text-gray-600"> {COMPANY.cohortPlacementLabel} | {isDataEngineeringSlug(course.slug) ? DE_AVG_SALARY : "4-5 LPA"} avg salary | 17,000+ job openings in India</p>
+                                <p className="text-sm text-gray-600"> {COMPANY.placementPctLabel} placement since {COMPANY.foundingYear} | {COMPANY.avgSalaryHikeLabel} average salary hike | {COMPANY.hiringCompaniesLabel} hiring companies</p>
                               </div>
                             </div>
 
@@ -512,7 +513,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                               <Award size={30} className="text-ivy-blue mr-3 mt-1" />
                               <div>
                                 <div className="font-medium">Industry Recognition</div>
-                                <p className="text-sm text-gray-600">Fortune 500 hiring partners including Google, Microsoft, Accenture, IBM, Oracle, Cognizant</p>
+                                <p className="text-sm text-gray-600">{COMPANY.hiringCompaniesLabel} hiring companies</p>
                               </div>
                             </div>
                           </>
@@ -526,7 +527,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                   <Briefcase size={25} className="text-ivy-blue mr-3 mt-1" />
                   <div>
                     <div className="font-medium">Hiring Partners</div>
-                    <p className="text-sm text-gray-600"> {COMPANY.cohortPlacementLabel} | 4-5 LPA avg salary | 17,000+ job openings in India</p>
+                    <p className="text-sm text-gray-600"> {COMPANY.placementPctLabel} placement since {COMPANY.foundingYear} | {COMPANY.avgSalaryHikeLabel} average salary hike | {COMPANY.hiringCompaniesLabel} hiring companies</p>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -582,7 +583,7 @@ const CourseOverview = ({ course }: CourseOverviewProps) => {
                   <Award size={30} className="text-ivy-blue mr-3 mt-1" />
                   <div>
                     <div className="font-medium">Industry Recognition</div>
-                    <p className="text-sm text-gray-600">Fortune 500 hiring partners including Google, Microsoft, Accenture, IBM, Oracle, Cognizant</p>
+                    <p className="text-sm text-gray-600">{COMPANY.hiringCompaniesLabel} hiring companies</p>
                   </div>
                 </div>
               </div> */}

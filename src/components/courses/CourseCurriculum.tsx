@@ -15,7 +15,7 @@ import TaniaLahaImg from '@/assests/alumni/TaniaLaha.webp';
 import TaniaLahaCurImg from '@/assests/company/TaniaLahaCur.webp';
 import SatyajitPramanikImg from '@/assests/alumni/SatyajitPramanik.webp';
 import SatyajitPramanikCurImg from '@/assests/company/SatyajitPramanikCur.webp';
-import { coursePricing as pricingDetails } from '@/lib/coursePricing';
+import { courseDisplayName, courseFeeLabel, getCourseFacts, PAY_AFTER_PLACEMENT_TERMS } from '@/lib/course-facts';
 import { DE_BRAND, DE_TOOLS, isDataEngineeringTitle } from '@/lib/data-engineering-course';
 
 interface CourseCurriculumProps {
@@ -23,6 +23,7 @@ interface CourseCurriculumProps {
 }
 
 const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
+  const fees = getCourseFacts(course.slug);
   const [showContactOptions, setShowContactOptions] = useState(false);
   const [showNumber, setShowNumber] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
@@ -145,7 +146,7 @@ const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
                     : (
                       <>
                         {" "}
-                        <span style={{ color: '#16a5db' }}>{course.title}</span> course?
+                        <span style={{ color: '#16a5db' }}>{courseDisplayName(course.slug, course.title)}</span> course?
                       </>
                     )
               }
@@ -329,7 +330,7 @@ const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
               {course.title !== "Data science course (Pay after Placement)"
                 ? (
                   <>
-                    <h2 className="text-2xl font-bold mb-4 text-center">Is the {isDataEngineeringTitle(course.title) ? DE_BRAND : "Ivy Pro School"} <span className="text-[#00a0da]">{course.title}</span> course fee affordable?</h2>
+                    <h2 className="text-2xl font-bold mb-4 text-center">Is the {isDataEngineeringTitle(course.title) ? DE_BRAND : "Ivy Pro School"} <span className="text-[#00a0da]">{courseDisplayName(course.slug, course.title)}</span> course fee affordable?</h2>
 
                   </>
                 )
@@ -355,20 +356,20 @@ const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
                 <div className="grid md:grid-cols-2 gap-8">
                   {/* Left Column - Best Offer */}
                   <div className="space-y-6">
-                    {(() => {
-                      const price = pricingDetails[course.title];
-                      if (!price) return null;
-
-                      return (
-                        <div style={{ backgroundColor: '#009fda' }} className="p-4 rounded-lg text-white">
-                          <div className="text-center">
-                            <p className="text-4xl font-bold">₹{price.courseFee.toLocaleString()}</p>
+                    {/* SET-05: fee from src/lib/course-facts.ts; "Fee on request" when none is confirmed */}
+                    <div style={{ backgroundColor: '#009fda' }} className="p-4 rounded-lg text-white">
+                      <div className="text-center">
+                        {fees?.feeInr ? (
+                          <>
+                            <p className="text-4xl font-bold">₹{fees.feeInr.toLocaleString("en-IN")}</p>
                             <p className="text-sm mt-1 opacity-90">+ GST applicable</p>
-                            {course.title === "AI for Entrepreneurs" ? <p className="text-sm mt-1 opacity-90">( Includes tuition fee, lab access and learning materials)</p> : null}
-                          </div>
-                        </div>
-                      );
-                    })()}
+                          </>
+                        ) : (
+                          <p className={fees?.paymentTerms ? "text-lg font-semibold" : "text-3xl font-bold"}>{courseFeeLabel(course.slug)}</p>
+                        )}
+                        {fees?.feeIncludes ? <p className="text-sm mt-1 opacity-90">({fees.feeIncludes})</p> : null}
+                      </div>
+                    </div>
 
 
                     <div className="space-y-4">
@@ -400,8 +401,6 @@ const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
 
                   {/* Right Column - Payment Options */}
                   {(() => {
-                    const details = pricingDetails[course.title];
-                    if (!details) return null;
 
                     return (
                       <div className="space-y-6">
@@ -413,9 +412,7 @@ const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
                             <>
                               <h3 className="text-lg font-semibold text-gray-800 mb-2">No Upfront Tuition Fees</h3>
 
-                              <span className="text-sm font-medium text-gray-700">No Placement within 1 Year at ₹4LPA? You pay nothing.</span>
-
-                              <p className="text-xs text-gray-500">Pay 17.5% of your monthly salary for upto 36 months, capped at ₹1,35,000+GST</p>
+                              <p className="text-sm font-medium text-gray-700">{PAY_AFTER_PLACEMENT_TERMS}</p>
 
                             </>
                             :
@@ -454,8 +451,8 @@ const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
 
 <div className="space-y-3">
   {
-    /* Installments hidden for BOTH "AI for Beginners" and "AI for Entrepreneurs" */
-    !["AI for Beginners", "AI for Entrepreneurs"].includes(course.title) && (
+    /* Installments only where course-facts.ts says so */
+    fees?.installments && (
       <span className="text-sm font-medium text-gray-700">
         Installment available
       </span>
@@ -470,38 +467,24 @@ const CourseCurriculum = ({ course }: CourseCurriculumProps) => {
 
 
 
-                        {/* Registration Fee */}
-
-                        {
-                          course.title != "AI for Product Managers" ?
-
-                            <div className="border border-gray-200 p-4 rounded-lg">
-                              <div className="flex justify-between items-center">
-                                {
-                                  course.title != "AI for Beginners" ?
-                                    <span className="text-sm font-medium text-gray-700">Registration Fee</span>
-                                    :
-                                    <span className="text-sm font-medium text-gray-700">Discounted Fee</span>
-                                }
-                                {
-                                  course.title != "AI for Beginners" ?
-                                    <span className="text-lg font-semibold">₹{details.registration.toLocaleString()} <span className="text-xs"> + GST</span></span>
-                                    :
-                                    <span className="text-lg font-semibold">₹8,500 <span className="text-xs"> + GST</span></span>
-                                }
-                              </div>
-                              {
-                                course.title != "AI for Beginners" ?
-                                  <p className="text-xs text-gray-500 mt-1">or pay full amount upfront</p>
-                                  :
-                                  <p className="text-xs text-gray-500 mt-1">Students who scored above 80% in their last completed class</p>
-
-                              }
+                        {/* Registration fee, or the discounted fee; shown only where it differs from the course fee */}
+                        {fees?.registrationFeeInr && fees.registrationFeeInr !== fees.feeInr ? (
+                          <div className="border border-gray-200 p-4 rounded-lg">
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm font-medium text-gray-700">Registration Fee</span>
+                              <span className="text-lg font-semibold">₹{fees.registrationFeeInr.toLocaleString("en-IN")} <span className="text-xs"> + GST</span></span>
                             </div>
-                            :
-
-                            null
-                        }
+                            <p className="text-xs text-gray-500 mt-1">or pay full amount upfront</p>
+                          </div>
+                        ) : fees?.discountFeeInr ? (
+                          <div className="border border-gray-200 p-4 rounded-lg">
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm font-medium text-gray-700">Discounted Fee</span>
+                              <span className="text-lg font-semibold">₹{fees.discountFeeInr.toLocaleString("en-IN")} <span className="text-xs"> + GST</span></span>
+                            </div>
+                            {fees.discountNote ? <p className="text-xs text-gray-500 mt-1">{fees.discountNote}</p> : null}
+                          </div>
+                        ) : null}
 
                         {/* CTA Button */}
                         <button

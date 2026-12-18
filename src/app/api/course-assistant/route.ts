@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { fetchCourseById } from "@/lib/api"
-import { getCoursePricing } from "@/lib/coursePricing"
-import { ENTREPRENEUR_PROJECTS, getCourseDurationHours, hasCourseEmi } from "@/lib/coursePageFacts"
+import { ENTREPRENEUR_PROJECTS } from "@/lib/coursePageFacts"
+import { courseDisplayName, courseDurationLabel, courseFeeLabel, courseFeeNotes, getCourseFacts, nextBatchLabel } from "@/lib/course-facts"
 import {
   COURSE_ENROLLMENT_ANSWER,
   COURSE_PLACEMENT_ASSISTANCE_ANSWER,
@@ -76,7 +76,7 @@ function buildCourseContext(course: Awaited<ReturnType<typeof fetchCourseById>>,
     ).join("\n")
     : "Not provided"
 
-  const pricing = getCoursePricing(course.title)
+  const facts = getCourseFacts(course.slug)
   const instructors = [
     "Prateek Agrawal (Founder and Director of Ivy Professional School): 20+ years of experience as a Data and AI Consultant. M.S. (Texas), B.E.",
     "Eeshani Agrawal (Director of Ivy Professional School): 20+ years of experience as a Data and AI Consultant. M.S. (Texas), B.Tech.",
@@ -91,7 +91,6 @@ function buildCourseContext(course: Awaited<ReturnType<typeof fetchCourseById>>,
     .filter((faq) => faq.category.toLowerCase().includes("eligibility"))
     .map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`)
     .join("\n") || "Not provided"
-  const offersEmi = Boolean(pricing) && hasCourseEmi(course.title)
   const alumni = getCourseAssistantAlumni(course.title)
   const alumniFacts = alumni.length
     ? alumni.map((person) => `- ${person.name}: ${person.role}`).join("\n")
@@ -103,12 +102,14 @@ function buildCourseContext(course: Awaited<ReturnType<typeof fetchCourseById>>,
     .join("\n") || "Not provided"
 
   const context = `
-Course: ${course.title.trim()}
+Course: ${courseDisplayName(course.slug, course.title)}
 Category: ${course.category}
-Duration: ${getCourseDurationHours(course.title)}
-Fee: ${pricing ? `₹${pricing.courseFee.toLocaleString("en-IN")} + applicable GST` : "Not provided"}
-Registration amount: ${pricing ? `₹${pricing.registration.toLocaleString("en-IN")}` : "Not provided"}
-EMI: ${offersEmi && pricing ? `₹${pricing.emi.toLocaleString("en-IN")} per month for ${pricing.months} months` : "No EMI option available"}
+Duration: ${courseDurationLabel(course.slug) ?? "Not provided: ask the learner to contact admissions"}
+Mode: ${facts?.mode ?? "Not provided"}
+Fee: ${courseFeeLabel(course.slug)}
+Fee notes: ${courseFeeNotes(course.slug).join("; ") || "None"}
+Installments: ${facts?.installments ? "Available (exact monthly amount not published: ask the learner to contact admissions)" : "Not offered"}
+Next batch: ${nextBatchLabel(course.slug)}
 Eligibility and prerequisites from page FAQs:
 ${eligibilityFaqs}
 Description: ${course.description}

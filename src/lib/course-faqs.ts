@@ -3,6 +3,7 @@
 // (components/courses/CourseFAQ.tsx) and the FAQPage JSON-LD on app/courses/[slug]/page.tsx,
 // so the schema always matches the page. No "use client": the server page reads it too.
 import { COMPANY } from "@/lib/company-facts";
+import { courseDurationAnswer, courseFeeLabel, courseFeeNotes, getCourseFacts, nextBatchDate, nextBatchLabel, PAY_AFTER_PLACEMENT_TERMS } from "@/lib/course-facts";
 import { DE_FAQ_CATEGORIES, DE_FAQS } from "@/lib/data-engineering-course";
 
 export type Category = { id: string; name: string };
@@ -394,7 +395,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         "question": "Is the Ivy Pro School AI certificate recognised by corporates?",
-        "answer": "Ivy Pro School is a trusted training partner for companies like Accenture, Tata Steel, HSBC and Cognizant — making the certification credible and recognised.",
+        "answer": `The certificate is issued by ${COMPANY.name}, which has trained ${COMPANY.alumniLabel} learners over ${COMPANY.yearsLabel} and is ${COMPANY.recognition.toLowerCase()}.`,
         "category": "certification"
       },
       {
@@ -682,16 +683,6 @@ export const courseData: { [key: string]: CourseFAQData } = {
         category: "job and career"
       },
       {
-        question: "What is the average salary provide?",
-        answer: "4-5 LPA is the average for freshers. Experienced professionals may earn more.",
-        category: "job and career"
-      },
-      {
-        question: "Is there a job guarantee?",
-        answer: "Yes, a 6-month job guarantee is available for eligible learners.",
-        category: "job and career"
-      },
-      {
         question: "Does the course help with interview prep?",
         answer: "Yes, with mock interviews, resume review, and analytical workshops.",
         category: "job and career"
@@ -768,7 +759,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         question: "Which companies recruit from this course?",
-        answer: "Amazon, IBM, Accenture, PwC, Microsoft, and 500+ hiring partners.",
+        answer: `Ivy works with ${COMPANY.hiringCompaniesLabel} hiring companies, and offers ${COMPANY.placementAssistanceLabel}: resume reviews, mock interviews and interview referrals.`,
         category: "placement"
       },
       {
@@ -1045,7 +1036,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         "question": "What companies have hired Ivy's AI students?",
-        "answer": "Our alumni work at Google, Capgemini, Cognizant, Genpact, and several high-growth AI startups.",
+        "answer": `Ivy works with ${COMPANY.hiringCompaniesLabel} hiring companies, and offers ${COMPANY.placementAssistanceLabel}: resume reviews, mock interviews and interview referrals.`,
         "category": "placement"
       },
       {
@@ -2645,11 +2636,6 @@ export const courseData: { [key: string]: CourseFAQData } = {
         category: "job and career"
       },
       {
-        question: "Is there a job guarantee?",
-        answer: "Yes, eligible students may avail the 6-month job guarantee option.",
-        category: "job and career"
-      },
-      {
         question: "What’s the average expected salary?",
         answer: "An average package of 8-12 LPA is reported for qualified candidates.",
         category: "job and career"
@@ -2721,7 +2707,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         question: "Who are the hiring partners for this course?",
-        answer: "Top firms like Amazon, IBM, Cognizant, PwC, KPMG, and many others.",
+        answer: `Ivy works with ${COMPANY.hiringCompaniesLabel} hiring companies, and offers ${COMPANY.placementAssistanceLabel}: resume reviews, mock interviews and interview referrals.`,
         category: "placement"
       },
       {
@@ -3277,8 +3263,8 @@ export const courseData: { [key: string]: CourseFAQData } = {
         category: "job and career"
       },
       {
-        question: "Is there a job guarantee program?",
-        answer: "Yes, eligible students can opt into the job guarantee program.",
+        question: "How does Pay after Placement work?",
+        answer: PAY_AFTER_PLACEMENT_TERMS,
         category: "job and career"
       },
       {
@@ -3358,7 +3344,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         question: "Who are the hiring partners?",
-        answer: "Top companies like Amazon, IBM, PwC, Deloitte, and many Fortune 500 firms.",
+        answer: `Ivy works with ${COMPANY.hiringCompaniesLabel} hiring companies, and offers ${COMPANY.placementAssistanceLabel}: resume reviews, mock interviews and interview referrals.`,
         category: "placement"
       },
       {
@@ -3558,8 +3544,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         question: "Which companies hire Ivy AI learners?",
-        answer:
-          "Our alumni work at EY, PwC, TCS, KPMG, Accenture, Amazon, and Wipro, across Data, AI, and Automation roles.",
+        answer: `Ivy works with ${COMPANY.hiringCompaniesLabel} hiring companies, and offers ${COMPANY.placementAssistanceLabel}: resume reviews, mock interviews and interview referrals.`,
         category: "placement"
       },
       {
@@ -3679,7 +3664,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         question: "Which companies hire GenAI learners from Ivy in Kolkata?",
-        answer: "Our alumni are placed in top MNCs and startups in Kolkata's tech hubs (Sector V and New Town), including firms like Cognizant, Wipro, KPMG, and Amazon.",
+        answer: `Ivy works with ${COMPANY.hiringCompaniesLabel} hiring companies, and offers ${COMPANY.placementAssistanceLabel}: resume reviews, mock interviews and interview referrals.`,
         category: "placement"
       },
 
@@ -3878,11 +3863,6 @@ export const courseData: { [key: string]: CourseFAQData } = {
       {
         question: "What kind of placement support does Ivy Professional School provide in Delhi?",
         answer: "Our dedicated placement team works with over 500+ hiring partners. We offer a Job Placement Program that includes resume optimization, salary negotiation support, and access to exclusive career fairs in the Delhi-NCR region.",
-        category: "placement"
-      },
-      {
-        question: "Is there a job guarantee with the Generative AI course?",
-        answer: "Eligible students can opt for our job guarantee program, which ensures you land a role within 6 months of graduation or receive a full tuition refund, providing peace of mind for your career transition.",
         category: "placement"
       },
 
@@ -4108,7 +4088,7 @@ export const courseData: { [key: string]: CourseFAQData } = {
       },
       {
         question: "Which companies hire from Ivy Pro School in Bangalore?",
-        answer: "Our alumni work at top-tier firms and unicorn startups across Bangalore, including companies like Accenture, Genpact, MakeMyTrip, and niche AI research labs. We connect you directly with hiring managers seeking GenAI engineers and LLM specialists.",
+        answer: `Ivy works with ${COMPANY.hiringCompaniesLabel} hiring companies, and offers ${COMPANY.placementAssistanceLabel}: resume reviews, mock interviews and interview referrals.`,
         category: "placement"
       },
 
@@ -4793,27 +4773,103 @@ export const courseData: { [key: string]: CourseFAQData } = {
         category: "job-outlook"
       }
     ]
-  }
+  },
 
-
-
-
-
-
-
-
-
+  // SET-05: own FAQ sets, so these pages stop showing another course's FAQ.
+  // Duration, fee and batch answers are filled in from src/lib/course-facts.ts by getCourseFaqData().
+  "Data Visualization Course": {
+    categories: [
+      { id: "program", name: "Program" },
+      { id: "fees", name: "Fees" },
+    ],
+    faqs: [
+      {
+        question: "What does the Data Visualization course cover?",
+        answer: "Advanced Excel, SQL queries and relational database management, and data visualization using Power BI. Tableau is available as an add-on module with extra charges.",
+        category: "program"
+      },
+      { question: "What is the duration of the course?", answer: "", category: "program" },
+      { question: "What is the fee for this course?", answer: "", category: "fees" },
+      { question: "When does the next batch start?", answer: "", category: "program" },
+    ]
+  },
+  "Data Science Course with IIT Guwahati": {
+    categories: [
+      { id: "program", name: "Program" },
+      { id: "fees", name: "Fees" },
+    ],
+    faqs: [
+      {
+        question: "What does the course cover?",
+        answer: "Excel from basics to AI insights, SQL and advanced SQL, analytical problem solving for interviews, Power BI, statistics for decision making, Python for data exploration, and machine learning, deep learning and generative AI.",
+        category: "program"
+      },
+      { question: "What is the duration of the course?", answer: "", category: "program" },
+      { question: "What is the fee for this course?", answer: "", category: "fees" },
+      { question: "When does the next batch start?", answer: "", category: "program" },
+    ]
+  },
 };
 
-export function getCoursePageFaqs(courseTitle: string, courseSlug: string): FAQ[] {
+
+// Pages whose title-based lookup picked another course's FAQ (SET-05).
+const FAQ_KEY_BY_SLUG: Record<string, string> = {
+  "generative-ai-course": "Generative AI Course",
+  "data-visualization-course": "Data Visualization Course",
+  "iit-data-science-course": "Data Science Course with IIT Guwahati",
+};
+
+function findCourseFaqData(courseTitle: string, courseSlug: string): CourseFAQData | undefined {
+  const own = FAQ_KEY_BY_SLUG[courseSlug];
+  if (own) return courseData[own];
   const exact = courseData[courseTitle] || courseData[courseTitle.trim()];
-  if (exact) return exact.faqs;
+  if (exact) return exact;
 
   const slugKey = courseSlug.replace(/-/g, " ").toLowerCase();
   const bySlug = Object.keys(courseData).find(key => key.toLowerCase().includes(slugKey));
-  if (bySlug) return courseData[bySlug].faqs;
+  if (bySlug) return courseData[bySlug];
 
   const words = slugKey.split(/\s+/).filter(Boolean);
   const fuzzy = Object.keys(courseData).find(key => words.every(word => key.toLowerCase().includes(word)));
-  return fuzzy ? courseData[fuzzy].faqs : [];
+  return fuzzy ? courseData[fuzzy] : undefined;
+}
+
+// "What is the duration of the course?" and the like; not "how long does placement support last".
+const DURATION_Q = /duration|how long/i;
+const NOT_DURATION_Q = /support|placed|placement/i;
+const FEE_Q = /^\s*what is the fee/i;
+const BATCH_Q = /when does the next .*batch start/i;
+
+/** Answers that state a course fact are built from src/lib/course-facts.ts, so they match the hero, At a glance and schema. */
+function withCourseFacts(faq: FAQ, courseTitle: string, courseSlug: string): FAQ {
+  const q = faq.question;
+  if (DURATION_Q.test(q) && !NOT_DURATION_Q.test(q)) {
+    const answer = courseDurationAnswer(courseSlug, courseTitle);
+    // Keep a longer answer that already opens with the same hours (for example the Data Engineering hour breakdown).
+    const hours = getCourseFacts(courseSlug)?.hours;
+    if (hours && faq.answer.startsWith(`${hours} hours`)) return faq;
+    return { ...faq, answer };
+  }
+  if (FEE_Q.test(q)) {
+    const notes = courseFeeNotes(courseSlug);
+    return { ...faq, answer: [courseFeeLabel(courseSlug), ...notes].join(". ") + "." };
+  }
+  if (BATCH_Q.test(q)) {
+    return {
+      ...faq,
+      answer: nextBatchDate(courseSlug) ? `${nextBatchLabel(courseSlug)}.` : "Please contact our admissions team for the next batch dates.",
+    };
+  }
+  return faq;
+}
+
+/** FAQ data for a course page: one lookup for the visible FAQ, the FAQPage JSON-LD and the course assistant. */
+export function getCourseFaqData(courseTitle: string, courseSlug: string): CourseFAQData | undefined {
+  const data = findCourseFaqData(courseTitle, courseSlug);
+  if (!data) return undefined;
+  return { categories: data.categories, faqs: data.faqs.map(faq => withCourseFacts(faq, courseTitle, courseSlug)) };
+}
+
+export function getCoursePageFaqs(courseTitle: string, courseSlug: string): FAQ[] {
+  return getCourseFaqData(courseTitle, courseSlug)?.faqs ?? [];
 }

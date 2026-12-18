@@ -4,7 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Button } from '@/components/ui/button';
 import { MessageCircle } from 'lucide-react';
 import type { Course } from '@/lib/api';
-import { courseData } from '@/lib/course-faqs';
+import { getCourseFaqData } from '@/lib/course-faqs';
 
 interface CourseHeroProps {
   course: Course;
@@ -29,23 +29,9 @@ const defaultData = {
 
 
 const CourseFAQ = ({ course }: CourseHeroProps) => {
+  // Same lookup as the FAQPage JSON-LD (src/lib/course-faqs.ts); fact answers come from src/lib/course-facts.ts
   const data = useMemo(() => {
-    // try exact title, then trimmed title, then slug-based lookup as a fallback
-    if (courseData[course.title]) return courseData[course.title];
-    const trimmed = course.title?.trim();
-    if (trimmed && courseData[trimmed]) return courseData[trimmed];
-
-    // slug -> words (e.g. "generative-ai-course" -> "generative ai course")
-    const slugKey = (course.slug || "").replace(/-/g, " ").toLowerCase();
-    const foundBySlug = Object.keys(courseData).find(k => k.toLowerCase().includes(slugKey));
-    if (foundBySlug) return courseData[foundBySlug];
-
-    // fuzzy: check if all words from slug appear in a key
-    const slugWords = slugKey.split(/\s+/).filter(Boolean);
-    const fuzzy = Object.keys(courseData).find(k => slugWords.every(w => k.toLowerCase().includes(w)));
-    if (fuzzy) return courseData[fuzzy];
-
-    return defaultData;
+    return getCourseFaqData(course.title, course.slug) ?? defaultData;
   }, [course.title, course.slug]);
   const defaultFilter = data.categories[0]?.id ?? 'program';
   const [activeFilter, setActiveFilter] = useState<string>(defaultFilter);

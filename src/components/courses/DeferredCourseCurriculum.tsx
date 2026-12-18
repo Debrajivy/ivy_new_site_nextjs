@@ -10,7 +10,7 @@ const CourseCurriculum = dynamic(() => import("./CourseCurriculum"), {
 })
 
 interface DeferredCourseCurriculumProps {
-  course: Pick<Course, "title" | "duration" | "curriculum">
+  course: Pick<Course, "slug" | "title" | "duration" | "curriculum">
 }
 
 export default function DeferredCourseCurriculum({ course }: DeferredCourseCurriculumProps) {

@@ -1,9 +1,10 @@
 import { Award, Briefcase, Clock, IndianRupee, MonitorPlay, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { getCourseFacts } from "@/lib/course-facts";
+import { courseDurationLabel, courseFeeLabel, courseFeeNotes, getCourseFacts } from "@/lib/course-facts";
 
-// SEO-015: "At a glance" facts, server-rendered so search engines and AI tools can read them.
-// Values come only from src/lib/course-facts.ts. A field with no value is not shown.
+// SEO-015 / SET-05: "At a glance" facts, server-rendered so search engines and AI tools can read them.
+// Values come only from src/lib/course-facts.ts, through the same helpers the hero, FAQ and schema use.
+// A field with no value is not shown, except the fee, which shows "Fee on request".
 
 type Item = { label: string; value: string; note?: string; icon: LucideIcon; wide?: boolean };
 
@@ -12,23 +13,19 @@ export default function CourseAtAGlance({ slug, title }: { slug: string; title: 
   if (!facts) return null;
 
   const items: Item[] = [];
-  if (facts.duration) items.push({ label: "Duration", value: facts.duration, icon: Clock });
-  if (facts.feeInr) {
-    const notes = [facts.feeNote, facts.installments ? "Installments available" : undefined].filter(Boolean);
-    items.push({
-      label: "Fee",
-      value: `₹${facts.feeInr.toLocaleString("en-IN")} + GST`,
-      note: notes.length ? notes.join(". ") : undefined,
-      icon: IndianRupee,
-    });
-  } else if (facts.installments) {
-    items.push({ label: "Payment", value: "Installments available", icon: IndianRupee });
-  }
+  const duration = courseDurationLabel(slug);
+  if (duration) items.push({ label: "Duration", value: duration, icon: Clock });
+  const notes = courseFeeNotes(slug);
+  items.push({
+    label: facts.paymentTerms && !facts.feeInr ? "Payment" : "Fee",
+    value: courseFeeLabel(slug),
+    note: notes.length ? notes.join(". ") : undefined,
+    icon: IndianRupee,
+  });
   if (facts.mode) items.push({ label: "Mode", value: facts.mode, icon: MonitorPlay });
   if (facts.certificate) items.push({ label: "Certificate", value: facts.certificate, icon: Award });
   if (facts.placementSupport) items.push({ label: "Placement support", value: facts.placementSupport, icon: Briefcase });
   if (facts.eligibility) items.push({ label: "Who can join", value: facts.eligibility, icon: Users, wide: true });
-  if (!items.length) return null;
 
   return (
     <section className="pt-10" aria-labelledby="course-at-a-glance-heading">

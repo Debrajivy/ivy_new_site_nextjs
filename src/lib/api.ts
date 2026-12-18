@@ -1,3 +1,4 @@
+import { PAY_AFTER_PLACEMENT_TERMS } from "@/lib/course-facts";
 import { COMPANY } from "@/lib/company-facts";
 import { DE_CURRICULUM, DE_OUTCOMES, DE_OVERVIEW, DE_SUBHEADLINE, deMetaDescription, dePageTitle } from "@/lib/data-engineering-course";
 import { Figma } from "lucide-react";
@@ -386,14 +387,14 @@ const courses: Course[] = [
   {
     id: '2',
     title: "Data Science with Machine Learning & AI Certification",
-    description: "Learn high-value data science skills, work on 50+ projects and case studies, get certified by IVY, and become job-ready in 45 weeks.",
+    description: "Learn high-value data science skills, work on 50+ projects and case studies, get certified by IVY, and become job-ready.",
     image: "https://images.unsplash.com/photo-1677442135968-6bb674d4f8a5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1632&q=80",
     category: "Generative AI",
     students: 1876,
     metaData: {
       title: "Data Science Course with IIT Guwahati: GenAI, MLOps, Python",
       description: "Become IIT Certified in 45 weeks. Join IIT Guwahati's Data Science course & learn Python, GenAI, MLOps on Cloud, work on 50+ projects, with placement support.",
-      bio: "Learn high-value data science skills, work on 50+ projects and case studies, get certified by IVY, and become job-ready in 45 weeks."
+      bio: "Learn high-value data science skills, work on 50+ projects and case studies, get certified by IVY, and become job-ready."
 
     },
     duration: "10 weeks",
@@ -401,7 +402,7 @@ const courses: Course[] = [
     reviewCount: 432,
     isFeatured: true,
     slug: "iit-data-science-course",
-    longDescription: "This data science certification program is created with E&ICT Academy IIT Guwahati. You will learn directly from IIT Guwahati professors, attend a special 3-day program at the IIT campus, and have networking opportunities with IIT alumni.\n\n The course will teach how to handle data in advanced Excel, analyze data using SQL and advanced SQL, visualize data using Power BI, make data-driven decisions using statistics, wrangle and analyze data with Python, etc. The course also covers advanced topics like machine learning, text mining, deep learning, GenAI, etc., to help you remain updated with the current technology.\n\n But, theoretical knowledge alone is not enough. That’s why these 45 weeks of this data science course in India help you gain practical experience by working on 10+ projects, 40+ case studies, and 50+ assignments. This way, you master the advanced data science concepts and become an ideal candidate for high-paying jobs.",
+    longDescription: "This data science certification program is created with E&ICT Academy IIT Guwahati. You will learn directly from IIT Guwahati professors, attend a special 3-day program at the IIT campus, and have networking opportunities with IIT alumni.\n\n The course will teach how to handle data in advanced Excel, analyze data using SQL and advanced SQL, visualize data using Power BI, make data-driven decisions using statistics, wrangle and analyze data with Python, etc. The course also covers advanced topics like machine learning, text mining, deep learning, GenAI, etc., to help you remain updated with the current technology.\n\n But, theoretical knowledge alone is not enough. That’s why this data science course in India helps you gain practical experience by working on 10+ projects, 40+ case studies, and 50+ assignments. This way, you master the advanced data science concepts and become an ideal candidate for high-paying jobs.",
     outcomes: [
       "Learn ML ops, Power Query, SQL, Python, Excel from prestigious faculty",
       "Build and fine-tune large language models (LLMs)",
@@ -751,7 +752,7 @@ const courses: Course[] = [
     reviewCount: 298,
     isFeatured: true,
     slug: "data-science-and-ml-course",
-    longDescription: "The data science and machine learning program will make you an industry-ready data scientist in just 12-14 months. Whether you are a college graduate who is just starting your career or a working professional who wants to advance your skills, this program is perfect for you. \n\n The course explores various supervised and unsupervised machine learning algorithms practiced on tools like R and Python. You will not only learn high-earning skills like data analytics, machine learning, visualization, deep learning, etc., but you will also gain practical experience in solving real-world business problems. \n\n Foundational tools such as Excel, SQL, and Tableau ensure you build strong analytical, reporting, and visualization capabilities—skills that remain essential across every data and AI-driven role. \n\n This course on data science and machine learning is made in partnership with FutureSkills Prime, a digital skilling initiative by MeitY and NASSCOM. The content of the course is aligned with the National Occupation Standards (NOS). That means the training provided is of high quality and meets the industry standards. "
+    longDescription: "The data science and machine learning program will make you an industry-ready data scientist. Whether you are a college graduate who is just starting your career or a working professional who wants to advance your skills, this program is perfect for you. \n\n The course explores various supervised and unsupervised machine learning algorithms practiced on tools like R and Python. You will not only learn high-earning skills like data analytics, machine learning, visualization, deep learning, etc., but you will also gain practical experience in solving real-world business problems. \n\n Foundational tools such as Excel, SQL, and Tableau ensure you build strong analytical, reporting, and visualization capabilities—skills that remain essential across every data and AI-driven role. \n\n This course on data science and machine learning is made in partnership with FutureSkills Prime, a digital skilling initiative by MeitY and NASSCOM. The content of the course is aligned with the National Occupation Standards (NOS). That means the training provided is of high quality and meets the industry standards. "
     , instructors: [
       {
         id: "i1",
@@ -1052,7 +1053,7 @@ const courses: Course[] = [
     reviewCount: 298,
     isFeatured: true,
     slug: "data-visualization-course",
-    longDescription: "The Data Analytics and Generative AI Course is designed to help you build in-demand skills analysis, visualization, automation, and AI using tools like Excel, SQL, Python, PowerBI, Power Query, and Generative AI applications.\n\n In today’s fast-changing digital world, organizations depend on data-driven decision-making more than ever. This course teaches you how to analyze data, uncover insights, create dashboards, and solve real business problems with practical, hands-on learning.\n\n You will work on assignments, projects, and case studies that help you apply your knowledge in real-world business scenarios. The focus is not just on theory, but on building confidence and industry-ready problem-solving skills.\n\n Whether you are a college student, a fresher, or a working professional looking to upskill, this course can help you prepare for high-growth careers in analytics, business intelligence, reporting, and AI-powered decision-making."
+    longDescription: "The Data Visualization Course is designed to help you build in-demand skills in data analysis and visualization using Advanced Excel, SQL and Power BI, with Tableau available as an add-on module.\n\n In today’s fast-changing digital world, organizations depend on data-driven decision-making more than ever. This course teaches you how to analyze data, uncover insights, create dashboards, and solve real business problems with practical, hands-on learning.\n\n You will work on assignments, projects, and case studies that help you apply your knowledge in real-world business scenarios. The focus is not just on theory, but on building confidence and industry-ready problem-solving skills.\n\n Whether you are a college student, a fresher, or a working professional looking to upskill, this course can help you prepare for high-growth careers in analytics, business intelligence, reporting, and AI-powered decision-making."
     , instructors: [
       {
         id: "i1",
@@ -1502,7 +1503,7 @@ const courses: Course[] = [
     reviewCount: 298,
     isFeatured: true,
     slug: "data-analytics-and-generative-ai-course",
-    longDescription: "This business analytics course in India will make you a job-ready data expert in 8 months. You will learn dashboarding and automation in Excel, database management in SQL, data visualization in Tableau, predictive modeling with R, and data science in Python. The course also teaches you business statistics and machine learning essentials like decision trees, ensemble learning, text mining, etc.\n\n But, theoretical knowledge alone is not enough. That’s why we let you solidify what you learn by working on real-life projects. For instance, you will work on several projects related to industries like finance, marketing, retail, automobile, etc.\n\n This business analyst course is ideal for MBA students, engineering students in their third or final year, B.Sc. or M.Sc. students, working professionals in banking, finance, or IT, and undergraduate or postgraduate students studying math, statistics, economics, commerce, or finance."
+    longDescription: "This business analytics course in India will make you a job-ready data expert. You will learn dashboarding and automation in Excel, database management in SQL, data visualization in Tableau, predictive modeling with R, and data science in Python. The course also teaches you business statistics and machine learning essentials like decision trees, ensemble learning, text mining, etc.\n\n But, theoretical knowledge alone is not enough. That’s why we let you solidify what you learn by working on real-life projects. For instance, you will work on several projects related to industries like finance, marketing, retail, automobile, etc.\n\n This business analyst course is ideal for MBA students, engineering students in their third or final year, B.Sc. or M.Sc. students, working professionals in banking, finance, or IT, and undergraduate or postgraduate students studying math, statistics, economics, commerce, or finance."
     , instructors: [
       {
         id: "i1",
@@ -2085,7 +2086,7 @@ const courses: Course[] = [
 
     },
     slug: "no-upfront-fees-data-science-and-ml-course",
-    longDescription: "Our Pay After Placement (PAP) program removes upfront financial barriers. You only pay your course fee after you secure a job with a minimum CTC of ₹4 LPA. Backed by NASSCOM certification and Ivy Pro School’s reputation, this program ensures outcome-based learning with guaranteed career opportunities.\n\n "
+    longDescription: `Our Pay After Placement (PAP) program removes upfront financial barriers. ${PAY_AFTER_PLACEMENT_TERMS} Backed by NASSCOM certification and Ivy Pro School’s reputation, this program focuses on outcome-based learning.`
     , instructors: [
       {
         id: "i1",
@@ -5284,7 +5285,7 @@ const courses: Course[] = [
   {
     id: '19',
     title: "Data Analytics With Visualization in Delhi",
-    description: "Gain hands-on skills in data analytics, master tools like Python and Power BI, build real-world projects, and become a certified, job-ready analyst in 8-10 months.",
+    description: "Gain hands-on skills in data analytics, master tools like Python and Power BI, build real-world projects, and become a certified, job-ready analyst.",
     image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
     category: "Deep Learning",
     students: 1243,

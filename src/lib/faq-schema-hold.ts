@@ -7,7 +7,6 @@
 // When an answer is rewritten, its old line stops matching and the new text appears in the schema,
 // so get the new wording approved before it ships.
 export const FAQ_SCHEMA_HOLD: ReadonlySet<string> = new Set<string>([
-  "4-5 LPA is the average for freshers. Experienced professionals may earn more.", // 4-5 LPA
   "80% throughout 10th and 12th grade, no gap year or month, science background, no commerce, no arts", // 80%
   "All sessions are recorded and uploaded to your LMS portal within 24 hours for you to catch up.", // 24 hours
   "An average package of 8-12 LPA is reported for qualified candidates.", // 8-12 LPA
@@ -16,7 +15,6 @@ export const FAQ_SCHEMA_HOLD: ReadonlySet<string> = new Set<string>([
   "Bangalore is a key hub for AI and machine learning talent in India. With an increasing demand for AI-driven solutions, job growth in this field is expected to rise by 25% annually, offering numerous career opportunities for skilled professionals.", // 25%
   "Businesses implementing AI tools typically save 5-10 hours per week on manual tasks and reduce content and operational costs by up to 40%.", // 40%; 5-10 hours
   "Courses range from 6 weeks (AI for Beginners, AI for Entrepreneurs) to 12 months (Data Science Pay After Placement). Most popular programs run 7–11 months. Weekend batches (Sat–Sun), weekday batches (Mon–Fri), and hybrid batches are all available to suit working professionals.", // 12 months; 6 weeks; 7–11 months
-  "Eligible students can opt for our job guarantee program, which ensures you land a role within 6 months of graduation or receive a full tuition refund, providing peace of mind for your career transition.", // 6 months; guarantee; refund
   "Entry-level AI roles typically range from 6-10 LPA, significantly higher than standard software engineering roles.", // 6-10 LPA
   "Entry-level Data Scientists in Kolkata typically earn ₹5–8 LPA. With 3–5 years of experience, this grows to ₹12–22 LPA. Senior Data Scientists with 6+ years of expertise can command ₹28–60 LPA. When adjusted for Kolkata's lower cost of living versus cities like Bengaluru, these salaries offer exceptional purchasing power.", // 3–5 years; 6+ years; ₹12–22 LPA; ₹28–60 LPA; ₹5–8 LPA
   "Entry-level salaries start around ₹8–10 LPA, while experienced GenAI professionals earn ₹25–35 LPA depending on skillset and domain.", // ₹25–35 LPA; ₹8–10 LPA
@@ -87,21 +85,17 @@ export const FAQ_SCHEMA_HOLD: ReadonlySet<string> = new Set<string>([
   "There are over 10 capstone projects and 30 case studies.", // 10; 30 case studies
   "There are over 10 capstone projects and 30+ case studies.", // 10; 30+ case studies
   "This AI course is highly practical. You will work with 15+ AI tools and build real use cases.", // 15+
-  "Top companies like Amazon, IBM, PwC, Deloitte, and many Fortune 500 firms.", // 500
   "We offer live doubt-clearing sessions and 24/7 access to teaching assistants. Our Delhi campus near Barakhamba Road and South Ex also provides in-person mentorship from approachable experts like Pratik Sir and Eshani Mam.", // 24
   "We provide 24/7 access to our dedicated Slack community and LMS. For Bangalore students, we also offer face-to-face doubt-clearing sessions at our local center and 1-on-1 mentorship with industry professionals working in the local AI ecosystem.", // 24
   "We provide 24/7 technical support via our dedicated community forums. For Mumbai classroom students, we offer on-site lab access and face-to-face mentorship. Online students get live screen-sharing support to debug complex neural network code in real-time.", // 24
   "We recommend at least 1–2 years of professional or project experience, but motivated freshers and final-year students can also benefit.", // 1–2 years
   "With Ivy's structured programs, most students with a science or engineering background become job-ready in 4–6 months. Students from non-technical backgrounds typically take 8–12 months. The key is consistent practice, completing real projects, and building a strong portfolio — all of which are built into Ivy's curriculum.", // 4–6 months; 8–12 months
   "Yes, Generative AI professionals in Delhi are highly compensated. Entry-level roles start from ₹10-15 lakhs per annum, with experienced professionals earning upwards of ₹25-30 lakhs annually.", // ₹10-15 lakhs per annum; ₹25-30 lakhs
-  "Yes, a 6-month job guarantee is available for eligible learners.", // 6 month; guarantee
   "Yes, a certificate co-branded by IBM and Ivy, aligned with NASSCOM standards.", // certification claim
   "Yes, a significant portion of the 80 hours is dedicated to CNNs for computer vision and RNNs/LSTMs for sequence data.", // 80 hours
   "Yes, an industry-recognized certification from Ivy, co-branded with NASSCOM.", // certification claim
   "Yes, by Fortune 500 companies and hiring managers.", // 500 companies
   "Yes, eligible students are covered under a 6-month job guarantee program.", // 6 month; guarantee
-  "Yes, eligible students can opt into the job guarantee program.", // guarantee
-  "Yes, eligible students may avail the 6-month job guarantee option.", // 6 month; guarantee
   "Yes, it’s aligned with NASSCOM’s FutureSkills Prime initiative.", // certification claim
   "Yes, it’s aligned with the FutureSkills Prime initiative by NASSCOM.", // certification claim
   "Yes, it’s well-recognized across Fortune 500 and mid-sized firms.", // 500

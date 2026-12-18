@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Award, Users, BookOpen, CheckCircle, Phone, Star, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { COMPANY } from '@/lib/company-facts';
+import NextBatchText from '@/components/courses/NextBatchText';
 import heroPrepai from '@/assests/hero-prepai.webp';
 import heroEnterpriseTeam from '@/assests/hero-enterprise-team.webp';
 
@@ -400,7 +401,7 @@ const Hero = () => {
                     )}
 
                     <div style={{ marginTop: 10 }} className="flex flex-wrap items-center justify-center gap-1 pt-2 text-sm">
-                        New batch starting 21st December, 2026
+                        <NextBatchText />
                       <div className="flex items-center gap-1">
                         <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
                         <span className="text-red-600 font-medium">Limited seats left!</span>

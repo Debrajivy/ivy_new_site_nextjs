@@ -1,7 +1,7 @@
 // src/lib/data-engineering-course.ts (import as "@/lib/data-engineering-course")
 // Content for the Data Engineering course pages: the main page and the six city pages.
 // Source: "Data Engineering course page: changes for the new curriculum" (website change brief,
-// batch starting 28 Nov 2026). Text is copied from the brief. City pages use the same content
+// November 2026). Text is copied from the brief. Batch dates live in src/lib/course-facts.ts. City pages use the same content
 // with the city name in the title, meta description and H1.
 // Only these 7 pages read this file; every other course keeps its existing content.
 import { COMPANY } from "@/lib/company-facts";
@@ -65,7 +65,6 @@ export const DE_HIGHLIGHTS = [
   "Streaming, CI/CD with GitHub Actions, data quality and data pipelines for AI",
 ];
 
-export const DE_RATING_BADGE = "4.7 (198 course reviews)";
 export const DE_EXTRA_BADGES = ["Databricks certification prep", COMPANY.recognition, `Since ${COMPANY.foundingYear}`];
 
 // ---------- 3. Course overview ----------
@@ -165,12 +164,9 @@ export const DE_PROJECTS = {
 
 // ---------- 8. Certificate ----------
 export const DE_CERTIFICATE_LINES = [
-  "Launch your cloud career with an elite certification from Ivy Professional School. Designed with experts from Amazon & Accenture, it proves your ability to build batch and real-time data systems using Spark, Kafka and Azure Databricks.",
+  "Launch your cloud career with an elite certification from Ivy Professional School. Designed with industry experts, it proves your ability to build batch and real-time data systems using Spark, Kafka and Azure Databricks.",
   "The programme also prepares you for the Databricks Certified Data Engineer Associate exam (exam fee paid separately to Databricks).",
 ];
-
-// ---------- 9. Career support ----------
-export const DE_AVG_SALARY = "6-8 LPA";
 
 // ---------- 11. FAQ ----------
 export const DE_FAQ_CATEGORIES = [
@@ -186,6 +182,6 @@ export const DE_FAQS = [
   { category: "certification", question: "Which certification does it prepare me for?", answer: "The Databricks Certified Data Engineer Associate exam. The exam fee is paid directly to Databricks. You also receive an Ivy Professional School certificate." },
   { category: "program", question: "Is Hadoop or Hive covered?", answer: "As an interview handout that explains HDFS, MapReduce, YARN and Hive and how each maps to today's tools. New projects use Spark on cloud lakehouses, so the programme does not teach Hadoop installation or coding." },
   { category: "program", question: "What projects will I build?", answer: "10+ industry projects, 30+ case studies and 50+ assignments, plus a hands-on lab in every data engineering session that builds one platform, ending in an end-to-end capstone on Azure Databricks that you can show employers." },
-  { category: "placement", question: "Is there placement support?", answer: "Yes. Resume and GitHub review, mock interviews, interview questions in every session and lifetime placement assistance. The programme's recent full-time cohort had a 94% placement rate, with an average salary of 6 to 8 LPA." },
+  { category: "placement", question: "Is there placement support?", answer: `Yes. Resume and GitHub review, mock interviews, interview questions in every session and lifetime placement assistance. ${COMPANY.cohortPlacementLabel}.` },
   { category: "placement", question: "Which roles can I apply for?", answer: "Data Engineer, Azure Data Engineer, Databricks Engineer, Big Data Engineer and ETL Developer roles at the entry level." },
 ];
