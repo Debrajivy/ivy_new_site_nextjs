@@ -3,9 +3,10 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { X } from 'lucide-react'; // Removed Menu as it's no longer used for mobile sub-nav
 import type { Course } from '@/lib/api';
+import NextBatchText from '@/components/courses/NextBatchText';
 
 interface CourseOverviewProps {
-  course: Pick<Course, "title">;
+  course: Pick<Course, "title" | "slug">;
 }
 
 
@@ -287,7 +288,7 @@ const CourseSubNavigation = ({ course }: CourseOverviewProps) => {  const [isSub
                   </Button>
                   <div className="flex items-center justify-center gap-2 pt-2">
                     <p className="text-sm font-semibold text-center">
-                      New batch starting 21st December, 2026
+                      <NextBatchText slug={course.slug} />
                       <span className="inline-block w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
                       <span className="text-red-600">&nbsp;Limited seats left!</span>
                     </p>

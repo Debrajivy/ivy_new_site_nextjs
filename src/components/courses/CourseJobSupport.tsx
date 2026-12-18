@@ -5,13 +5,11 @@ import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Briefcase, FileText, Users, Award, BarChart, GraduationCap, Zap, GitBranch, Headset, UserRound, TrendingUp, Video,ClipboardCheck, FileSpreadsheet, Mic, Cpu,UserCheck } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import certificate from "../../assests/certificate.webp";
-import smallibm from "../../assests/placement/IBM_MAIN.webp";
 import smallpwc from "../../assests/placement/PWC.webp";
 import smallhoneywell from "../../assests/smallhoneywell.webp";
 import smalltiger from "../../assests/smalltiger.webp";
 import smallgenpact from "../../assests/smallgenpact.webp";
 import smallipsos from "../../assests/smallipsos.webp";
-import smallaccenture from "../../assests/placement/accenture.webp";
 import smalladityabirla from "../../assests/placement/AdityaBirla.webp";
 import smalladzguru from "../../assests/placement/ADZGURU.webp";
 import smallamlrightsource from "../../assests/placement/AMLRIGHTSOURCE.webp";
@@ -21,7 +19,6 @@ import smallbigo from "../../assests/placement/Bigo.webp";
 import smallcardekho from "../../assests/placement/CarDekho.webp";
 import smallcltsfoundations from "../../assests/placement/CLTSFoundations.webp";
 import smallcogenthub from "../../assests/placement/CogentHub.webp";
-import smallcongizent from "../../assests/placement/Congizent.webp";
 import smalldatvcs from "../../assests/placement/DATYCS.webp";
 import smallecolab from "../../assests/placement/ECOLAB.webp";
 import smallenlist from "../../assests/placement/Enlist.webp";
@@ -89,7 +86,6 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
     course.title === "Data science course (Pay after Placement)";
 
   const partners = [
-    { name: 'Accenture', logo: smallaccenture },
     { name: 'Aditya Birla', logo: smalladityabirla },
     { name: 'ADZGURU', logo: smalladzguru },
     { name: 'AMLRIGHTSOURCE', logo: smallamlrightsource },
@@ -99,7 +95,6 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
     { name: 'CarDekho', logo: smallcardekho },
     { name: 'CLTSFoundations', logo: smallcltsfoundations },
     { name: 'CogentHub', logo: smallcogenthub },
-    { name: 'Congizent', logo: smallcongizent },
     { name: 'DATVCS', logo: smalldatvcs },
     { name: 'ECOLAB', logo: smallecolab },
     { name: 'Enlist', logo: smallenlist },
@@ -108,7 +103,6 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
     { name: 'Genpact', logo: smallgenpact },
     { name: 'GRILGURD', logo: smallgrilgurd },
     { name: 'Honeywell', logo: smallhoneywell },
-    { name: 'IBM', logo: smallibm },
     { name: 'Ipsos', logo: smallipsos },
     { name: 'KANTARIMRB', logo: smallkantarimrb },
     { name: 'KPMG', logo: smallkpmg },
@@ -446,7 +440,10 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
                 course.title === "AI for Entrepreneurs" ?
                   <h3 className="text-2xl font-bold mb-4 text-center">Which businesses have trained their teams in AI with Ivy Pro School?</h3>
                   :
-                  <h3 className="text-2xl font-bold mb-4 text-center">Who are Ivy Pro School's hiring partners and where can I get placed?</h3>
+                  <>
+                    <h3 className="text-2xl font-bold mb-4 text-center">Who are Ivy Pro School's hiring partners and where can I get placed?</h3>
+                    <p className="text-center text-gray-600 mb-4">{COMPANY.hiringCompaniesLabel} hiring companies</p>
+                  </>
 
               }
 
@@ -669,7 +666,7 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
                     <div>
                       <h3 className="text-xl font-bold mb-2">Job Placement Program</h3>
                       <p className="text-gray-600">
-                        Our dedicated placement team works with 500+ hiring partners to help you find the right job opportunities.
+                        Our dedicated placement team works with {COMPANY.hiringCompaniesLabel} hiring companies to help you find the right job opportunities.
                         We have a {COMPANY.cohortPlacementLabel}.
                       </p>
                     </div>
@@ -762,26 +759,6 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
   )
 }
 
-              {/* {course.title != "AI for Product Managers" ?
-                <Card>
-                  <CardContent className="p-6 space-y-4">
-                    <div className="flex items-start">
-                      <div className="bg-primary/10 p-3 rounded-full mr-4">
-                        <Award className="text-primary h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold mb-2">Job Guarantee Program</h3>
-                        <p className="text-gray-600">
-                          Eligible students can opt for our job guarantee program, ensuring you land a role within 6 months
-                          of graduation or receive a full tuition refund.
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                : null
-
-              } */}
 
               {
   course.title === "AI for Product Managers" ? null : 
@@ -804,7 +781,7 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
       </CardContent>
     </Card>
   ) : (
-    /* Default Card - Job Guarantee Program */
+    /* Default Card - Placement assistance (SET-05: replaces the job guarantee and refund promise) */
     <Card>
       <CardContent className="p-6 space-y-4">
         <div className="flex items-start">
@@ -812,10 +789,9 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
             <Award className="text-primary h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold mb-2">Job Guarantee Program</h3>
+            <h3 className="text-xl font-bold mb-2">Placement Assistance</h3>
             <p className="text-gray-600">
-              Eligible students can opt for our job guarantee program, ensuring you land a 
-              role within 6 months of graduation or receive a full tuition refund.
+              {COMPANY.placementAssistanceLabel.charAt(0).toUpperCase() + COMPANY.placementAssistanceLabel.slice(1)} with {COMPANY.hiringCompaniesLabel} hiring companies: resume reviews, mock interviews and interview referrals.
             </p>
           </div>
         </div>
@@ -957,7 +933,7 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
                         course.title === "Data Science with Machine Learning & AI Certification" || course.title === "Data Science with Machine Learning & AI Course in Kolkata" || course.title === "Data Science with Machine Learning & AI Course in Delhi" || course.title === "Data Science with Machine Learning & AI Course in Pune" || course.title === "Data Science with Machine Learning & AI Course in Chennai" || course.title === "Data Science with Machine Learning & AI Course in Bangalore" || course.title === "Data Science with Machine Learning & AI Course in Mumbai" ?
                           "The Executive Certification in Data Science, widely regarded as one of the best data science courses in India. This program ensures a high standard of quality and comprehensive content coverage, making it a top choice for those seeking credibility and expertise in the field of Data Science." :
                           course.title === " Data Engineering Course" || course.title === "Data Engineering Course in Kolkata" ?
-                            "Launch your cloud career with an elite certification FROM Ivy Pro School. Designed with experts from Amazon & Accenture, it proves your ability to build real-time data systems using Spark, Kafka, and AWS." :
+                            "Launch your cloud career with an elite certification FROM Ivy Pro School. Designed with industry experts, it proves your ability to build real-time data systems using Spark, Kafka, and AWS." :
                            course.title ==="AI and Machine Learning Course" ?
                               "The AI and Machine Learning Certification from Ivy Pro School is a prestigious credential that validates your expertise in AI and ML concepts, tools, and applications. It demonstrates your ability to design, build, and deploy AI and ML solutions, making you a valuable asset in the rapidly evolving field of artificial intelligence." :
                             course.title === "Data Engineering Course in Delhi" ?
@@ -1127,6 +1103,7 @@ const CourseJobSupport = ({ course }: CourseJobSupportProps) => {
 
             <div>
               <h3 className="text-2xl font-bold mb-4 text-center">Who are {isDataEngineeringSlug(course.slug) ? DE_BRAND : "Ivy Pro School"}'s hiring partners and where can I get placed?</h3>
+              <p className="text-center text-gray-600 mb-4">{COMPANY.hiringCompaniesLabel} hiring companies</p>
 
               {isDataEngineeringSlug(course.slug) ? (
                 /* Data Engineering pages: each logo once (brief section 12) */

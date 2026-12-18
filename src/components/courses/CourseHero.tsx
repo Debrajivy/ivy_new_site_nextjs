@@ -12,12 +12,10 @@ const WhatsAppIcon = ({ size = 28 }: { size?: number }) => (
   </svg>
 );
 import type { Course } from "@/lib/api";
-import { DE_BRAND, DE_EXTRA_BADGES, DE_HIGHLIGHTS, DE_RATING_BADGE, deH1, isDataEngineeringSlug } from "@/lib/data-engineering-course";
-import { getCourseDurationHours } from "@/lib/coursePageFacts";
-import ibm from "@/assests/IBM2.webp";
-import deloitte from "@/assests/deloitte.webp";
-import pwc from "@/assests/pwc.webp";
-import amazon from "@/assests/amazon.webp";
+import { DE_BRAND, DE_EXTRA_BADGES, DE_HIGHLIGHTS, deH1, isDataEngineeringSlug } from "@/lib/data-engineering-course";
+import { COMPANY } from "@/lib/company-facts";
+import { courseDisplayName, courseDurationLabel } from "@/lib/course-facts";
+import NextBatchText from "@/components/courses/NextBatchText";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -238,6 +236,7 @@ interface CourseHeroProps {
 
 
 const CourseHero = ({ course }: CourseHeroProps) => {
+  const durationLabel = courseDurationLabel(course.slug);
 
   const router = useRouter(); // ⬅️ add this inside component
 
@@ -312,17 +311,17 @@ const CourseHero = ({ course }: CourseHeroProps) => {
     {
       emoji: "📈",
       label: "Upskill for my current role",
-      msg: `Hi! I want to upskill for my current role. I'm interested in the *${course.title}* at Ivy Professional School. Can you help?`,
+      msg: `Hi! I want to upskill for my current role. I'm interested in the *${courseDisplayName(course.slug, course.title)}* at Ivy Professional School. Can you help?`,
     },
     {
       emoji: "🚀",
       label: "Career switch into Data/AI",
-      msg: `Hi! I'm looking to switch my career into Data/AI. I'm interested in the *${course.title}* at Ivy Professional School. Can you guide me?`,
+      msg: `Hi! I'm looking to switch my career into Data/AI. I'm interested in the *${courseDisplayName(course.slug, course.title)}* at Ivy Professional School. Can you guide me?`,
     },
     {
       emoji: "🎓",
       label: "Do you need placement assistance?",
-      msg: `Hi! I'd like to know about placement assistance for the *${course.title}* at Ivy Professional School. Can you share details?`,
+      msg: `Hi! I'd like to know about placement assistance for the *${courseDisplayName(course.slug, course.title)}* at Ivy Professional School. Can you share details?`,
     },
   ];
 
@@ -509,24 +508,6 @@ const CourseHero = ({ course }: CourseHeroProps) => {
       );
     }
   };
-  const partners = [
-    { name: "Amazon", logo: amazon },
-    { name: "IBM", logo: ibm },
-    { name: "Deloitte", logo: deloitte },
-    { name: "PwC", logo: pwc },
-  ];
-  const courseHours: Record<string, string> = {
-    "Data Science with Machine Learning & AI Certification": "260 Hours",
-    "AI for Product Managers": "180 Hours",
-    "Data Analytics With Visualization": "195 Hours",
-    " Data Engineering Course": "120 Hours",
-    "Cloud Data Engineering Course with IIT Guwahati": "120 Hours",
-    "Data Analytics and Generative AI Course": "185 Hours",
-    "Generative AI Course": "75 Hours",
-    "Business Analytics with Python": "190 Hours",
-    "Cybersecurity Fundamentals": "170 Hours",
-  };
-
   // Determine if it's the specific IIT Guwahati course
   const isIITGuwahatiCourse =
     course.title === "Data Science with Machine Learning & AI Certification" ||
@@ -568,7 +549,7 @@ const CourseHero = ({ course }: CourseHeroProps) => {
                 course.title != "Data Engineering Course in Kolkata" ?
 
                   <h1 className="text-4xl md:text-5xl font-bold leading-tight">
-                    {course.title}
+                    {courseDisplayName(course.slug, course.title)}
                   </h1>
                   :
                   <h1 className="text-4xl md:text-5xl font-bold leading-tight">
@@ -1015,71 +996,22 @@ const CourseHero = ({ course }: CourseHeroProps) => {
             </div>
 
             <div className="flex flex-wrap gap-4 text-sm">
-              <div className="flex items-center bg-white/20 rounded-full px-4 py-2">
-                {
-                  course.title != "AI for Beginners" ? <Users size={16} className="mr-2" /> : <Wrench size={16} className="mr-2" />
-                }
-                <span>
-                  {course.title === "AI for Product Managers"
-                    ? "720 students"
-                    :
-                    course.title === "AI for Entrepreneurs" ? "100 students"
-                      : course.title === "Advanced Generative AI Course" || course.title === "Generative AI Course in Kolkata" || course.title === "Generative AI Course in Delhi" || course.title === "Generative AI Course in Pune" || course.title === "Generative AI Course in Chennai" || course.title === "Generative AI Course in Bangalore" || course.title === "Generative AI Course in Mumbai"
-                        ? "1220 students"
-                        :
-                        course.title === "AI for Beginners" ? "15+ AI Tools"
-                          : course.title === "Data Science with Machine Learning & AI Certification" || course.title === "Data Science with Machine Learning & AI Course in Kolkata" || course.title === "Data Science with Machine Learning & AI Course in Delhi" || course.title === "Data Science with Machine Learning & AI Course in Pune" || course.title === "Data Science with Machine Learning & AI Course in Chennai" || course.title === "Data Science with Machine Learning & AI Course in Bangalore" || course.title === "Data Science with Machine Learning & AI Course in Mumbai"
-                            ? "1440 students"
-                            : course.title === " Data Engineering Course" || course.title === "Data Engineering Course in Kolkata" || course.title === "Data Engineering Course in Delhi" || course.title === "Data Engineering Course in Pune" || course.title === "Data Engineering Course in Chennai" || course.title === "Data Engineering Course in Bangalore" || course.title === "Data Engineering Course in Mumbai"
-                              ? "862 students"
-                              : course.title === "Data Science with Machine Learning & AI Certification"
-                                ? "1158 students"
-                                : course.title === "Data Analytics and Generative AI Course"
-                                  ? "855 students"
-                                  : course.title === "Data Analytics With Visualization" || course.title === "Data Analytics With Visualization in Kolkata" || course.title === "Data Analytics With Visualization in Delhi" || course.title === "Data Analytics With Visualization in Pune" || course.title === "Data Analytics With Visualization in Chennai" || course.title === "Data Analytics With Visualization in Bangalore" || course.title === "Data Analytics With Visualization in Mumbai"
-                                    ? "967 students"
-                                    : course.title === "Data Analytics and Generative AI Course"
-                                      ? "25,090 students"
-                                      : course.title === "Cloud Data Engineering Course with IIT Guwahati"
-                                        ? "445 students"
-                                        : course.title === "AI and Machine Learning Course" ? "658 students"
-                                          : course.title === "Data science course (Pay after Placement)"
-                                            ? "430 students"
-                                            : "1220 students"}
-                </span>
-              </div>
-              <div className="flex items-center bg-white/20 rounded-full px-4 py-2">
-                <Clock size={16} className="mr-2" />
-
-                {/* <span>{courseHours[course.title] || "225 Hours"}</span> */}
-                {getCourseDurationHours(course.title)}
-              </div>
+              {/* SET-05: no per-course student or review counts; hours from src/lib/course-facts.ts */}
+              {course.title === "AI for Beginners" ? (
+                <div className="flex items-center bg-white/20 rounded-full px-4 py-2">
+                  <Wrench size={16} className="mr-2" />
+                  <span>15+ AI Tools</span>
+                </div>
+              ) : null}
+              {durationLabel ? (
+                <div className="flex items-center bg-white/20 rounded-full px-4 py-2">
+                  <Clock size={16} className="mr-2" />
+                  <span>{durationLabel}</span>
+                </div>
+              ) : null}
               <div className="flex items-center bg-white/20 rounded-full px-4 py-2">
                 <Star size={16} className="mr-2" />
-                <span> {course.title === "AI for Product Managers"
-                  ? "4.7 (195 reviews)"
-                  : course.title === "AI for Entrepreneurs" ? "4.8 (90 reviews)"
-                    : course.title === "Advanced Generative AI Course" || course.title === "Generative AI Course in Kolkata" || course.title === "Generative AI Course in Delhi" || course.title === "Generative AI Course in Pune" || course.title === "Generative AI Course in Chennai" || course.title === "Generative AI Course in Bangalore" || course.title === "Generative AI Course in Mumbai"
-                      ? "4.9 (209 reviews)" :
-                      course.title === "AI for Beginners" ? "4.8 (25 reviews)"
-                        : course.title === "Data Science with Machine Learning & AI Certification"
-                          ? "4.8 (230 reviews)"
-                          : course.title === " Data Engineering Course" || course.title === "Data Engineering Course in Kolkata" || course.title === "Data Engineering Course in Delhi" || course.title === "Data Engineering Course in Pune" || course.title === "Data Engineering Course in Chennai" || course.title === "Data Engineering Course in Bangalore" || course.title === "Data Engineering Course in Mumbai"
-                            ? DE_RATING_BADGE
-                            : course.title === "Data Science with Machine Learning & AI Certification" || course.title === "Data Science with Machine Learning & AI Course in Kolkata" || course.title === "Data Science with Machine Learning & AI Course in Delhi" || course.title === "Data Science with Machine Learning & AI Course in Pune" || course.title === "Data Science with Machine Learning & AI Course in Chennai" || course.title === "Data Science with Machine Learning & AI Course in Bangalore" || course.title === "Data Science with Machine Learning & AI Course in Mumbai" ?
-                              "4.8 (324 reviews)"
-                              : course.title === "Data Analytics and Generative AI Course"
-                                ? "4.7 (212 reviews)"
-                                : course.title === "Data Analytics With Visualization" || course.title === "Data Analytics With Visualization in Kolkata" || course.title === "Data Analytics With Visualization in Delhi" || course.title === "Data Analytics With Visualization in Pune" || course.title === "Data Analytics With Visualization in Chennai" || course.title === "Data Analytics With Visualization in Bangalore" || course.title === "Data Analytics With Visualization in Mumbai"
-                                  ? "4.6 (286 reviews)"
-                                  : course.title === "Data Analytics and Generative AI Course"
-                                    ? "4.8 (6983 reviews)"
-                                    : course.title === "Cloud Data Engineering Course with IIT Guwahati"
-                                      ? "4.7 (189 reviews)"
-                                      : course.title === "AI and Machine Learning Course" ? "4.8 (230 reviews)"
-                                        : course.title === "Data science course (Pay after Placement)"
-                                          ? "4.8 (109 reviews)"
-                                          : "4.9 (209 reviews)"}</span>
+                <span>{COMPANY.googleRating}/5 from {COMPANY.googleReviewsLabel} Google reviews</span>
               </div>
 
 
@@ -1290,20 +1222,8 @@ const CourseHero = ({ course }: CourseHeroProps) => {
               {course.title === "Generative AI Course" ||
                 course.title === "Data Science with Machine Learning & AI Certification" ||
                 course.title === "Cloud Data Engineering Course with IIT Guwahati" ? (
-                <div className="flex items-center bg-white/40 rounded-full px-4 py-2 w-fit mx-auto sm:mx-0">
-                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 lg:gap-6">
-                    {partners.map((partner) => (
-                      <div key={partner.name} className="flex items-center">
-                        <Image
-                          loading="lazy"
-                          width={150}
-                          height={50}
-                          src={partner.logo}
-                          alt={`${partner.name} logo`}
-                          className="object-contain opacity-100 transition-all h-12 sm:h-14 lg:h-16 w-auto max-w-[100px] sm:max-w-[120px] lg:max-w-[150px]" />
-                      </div>
-                    ))}
-                  </div>
+                <div className="flex items-center bg-white/20 rounded-full px-4 py-2 w-fit mx-auto sm:mx-0 text-white font-semibold">
+                  {COMPANY.hiringCompaniesLabel} hiring companies
                 </div>
               ) : course.title === "AI for Entrepreneurs" ? (
                 /* Logic for AI for Entrepreneurs */
@@ -1378,22 +1298,9 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
 
                   (
                     /* Default/Fallback for other courses */
-                    <div className="flex items-center bg-[#75a082]/40 rounded-full px-4 py-2 w-fit mx-auto sm:mx-0">
-                      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 lg:gap-6">
-                        {partners.map((partner) => (
-                          <div key={partner.name} className="flex items-center">
-                            <Image
-                              loading="lazy"
-                              width={150}
-                              height={50}
-                              src={partner.logo}
-                              alt={`${partner.name} logo`}
-                              className="object-contain opacity-100 transition-all h-10 sm:h-12 lg:h-14 w-auto max-w-[80px] sm:max-w-[100px] lg:max-w-[120px]"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    <div className="flex items-center bg-white/20 rounded-full px-4 py-2 w-fit mx-auto sm:mx-0 text-white font-semibold">
+                  {COMPANY.hiringCompaniesLabel} hiring companies
+                </div>
                   )}
 
               {/* {course.title ===
@@ -1940,16 +1847,7 @@ max-w-[90px] sm:max-w-[120px] lg:max-w-[150px]
                     style={{ marginTop: 10 }}
                     className="flex flex-wrap items-center justify-center gap-1 pt-2 text-sm"
                   >
-                    <span className="text-[#1a98cb] font-medium">
-                      {
-                        course.title === "AI for Entrepreneurs"
-                          ? "New batch starting from 26th October, 2026"
-                          : course.title === "AI for Beginners"
-                            ? "Batch Starting From 4th May, 2026"
-                            : "New batch starting 21st December, 2026"
-                      }
-
-                    </span>
+                    <NextBatchText slug={course.slug} className="text-[#1a98cb] font-medium" />
 
                     <div className="flex items-center gap-1">
                       <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>

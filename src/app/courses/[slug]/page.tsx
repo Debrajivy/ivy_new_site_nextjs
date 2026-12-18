@@ -13,6 +13,7 @@ import { DE_BRAND, deH1, deMetaDescription, isDataEngineeringSlug } from "@/lib/
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd"
 import CourseJsonLd from "@/components/seo/CourseJsonLd"
 import { COURSE_META_DESCRIPTIONS } from "@/lib/course-meta-descriptions"
+import { courseDisplayName } from "@/lib/course-facts"
 import CourseAccreditation from "@/components/courses/CourseAccreditation"
 import CourseAtAGlance from "@/components/courses/CourseAtAGlance"
 import CourseEnrollCTA from "@/components/courses/CourseEnrollCTA"
@@ -96,14 +97,14 @@ export default async function CoursePage({ params }: AsyncPageProps) {
           <CourseHero course={{ title: course.title, description: course.description, slug: course.slug }} />
 
           {/* Sticky sub-nav */}
-          <CourseSubNavigation course={{ title: course.title }} />
+          <CourseSubNavigation course={{ title: course.title, slug: course.slug }} />
           {course.title === "AI for Entrepreneurs" && <CourseEntrepreneurTestimonials />}
-          <CourseAIAdvisorShell courseTitle={course.title} courseSlug={course.slug} />
-          <CourseAtAGlance slug={course.slug} title={course.title} />
-          {/* SEO-004: Course schema from the same confirmed facts; outputs nothing if mode or duration is not confirmed */}
+          <CourseAIAdvisorShell courseTitle={courseDisplayName(course.slug, course.title)} courseSlug={course.slug} />
+          <CourseAtAGlance slug={course.slug} title={courseDisplayName(course.slug, course.title)} />
+          {/* SEO-004 / SET-05: Course schema from src/lib/course-facts.ts; outputs nothing if hours or mode is not confirmed */}
           <CourseJsonLd
             slug={course.slug}
-            name={course.title}
+            name={courseDisplayName(course.slug, course.title)}
             description={COURSE_META_DESCRIPTIONS[slug] ?? (isDataEngineeringSlug(slug) ? deMetaDescription(slug) : course.description)}
           />
           {/* Anchor targets */}
@@ -115,6 +116,7 @@ export default async function CoursePage({ params }: AsyncPageProps) {
           </div>
           <div id="course-curriculum-section" className="course-deferred-section">
             <DeferredCourseCurriculum course={{
+              slug: course.slug,
               title: course.title,
               duration: course.duration,
               curriculum: course.curriculum,
@@ -137,7 +139,7 @@ export default async function CoursePage({ params }: AsyncPageProps) {
             {/* Home > Courses > course, named with the same H1 as CourseHero (SEO-028) */}
             <BreadcrumbJsonLd
               path={`/courses/${course.slug}`}
-              name={isDataEngineeringSlug(course.slug) ? deH1(course.slug) : course.title}
+              name={isDataEngineeringSlug(course.slug) ? deH1(course.slug) : courseDisplayName(course.slug, course.title)}
             />
             <DeferredCourseFAQ course={{ title: course.title, slug: course.slug }} />
           </div>

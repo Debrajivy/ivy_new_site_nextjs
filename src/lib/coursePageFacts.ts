@@ -1,27 +1,4 @@
-const DATA_SCIENCE_TITLES = new Set([
-  "Data Science with Machine Learning & AI Certification",
-  "Data Science with Machine Learning & AI Course in Kolkata",
-  "Data Science with Machine Learning & AI Course in Delhi",
-  "Data Science with Machine Learning & AI Course in Pune",
-  "Data Science with Machine Learning & AI Course in Chennai",
-  "Data Science with Machine Learning & AI Course in Bangalore",
-  "Data Science with Machine Learning & AI Course in Mumbai",
-])
-
-/** This is the duration logic displayed by CourseHero. */
-export function getCourseDurationHours(title: string) {
-  const normalizedTitle = title.trim()
-  if (normalizedTitle === "AI and Machine Learning Course") return "80 Hours"
-  if (normalizedTitle === "AI for Beginners") return "20 Hours"
-  if (normalizedTitle === "AI for Entrepreneurs") return "20 Hours"
-  if (DATA_SCIENCE_TITLES.has(normalizedTitle)) return "232 Hours"
-  if (normalizedTitle === "AI for Product Managers") return "24 Hours"
-  return "160 Hours"
-}
-
-export function hasCourseEmi(title: string) {
-  return !["AI for Beginners", "AI for Entrepreneurs"].includes(title.trim())
-}
+// Course hours, fees and installments live in src/lib/course-facts.ts (SET-05).
 
 export const ENTREPRENEUR_PROJECTS = [
   { title: "AI Sales Analyzer & Predictor", description: "Turn sales data into product insights, revenue trends and growth forecasts." },

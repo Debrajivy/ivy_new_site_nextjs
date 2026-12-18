@@ -4,7 +4,7 @@ import { getCourseFacts } from "@/lib/course-facts";
 /**
  * Course JSON-LD for course pages (SEO-004).
  * Built only from confirmed values in src/lib/course-facts.ts (same source as the "At a glance" block).
- * Rendered only when the course has BOTH a confirmed mode and a confirmed duration in hours,
+ * Rendered only when the course has BOTH a confirmed mode and confirmed hours (the same "hours" field the hero and FAQ use),
  * because Google's Course schema needs courseMode and a workload on every course instance.
  * Courses without them output nothing until their facts are confirmed.
  * The offer (fee) is added only where a fee is confirmed. The fee is stated "+ GST", so tax is marked as not included.
@@ -51,6 +51,8 @@ const MODE_MAP: Record<string, CourseMode> = {
   "live online": "Online",
   online: "Online",
   hybrid: "Blended",
+  "live classes with recorded sessions": "Online",
+  "online only (live sessions + self-paced content)": "Online",
 };
 
 function parseModes(mode: string): CourseMode[] | undefined {
@@ -63,25 +65,15 @@ function parseModes(mode: string): CourseMode[] | undefined {
   return modes.length ? modes : undefined;
 }
 
-// "232 hours, 6 to 11 months" -> "PT232H". Month ranges cannot be expressed as one workload, so only hours are used.
-function parseWorkload(duration: string): string | undefined {
-  const m = /^(\d+)\s*hours\b/i.exec(duration.trim());
-  return m ? `PT${m[1]}H` : undefined;
-}
-
-// Pages whose visible text states a different duration from course-facts.ts. No Course schema until that text is fixed.
-const SCHEMA_HOLD: Record<string, string> = {
-  "generative-ai-course":
-    "Its FAQ is the Data Analytics and Generative AI course FAQ and says 225 hours over about 8 months; the confirmed duration is 160 hours.",
-};
-
+// Hours -> "PT232H". A month range cannot be expressed as one workload, so only hours are used.
+// (The SEO-004 hold on generative-ai-course is gone: SET-05 gave that page its own FAQ, whose duration answer
+// is built from the same hours.)
 export function courseSchema(slug: string, name: string, description: string): CourseNode | null {
-  if (SCHEMA_HOLD[slug]) return null;
   const facts = getCourseFacts(slug);
-  if (!facts?.mode || !facts.duration) return null;
+  if (!facts?.mode || !facts.hours) return null;
   const modes = parseModes(facts.mode);
-  const workload = parseWorkload(facts.duration);
-  if (!modes || !workload) return null;
+  const workload = `PT${facts.hours}H`;
+  if (!modes) return null;
 
   const url = `${COMPANY.url}/courses/${slug}`;
   const node: CourseNode = {
