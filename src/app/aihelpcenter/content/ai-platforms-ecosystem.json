@@ -1,0 +1,24 @@
+{
+  "title": "AI Platforms & Ecosystem",
+  "icon": "Blocks",
+  "color": "bg-sky-600",
+  "description": "AI platforms, model gateways and developer tools explained",
+  "subcategories": {
+    "model-gateways-sdks": {
+      "title": "Model Gateways & SDKs",
+      "icon": "Blocks",
+      "color": "bg-sky-500",
+      "topics": [
+        {
+          "id": "what-is-vercel-ai",
+          "metaTitle": "What Is Vercel AI? AI SDK & AI Gateway | Ivy Pro School",
+          "title": "What Is Vercel AI? The AI SDK and AI Gateway Explained",
+          "description": "Vercel AI means two tools: the free AI SDK for TypeScript and the AI Gateway for 400+ models at list price. See costs, data rules and code for both.",
+          "duration": "13 min read",
+          "date": "December 22, 2026",
+          "content": {}
+        }
+      ]
+    }
+  }
+}

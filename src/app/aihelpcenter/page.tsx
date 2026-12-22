@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BarChart3,
+  Blocks,
   BookOpen,
   Briefcase,
   Code,
@@ -21,6 +22,7 @@ import { data } from './lib/data';
 
 const iconMap: Record<string, React.ReactNode> = {
   BarChart3: <BarChart3 />,
+  Blocks: <Blocks />,
   BookOpen: <BookOpen />,
   Briefcase: <Briefcase />,
   Code: <Code />,

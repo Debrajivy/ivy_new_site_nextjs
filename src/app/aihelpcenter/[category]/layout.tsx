@@ -36,6 +36,10 @@ const categoryMeta: Record<string, { title: string; description: string }> = {
     title: "AI for Entrepreneurs: Practical Guides | Ivy Pro School",
     description: "Practical AI guides for entrepreneurs and small business owners in India: WhatsApp enquiries, quotations, GST checks, sales analysis and automation.",
   },
+  "ai-platforms-ecosystem": {
+    title: "AI Platforms & Ecosystem Guides | Ivy Pro School",
+    description: "Plain-English guides to AI platforms, model gateways and developer tools: what each one does, what it costs, how to use it with code, and when to skip it.",
+  },
   "data-engineering": {
     title: "Data Engineering Tutorials: Pipelines & ETL | Ivy Pro School",
     description: "Learn data engineering — pipelines, ETL, Apache Spark, data lakes, and modern data stack best practices from Ivy Pro School experts.",

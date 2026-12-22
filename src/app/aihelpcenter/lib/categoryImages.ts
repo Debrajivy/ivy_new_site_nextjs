@@ -3,6 +3,7 @@ import type { StaticImageData } from "next/image";
 import aiForEntrepreneurs from "../../../assests/ai-for-entrepreneurs.jpeg";
 import aiGovernance from "../../../assests/ai-goverance.jpeg";
 import aiStrategy from "../../../assests/ai-strategy.jpeg";
+import aiPlatformsEcosystem from "../../../assests/ai-platforms-ecosystem.jpeg";
 import aiProductManagement from "../../../assests/aipm.jpeg";
 import career from "../../../assests/career.jpeg";
 import copilot from "../../../assests/copilot.jpeg";
@@ -34,4 +35,5 @@ export const categoryImages: Record<string, StaticImageData> = {
   "genai-use-cases": genAiUseCases,
   "ai-for-product-managers": aiProductManagement,
   "ai-for-entrepreneurs": aiForEntrepreneurs,
+  "ai-platforms-ecosystem": aiPlatformsEcosystem,
 };

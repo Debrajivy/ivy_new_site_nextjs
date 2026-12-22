@@ -187,6 +187,7 @@ export const articleMarkup = `
 <li><a href="/aihelpcenter/genai-llm/what-an-embedding-actually-is">What an embedding actually is</a></li>
 <li><a href="/aihelpcenter/genai-llm/rag-vs-finetuning">RAG vs fine-tuning: when to use which</a></li>
 <li><a href="/aihelpcenter/genai-llm/how-are-llms-trained">How are LLMs trained?</a></li>
+<li><a href="/aihelpcenter/ai-platforms-ecosystem/what-is-vercel-ai">What is Vercel AI?</a></li>
 </ul>
 <p>More in <a href="/aihelpcenter/genai-llm">GenAI / LLM</a>.</p></section>
 </main>

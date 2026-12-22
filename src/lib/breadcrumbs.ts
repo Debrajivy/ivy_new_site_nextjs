@@ -15,6 +15,7 @@ const HUBS: Record<string, string> = {
   // the same names the existing article breadcrumbs use.
   "/aihelpcenter/ai-for-entrepreneurs": "AI for Entrepreneurs",
   "/aihelpcenter/ai-for-product-managers": "AI For Product Managers",
+  "/aihelpcenter/ai-platforms-ecosystem": "AI Platforms & Ecosystem",
   "/aihelpcenter/ai-strategy-pm": "AI Strategy (PM)",
   "/aihelpcenter/career": "Career",
   "/aihelpcenter/copilot-m365": "Copilot & M365",
