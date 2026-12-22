@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation';
 import AutpPlayYoutube from '../AutoPlayYoutube';
 import Link from 'next/link';
 import { trackOpenAILead } from '@/lib/openaiPixel';
+import { saveLeadToSheet } from '@/lib/leadSheet';
 
 // Career counsellor line, as used elsewhere on the site ("WhatsApp or call +91 7676882222").
 const COUNSELLOR_TEL = 'tel:+917676882222';
@@ -112,6 +113,7 @@ const Hero = () => {
       }
     ];
 
+    let crmSaved = false;
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
@@ -124,6 +126,7 @@ const Hero = () => {
         console.log("result is", result)
 
         if (result && result.Status === "Success") {
+          crmSaved = true;
           setSubmitStatus('success');
           setSubmitMessage('Form submitted successfully!');
           trackOpenAILead(); // OpenAI Ads: lead confirmed by LeadSquared
@@ -145,6 +148,16 @@ const Hero = () => {
       console.error("Network or JavaScript error during form submission:", error);
       setSubmitStatus('error');
       setSubmitMessage('An error occurred. Please check your internet connection and try again.');
+    } finally {
+      // Copy every submission to the leads Google Sheet, even if LeadSquared failed.
+      saveLeadToSheet({
+        form: 'Home page',
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        city: formData.city,
+        crmSaved,
+      });
     }
   };
   const slides = ["Courses for learners", "PrepAI for hiring teams", "Training for enterprise teams"];
