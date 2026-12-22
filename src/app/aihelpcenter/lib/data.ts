@@ -28,6 +28,7 @@ import dataStoryTelling from '../content/data-story-telling.json';
 import genaiUseCases from '../content/genai-use-cases.json';
 import aiForProductManagers from '../content/ai-for-product-managers.json';
 import aiForEntrepreneurs from '../content/ai-for-entrepreneurs.json';
+import aiPlatformsEcosystem from '../content/ai-platforms-ecosystem.json';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function enrich(raw: any) {
@@ -81,5 +82,6 @@ export const data = {
     'genai-use-cases': enrich(genaiUseCases),
     'ai-for-product-managers': enrich(aiForProductManagers),
     'ai-for-entrepreneurs': enrich(aiForEntrepreneurs),
+    'ai-platforms-ecosystem': enrich(aiPlatformsEcosystem),
   },
 };

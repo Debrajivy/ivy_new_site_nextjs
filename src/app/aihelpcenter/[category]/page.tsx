@@ -37,7 +37,8 @@ import {
   Palette,
   Gauge,
   Linkedin,
-  Store
+  Store,
+  Blocks
 } from 'lucide-react';
 import { data } from '../lib/data';
 import { categoryImages } from '../lib/categoryImages';
@@ -77,7 +78,8 @@ const iconMap: Record<string, React.ReactNode> = {
   "Palette": <Palette />,
   "Gauge": <Gauge />,
   "Linkedin": <Linkedin />,
-  "Store": <Store />
+  "Store": <Store />,
+  "Blocks": <Blocks />
 };
 
 interface PageProps {
