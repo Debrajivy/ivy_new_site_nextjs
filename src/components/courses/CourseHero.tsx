@@ -113,6 +113,7 @@ import { founderStoryCards, getFounderStoryId } from "@/components/courses/Cours
 import CourseHeroBootcamps from "@/components/courses/CourseHeroBootcamps";
 import { showsBootcampRecordings } from "@/data/bootcamps";
 import { trackOpenAILead } from "@/lib/openaiPixel";
+import { saveLeadToSheet } from "@/lib/leadSheet";
 
 interface HeroAlumni {
   name: string;
@@ -447,6 +448,7 @@ const CourseHero = ({ course }: CourseHeroProps) => {
       }
     ];
 
+    let crmSaved = false;
     try {
       const response = await fetch(API_URL, {
         method: "POST",
@@ -458,6 +460,7 @@ const CourseHero = ({ course }: CourseHeroProps) => {
         const result = await response.json();
 
         if (result && result.Status === "Success") {
+          crmSaved = true;
           trackOpenAILead(); // OpenAI Ads: lead confirmed by LeadSquared (enquiry + brochure)
           setSubmitStatus("success");
           setSubmitMessage(
@@ -506,6 +509,17 @@ const CourseHero = ({ course }: CourseHeroProps) => {
       setSubmitMessage(
         "An error occurred. Please check your internet connection and try again."
       );
+    } finally {
+      // Copy every submission to the leads Google Sheet, even if LeadSquared failed.
+      saveLeadToSheet({
+        form: pendingSyllabusUrl ? "Course brochure" : "Course page",
+        course: courseDisplayName(course.slug, course.title),
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        city: formData.city,
+        crmSaved,
+      });
     }
   };
   // Determine if it's the specific IIT Guwahati course
