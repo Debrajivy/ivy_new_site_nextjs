@@ -181,6 +181,7 @@ export const articleMarkup = `
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-marketing-for-small-business">AI marketing for small businesses</a></li>
 <li><a href="/aihelpcenter/ai-strategy-pm/low-code-ai-workflow-automation-tools-2026">Low-code AI workflow automation tools for 2026</a></li>
 <li><a href="/aihelpcenter/genai-llm/rag-explained-how-to-make-ai-answer-from-your-data">RAG explained: how to make AI answer from your data</a></li>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/no-code-ai-automation-for-small-business">No-code AI automation for small businesses: workflows to build this week</a></li>
 </ul>
 <p>More in <a href="/aihelpcenter/ai-for-entrepreneurs">AI for Entrepreneurs</a>.</p>
 <div class="cta"><p><strong>Build your own WhatsApp support agent and Customer Voice Agent, with someone checking your prompts.</strong> In Ivy Professional School's 20-hour AI for Entrepreneurs program (live Mon, Wed and Fri evenings, 7:00 to 8:30 PM, online or classroom, no technical background needed), participants build an AI Business Agent and a Customer Voice Agent on their own knowledge base, get 1:1 doubt clearing, and finish with a 90-day AI action roadmap.</p>

@@ -660,7 +660,7 @@
   </url>
   <url>
     <loc>https://ivyproschool.com/aihelpcenter/ai-for-entrepreneurs</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -753,6 +753,12 @@
   <url>
     <loc>https://ivyproschool.com/aihelpcenter/ai-for-entrepreneurs/chatgpt-vs-claude-vs-gemini-for-business-owners</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ivyproschool.com/aihelpcenter/ai-for-entrepreneurs/no-code-ai-automation-for-small-business</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
