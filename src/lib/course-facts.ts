@@ -46,13 +46,10 @@ export const PAY_AFTER_PLACEMENT_TERMS =
 // ---------- Next batch ----------
 // One date for every course page unless a course has its own. ISO format (YYYY-MM-DD).
 // Leave empty to show NEXT_BATCH_FALLBACK. A date in the past is never shown (checked at build and again in the browser).
-// 2026-12-21: set by Debraj on 2026-12-10 (commit 3875ad6).
-// AI for Entrepreneurs (26 Oct 2026) and AI for Beginners (4 May 2026) had their own dates; both are past, so they are not set.
-export const NEXT_BATCH_DEFAULT = "2026-12-21";
+// 2027-01-09: set by Debraj on 2026-12-23 for every course, including AI for Entrepreneurs and AI for Beginners.
+export const NEXT_BATCH_DEFAULT = "2027-01-09";
 export const NEXT_BATCH_BY_SLUG: Record<string, string | null> = {
-  // null = this course does not follow the default date
-  "ai-for-entrepreneurs-course": null,
-  "ai-for-beginners-course": null,
+  // Add a slug here only when a course has its own date. null = this course does not follow the default date.
 };
 
 const REG_10K = 10000;
@@ -356,7 +353,7 @@ export function nextBatchDate(slug: string, now: Date = new Date()): string | un
   return own >= isoToday(now) ? own : undefined;
 }
 
-/** "Next batch starts 21 December 2026", or NEXT_BATCH_FALLBACK. */
+/** "Next batch starts 9 January 2027", or NEXT_BATCH_FALLBACK. */
 export function nextBatchLabel(slug: string, now: Date = new Date()): string {
   const iso = nextBatchDate(slug, now);
   if (!iso) return NEXT_BATCH_FALLBACK;
