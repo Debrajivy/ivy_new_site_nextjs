@@ -176,6 +176,7 @@ export const articleMarkup = `
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-whatsapp-customer-support-agent">How to set up an AI customer support agent on WhatsApp</a></li>
 <li><a href="/aihelpcenter/ai-strategy-pm/low-code-ai-workflow-automation-tools-2026">Low-code AI workflow automation tools for 2026</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/no-code-ai-automation-for-small-business">No-code AI automation for small businesses: workflows to build this week</a></li>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-sales-analysis-and-forecasting-for-small-business">AI sales forecasting for small business: analyse sales data and forecast demand</a></li>
 </ul>
 <p>More in <a href="/aihelpcenter/ai-for-entrepreneurs">AI for Entrepreneurs</a>.</p>
 <div class="cta"><p><strong>Learn ChatGPT, Claude, Gemini and Grok side by side, on your own business.</strong> Ivy Professional School's 20-hour AI for Entrepreneurs program runs live on Mon, Wed and Fri evenings (7:00 to 8:30 PM, online or classroom), needs no technical background, and has you use all four tools to build an AI Sales Analyzer &amp; Predictor, AI Marketing Studio, AI Business Agent, Pitch &amp; Proposal Generator and Customer Voice Agent. You finish with a 90-day AI action roadmap, plus lifetime access to recordings and templates.</p>

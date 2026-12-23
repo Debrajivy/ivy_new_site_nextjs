@@ -196,6 +196,7 @@ To: [Buyer name], Plant Head, [Company], Changodar, Ahmedabad, Gujarat
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-marketing-for-small-business">AI marketing for small businesses: photos, reels, ads and AI search</a></li>
 <li><a href="/aihelpcenter/ai-strategy-pm/how-to-use-claude-in-excel-for-data-analytics">How to use Claude in Excel for data analytics</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/no-code-ai-automation-for-small-business">No-code AI automation for small businesses: workflows to build this week</a></li>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-sales-analysis-and-forecasting-for-small-business">AI sales forecasting for small business: analyse sales data and forecast demand</a></li>
 </ul>
 <p>More in <a href="/aihelpcenter/ai-for-entrepreneurs">AI for Entrepreneurs</a>.</p>
 <div class="cta"><p><strong>Build your own Pitch &amp; Proposal Generator in the program, on your own catalogue and terms.</strong> In Ivy Professional School's 20-hour AI for Entrepreneurs program, live on Mon, Wed and Fri evenings (7:00 to 8:30 PM, online or classroom) with no technical background needed, you build working no-code tools for proposals, sales analysis, marketing and customer handling, get 1:1 doubt clearing, and leave with a 90-day AI action roadmap for your business.</p>
