@@ -193,6 +193,7 @@ export const articleMarkup = `
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-for-small-business-owners">AI for entrepreneurs and small business owners in India</a></li>
 <li><a href="/aihelpcenter/ai-for-entrepreneurs/ai-proposal-and-quotation-generator">How to use AI to write quotations and business proposals that win</a></li>
 <li><a href="/aihelpcenter/ai-for-product-managers/best-ai-tools-2026">Best AI tools in 2026</a></li>
+<li><a href="/aihelpcenter/ai-for-entrepreneurs/no-code-ai-automation-for-small-business">No-code AI automation for small businesses: workflows to build this week</a></li>
 </ul>
 <p>More in <a href="/aihelpcenter/ai-for-entrepreneurs">AI for Entrepreneurs</a>.</p>
 <div class="cta"><p><strong>Build your own AI Marketing Studio in 20 hours.</strong> Ivy Professional School's AI for Entrepreneurs program runs live on Mon, Wed and Fri evenings (7:00 to 8:30 PM, online or classroom), needs no technical background, and has you build working tools for brand messages, competitor insights, product photos, reels and lead generation, with 1:1 doubt clearing along the way. You finish with a 90-day AI action roadmap for your business.</p>
