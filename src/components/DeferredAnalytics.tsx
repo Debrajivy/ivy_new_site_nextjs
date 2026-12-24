@@ -32,7 +32,6 @@ export default function DeferredAnalytics() {
   }, [])
 
   if (!enabled) return null
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID
 
   return (
     <>
@@ -42,18 +41,25 @@ export default function DeferredAnalytics() {
       {OPENAI_PIXEL_SNIPPET.trim() ? (
         <Script id="openai-pixel" strategy="afterInteractive">{OPENAI_PIXEL_SNIPPET}</Script>
       ) : null}
-      <Script src="https://www.googletagmanager.com/gtag/js?id=AW-981187918" strategy="afterInteractive" />
-      <Script id="google-ads" strategy="afterInteractive">{`
+      {/* Google Ads, then Google Tag Manager. Both share dataLayer. If GTM runs before
+          gtag.js is ready, it reads the Ads config and adds a second gtag.js to <head>, so
+          GTM starts once gtag.js has loaded (or failed, e.g. an ad blocker). gtag.js is not
+          a <Script src> because next/script also adds a preload link for it in <head>. */}
+      <Script id="google-ads-and-tag-manager" strategy="afterInteractive">{`
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'AW-981187918');
-      `}</Script>
-      <Script id="google-tag-manager" strategy="afterInteractive">{`
+        (function(d){
+        function loadGtm(){
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
         var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
         j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-PZPNXDVD');
+        }
+        var g=d.createElement('script');g.async=true;g.onload=g.onerror=loadGtm;
+        g.src='https://www.googletagmanager.com/gtag/js?id=AW-981187918';d.body.appendChild(g);
+        })(document);
       `}</Script>
       <Script id="facebook-pixel" strategy="afterInteractive">{`
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -68,12 +74,6 @@ export default function DeferredAnalytics() {
         t.async=true;t.onload=function(){if(typeof pidTracker==='function')pidTracker('18802');};
         document.body.appendChild(t);})();
       `}</Script>
-      {clarityId ? <Script id="microsoft-clarity" strategy="afterInteractive">{`
-        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})
-        (window,document,'clarity','script','${clarityId}');
-      `}</Script> : null}
     </>
   )
 }
